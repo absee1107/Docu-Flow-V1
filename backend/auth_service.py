@@ -15,6 +15,7 @@ ALL_PERMISSIONS = [
     {"key": "matrix", "label": "Trigger Grid Matrix"},
     {"key": "letters", "label": "Medicare & Medicaid Letters"},
     {"key": "compare", "label": "Wording Analysis & Compare"},
+    {"key": "performance", "label": "Performance Dashboard"},
     {"key": "audit", "label": "Audit Trail"},
 ]
 
@@ -22,8 +23,8 @@ ALL_PERMISSION_KEYS = [p["key"] for p in ALL_PERMISSIONS]
 
 DEFAULT_PERMISSIONS_BY_ROLE = {
     "Admin": list(ALL_PERMISSION_KEYS),
-    "Editor": ["dashboard", "repository", "matrix", "letters", "compare"],
-    "Viewer": ["dashboard", "matrix", "letters"],
+    "Editor": ["dashboard", "repository", "matrix", "letters", "compare", "performance"],
+    "Viewer": ["dashboard", "matrix", "letters", "performance"],
 }
 
 

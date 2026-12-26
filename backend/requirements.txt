@@ -11,3 +11,5 @@ mammoth
 diff-match-patch
 beautifulsoup4
 htmldiff2
+httpx==0.27.2
+apscheduler==3.10.4

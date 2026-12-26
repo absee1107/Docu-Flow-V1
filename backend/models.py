@@ -67,6 +67,7 @@ class DocumentVersion(Base):
     effective_date = Column(String, nullable=False)
     raw_content = Column(Text, nullable=False)
     uploaded_by = Column(String, default="Clara Admin")
+    ticket_number = Column(String, default="")
     created_at = Column(DateTime, default=datetime.utcnow)
 
     document = relationship("TemplateDocument", back_populates="versions")
@@ -87,6 +88,7 @@ class VersionComparison(Base):
     sections_changed = Column(String, default="")
     audit_status = Column(String, default="Pending Review", index=True)  # Reviewed, Pending Review
     compared_date = Column(String, nullable=False)
+    ticket_number = Column(String, default="")
     diff_json = Column(Text, nullable=False)  # JSON string of line-by-line, side-by-side, & clause diffs
     created_at = Column(DateTime, default=datetime.utcnow)
 
@@ -196,7 +198,95 @@ class LinkedDocument(Base):
     current_version = Column(String, default="v1")
     content = Column(Text, default="")
     storage_path = Column(String, default="")
+    ticket_number = Column(String, default="")
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
     template = relationship("TemplateDocument", back_populates="linked_documents")
+
+
+class UserProfile(Base):
+    """Operations team member tracked in the Person-Wise Monthly Performance Dashboard."""
+    __tablename__ = "user_profiles"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, unique=True, nullable=False, index=True)
+    email = Column(String, default="")
+    role = Column(String, default="Ops User")  # Admin, Ops User, IRE User, Auditor
+    team = Column(String, default="Compliance Ops")
+    active = Column(Boolean, default=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    tickets = relationship("TrackerTicket", back_populates="assignee")
+    work_logs = relationship("WorkLog", back_populates="user")
+    errors = relationship("ErrorRecord", back_populates="user", foreign_keys="ErrorRecord.user_id")
+
+
+class TrackerTicket(Base):
+    __tablename__ = "tracker_tickets"
+
+    id = Column(Integer, primary_key=True, index=True)
+    ticket_number = Column(String, unique=True, nullable=False, index=True)
+    tracker_source = Column(String, default="Jira")  # Jira, ServiceNow, Azure DevOps, TrackerFile, Mock, Manual
+    title = Column(String, default="")
+    assignee_id = Column(Integer, ForeignKey("user_profiles.id"), nullable=True, index=True)
+    status = Column(String, default="Open", index=True)  # Open, In Progress, Completed, Blocked, Reopened
+    priority = Column(String, default="Medium")
+    task_category = Column(String, default="")
+    client = Column(String, default="")
+    scenario_group = Column(String, default="")
+    created_at = Column(DateTime, default=datetime.utcnow)
+    completed_at = Column(DateTime, nullable=True, index=True)
+    due_date = Column(DateTime, nullable=True)
+    external_url = Column(String, default="")
+
+    assignee = relationship("UserProfile", back_populates="tickets")
+    work_logs = relationship("WorkLog", back_populates="ticket", cascade="all, delete-orphan")
+    errors = relationship("ErrorRecord", back_populates="ticket")
+
+
+class WorkLog(Base):
+    __tablename__ = "work_logs"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("user_profiles.id"), nullable=False, index=True)
+    ticket_id = Column(Integer, ForeignKey("tracker_tickets.id"), nullable=True, index=True)
+    template_id = Column(Integer, ForeignKey("template_documents.id"), nullable=True)
+    linked_document_id = Column(Integer, ForeignKey("linked_documents.id"), nullable=True)
+    action_type = Column(String, default="Build")  # Build, Edit, Content Test, Trigger Test, Review, Fix
+    duration_minutes = Column(Integer, default=30)
+    processed_at = Column(DateTime, default=datetime.utcnow, index=True)
+    notes = Column(Text, default="")
+
+    user = relationship("UserProfile", back_populates="work_logs")
+    ticket = relationship("TrackerTicket", back_populates="work_logs")
+
+
+class ErrorRecord(Base):
+    __tablename__ = "error_records"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("user_profiles.id"), nullable=False, index=True)
+    ticket_id = Column(Integer, ForeignKey("tracker_tickets.id"), nullable=True, index=True)
+    template_id = Column(Integer, ForeignKey("template_documents.id"), nullable=True)
+    error_type = Column(String, default="Other")  # Naming Convention, Content, Trigger, Translation, Formatting, Other
+    severity = Column(String, default="Medium")  # Low, Medium, High, Critical
+    description = Column(Text, default="")
+    detected_at = Column(DateTime, default=datetime.utcnow, index=True)
+    resolved_at = Column(DateTime, nullable=True)
+    resolved_by_id = Column(Integer, ForeignKey("user_profiles.id"), nullable=True)
+
+    user = relationship("UserProfile", back_populates="errors", foreign_keys=[user_id])
+    ticket = relationship("TrackerTicket", back_populates="errors")
+
+
+class TrackerSyncLog(Base):
+    __tablename__ = "tracker_sync_logs"
+
+    id = Column(Integer, primary_key=True, index=True)
+    tracker_source = Column(String, nullable=False)
+    synced_at = Column(DateTime, default=datetime.utcnow, index=True)
+    tickets_fetched = Column(Integer, default=0)
+    tickets_updated = Column(Integer, default=0)
+    status = Column(String, default="Success")  # Success, Partial, Failed
+    message = Column(Text, default="")

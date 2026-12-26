@@ -9,6 +9,7 @@ import {
   LogOut,
   Users,
   X,
+  BarChart3,
 } from 'lucide-react';
 import ThemeToggle from './components/layout/ThemeToggle';
 import GlobalSearch from './components/layout/GlobalSearch';
@@ -19,6 +20,8 @@ import ExceptionTriggerMatrix from './components/matrix/ExceptionTriggerMatrix';
 import WordingAnalysisCompare from './components/compare/WordingAnalysisCompare';
 import RepositoryDirectory from './components/repository/RepositoryDirectory';
 import AuditLogsTab from './components/layout/AuditLogsTab';
+import PerformanceDashboard from './components/performance/PerformanceDashboard';
+import HeaderTrackerIcon from './components/performance/HeaderTrackerIcon';
 import { api, getAuthToken, setAuthToken } from './api/client';
 
 const ALL_TABS = [
@@ -26,6 +29,7 @@ const ALL_TABS = [
   { id: 'repository', label: 'Repository Directory', icon: FolderOpen, perm: 'repository' },
   { id: 'matrix', label: 'Exception Trigger Matrix', icon: Filter, perm: 'matrix' },
   { id: 'compare', label: 'Wording Analysis & Compare', icon: GitCompare, perm: 'compare' },
+  { id: 'performance', label: 'Performance', icon: BarChart3, perm: 'performance' },
   { id: 'access', label: 'Access Control', icon: Users, adminOnly: true },
 ];
 
@@ -202,6 +206,10 @@ export default function App() {
               </div>
             </div>
             <ThemeToggle themeMode={themeMode} onChange={setThemeMode} />
+            <HeaderTrackerIcon
+              user={user}
+              onSynced={() => window.dispatchEvent(new CustomEvent('tracker-synced'))}
+            />
             {canViewAudit && (
               <button
                 onClick={() => setAuditModalOpen(true)}
@@ -283,6 +291,9 @@ export default function App() {
                 onClearInitialParams={() => setNavParams({})}
                 actorRole={actorRole}
               />
+            )}
+            {activeTab === 'performance' && (
+              <PerformanceDashboard user={user} />
             )}
             {activeTab === 'access' && user.role === 'Admin' && (
               <AdminAccessPanel currentUser={user} />

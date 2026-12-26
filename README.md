@@ -202,6 +202,10 @@ Includes `DENIAL LETTERS`, `IRE REVIEW` (Normal/Urgent & Reopen), `SPLIT DECISIO
 | `GET` | `/api/documents` | List/filter all linked documents (`convention_matches`, `client`, `scenario`, `search`) |
 | `GET` | `/api/documents/{id}/view` | Full document view, naming convention breakdown, trigger rules & `?format=raw` download |
 | `POST` | `/api/conventions/validate` | Real-time filename validation with mismatches & suggestions |
+| `GET` | `/api/performance/users`, `/monthly`, `/trend` | Person-wise monthly KPIs, error rate %, on-time %, and 6-month trends |
+| `GET/POST/PATCH` | `/api/performance/tickets`, `/errors`, `/errors/{id}/resolve` | Ticket drill-down, error logging, and resolution |
+| `POST/GET` | `/api/performance/sync`, `/sync-logs`, `/scheduler/status` | External tracker sync (Mock/Jira/ServiceNow/Azure DevOps) & scheduler status |
+| `GET/POST/PATCH/DELETE` | `/api/performance/tracker/*` | **Admin-only** live CRUD & sync backed by `data/tracker.xlsx` (`TicketAnalytics` & `ErrorAnalytics`) |
 
 Full interactive docs: **`http://127.0.0.1:8000/docs`**.
 
@@ -270,7 +274,9 @@ project/
 - **Frontend build:** `npm.cmd --prefix frontend run build` → `vite build` clean bundle.
 - **Matrix cascade:** `GET /api/matrix?scenario=Denial` → verifies zero non-Denial templates appear.
 - **Excel round-trip:** Verify `40` Trigger Grid rows and `167` Letter Catalog rows (`Medicaid 49`, `Medicare 87`, `DSNP 56`, `Commercial 31`), plus `.xlsx` downloads.
-- **RBAC:** Pending user login returns `403`; non-Admin write to Trigger Grid / Letter Catalog returns `403`; Admin login (`ADMIN-001` / `Admin@2026`) returns bearer token with 6 module permissions.
+- **RBAC:** Pending user login returns `403`; non-Admin write to Trigger Grid / Letter Catalog returns `403`; non-Admin access to `/api/performance/tracker/*` returns `403`; Admin login (`ADMIN-001` / `Admin@2026`) returns bearer token with all module permissions.
+- **Backend Unit & Integration Tests:** `cd backend; .\venv\Scripts\pytest.exe -v` (17 tests covering monthly performance math, error-rate %, on-time SLA %, local Jira REST v3 sandbox integration, and APScheduler lifecycle).
+- **Optional Background Tracker Sync Env Vars:** `TRACKER_SYNC_ENABLED=true`, `TRACKER_SYNC_INTERVAL_MINUTES=15`, `TRACKER_SOURCE=mock` (or `jira` / `servicenow` / `azure`), `TRACKER_FILE_PATH=data/tracker.xlsx`.
 - **Draftable comparison & Track Changes export:** `POST /api/compare/docx-from-text` + `POST /api/compare/export-docx` returns valid `.docx` ZIP with `<w:ins>`/`<w:del>` runs.
 
 ---

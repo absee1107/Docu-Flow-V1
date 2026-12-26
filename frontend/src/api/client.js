@@ -264,4 +264,55 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ template_id: templateId, file_name: fileName }),
     }),
+
+  // Person-Wise Monthly Performance Dashboard
+  getPerformanceUsers: () => request('/performance/users'),
+  getPerformanceMonthly: (params = {}) => request(`/performance/monthly${buildQuery(params)}`),
+  getPerformanceTrend: (params = {}) => request(`/performance/trend${buildQuery(params)}`),
+  getPerformanceTickets: (params = {}) => request(`/performance/tickets${buildQuery(params)}`),
+  getPerformanceErrors: (params = {}) => request(`/performance/errors${buildQuery(params)}`),
+  createPerformanceError: (payload) =>
+    request('/performance/errors', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  resolvePerformanceError: (id, resolvedById) =>
+    request(`/performance/errors/${id}/resolve${buildQuery({ resolved_by_id: resolvedById })}`, {
+      method: 'PATCH',
+    }),
+  syncTracker: (payload) =>
+    request('/performance/sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  getSyncLogs: () => request('/performance/sync-logs'),
+  getSchedulerStatus: () => request('/performance/scheduler/status'),
+  getTicketTimeline: (ticketNumber) =>
+    request(`/tickets/${encodeURIComponent(ticketNumber)}/timeline`),
+
+  // Admin-Only Live Tracker File (data/tracker.xlsx)
+  getTrackerFileMeta: () => request('/performance/tracker/file'),
+  getTrackerSheet: (sheet) => request(`/performance/tracker/sheets/${encodeURIComponent(sheet)}`),
+  addTrackerRow: (sheet, payload) =>
+    request(`/performance/tracker/sheets/${encodeURIComponent(sheet)}/rows`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  updateTrackerRow: (sheet, rowId, patch) =>
+    request(`/performance/tracker/sheets/${encodeURIComponent(sheet)}/rows/${rowId}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ patch }),
+    }),
+  deleteTrackerRow: (sheet, rowId) =>
+    request(`/performance/tracker/sheets/${encodeURIComponent(sheet)}/rows/${rowId}`, {
+      method: 'DELETE',
+    }),
+  syncTrackerFile: () =>
+    request('/performance/tracker/sync', {
+      method: 'POST',
+    }),
 };

@@ -239,3 +239,116 @@ class ConventionValidateOut(BaseModel):
     parsed: Dict[str, Any]
     template_parsed: Dict[str, Any]
     suggestions: List[str]
+
+
+class UserProfileOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    name: str
+    email: str
+    role: str
+    team: str
+    active: bool
+
+
+class TrackerTicketOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    ticket_number: str
+    tracker_source: str
+    title: str
+    assignee_id: Optional[int]
+    assignee_name: Optional[str] = ""
+    status: str
+    priority: str
+    task_category: str
+    client: str
+    scenario_group: str
+    created_at: datetime
+    completed_at: Optional[datetime]
+    due_date: Optional[datetime]
+    external_url: str
+
+
+class ErrorRecordOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    user_id: int
+    user_name: Optional[str] = ""
+    ticket_id: Optional[int]
+    ticket_number: Optional[str] = ""
+    error_type: str
+    severity: str
+    description: str
+    detected_at: datetime
+    resolved_at: Optional[datetime]
+    resolved_by_id: Optional[int]
+
+
+class ErrorRecordCreate(BaseModel):
+    user_id: int
+    ticket_id: Optional[int] = None
+    template_id: Optional[int] = None
+    error_type: Optional[str] = "Other"
+    severity: Optional[str] = "Medium"
+    description: str = ""
+
+
+class UserMonthlyMetric(BaseModel):
+    user_id: int
+    user_name: str
+    role: str
+    tickets_completed: int
+    tickets_open: int
+    tickets_in_progress: int
+    tickets_blocked: int
+    tickets_reopened: int
+    total_work_minutes: int
+    avg_work_minutes_per_ticket: float
+    errors_total: int
+    errors_by_type: Dict[str, int]
+    errors_resolved: int
+    errors_open: int
+    error_rate_percent: float
+    on_time_completion_percent: float
+
+
+class MonthlyPerformanceOut(BaseModel):
+    month: str
+    users: List[UserMonthlyMetric]
+    team_totals: Dict[str, Any]
+
+
+class TrendPoint(BaseModel):
+    month: str
+    user_id: int
+    user_name: str
+    tickets_completed: int
+    errors_total: int
+    error_rate_percent: float
+    work_minutes: int
+
+
+class TrackerSyncRequest(BaseModel):
+    source: str  # mock, jira, snow, azdo
+    since: Optional[str] = None
+
+
+class TrackerSyncResult(BaseModel):
+    source: str
+    tickets_fetched: int
+    tickets_updated: int
+    status: str
+    message: str
+    synced_at: datetime
+
+
+class TrackerSyncLogOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    tracker_source: str
+    synced_at: datetime
+    tickets_fetched: int
+    tickets_updated: int
+    status: str
+    message: str

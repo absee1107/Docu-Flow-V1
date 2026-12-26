@@ -12,6 +12,10 @@ from models import (
     LetterCatalogSheet2Row,
     UserAccount,
     LinkedDocument,
+    UserProfile,
+    TrackerTicket,
+    WorkLog,
+    ErrorRecord,
 )
 from diff_engine import compute_document_diff
 from excel_service import parse_workbook_file
@@ -660,6 +664,116 @@ def seed_database(db: Session):
                 target="linked_documents",
                 status="Reviewed",
                 details=f"Seeded {created} conforming and {mismatched} intentionally mismatched linked documents.",
+            )
+        )
+        db.commit()
+
+    # Seed 3 operations users + 6 months of realistic monthly performance & error data
+    if db.query(UserProfile).count() == 0:
+        import random
+        from datetime import datetime, timedelta
+
+        users = [
+            UserProfile(name="Clara Admin", role="Admin", team="Compliance Ops", email="clara@docuflow.local"),
+            UserProfile(name="Rahul Verma", role="Ops User", team="Compliance Ops", email="rahul@docuflow.local"),
+            UserProfile(name="Priya Nair", role="Ops User", team="Compliance Ops", email="priya@docuflow.local"),
+        ]
+        db.add_all(users)
+        db.commit()
+        users = db.query(UserProfile).all()
+
+        rng = random.Random(2026)
+        cats = [
+            "FAX Forms Content Tests", "Fax Form Trigger Tests", "Fax Form Builds",
+            "Letter Builds/Edit", "Letter Content Tests", "Letter Trigger Tests",
+            "Med Policy Builds", "Med Policy Content Tests", "Med Policy Trigger Tests",
+            "Other Items",
+        ]
+        cls = ["Johnson & Johnson", "Pfizer Inc.", "Everest Clinical Care"]
+        scens = ["Denial", "Approval", "Split Decision", "IRE Review", "Dismissal", "Withdrawal"]
+        now = datetime.utcnow()
+        t_num = 1001
+        total_t = 0
+
+        for month_offset in range(5, -1, -1):
+            y, m = now.year, now.month - month_offset
+            while m <= 0:
+                m += 12
+                y -= 1
+            for _ in range(rng.randint(20, 28)):
+                day = rng.randint(1, 26)
+                created = datetime(y, m, day, rng.randint(8, 18), rng.randint(0, 59))
+                if created > now:
+                    created = now - timedelta(days=rng.randint(1, 14))
+                status = rng.choices(
+                    ["Completed", "In Progress", "Open", "Blocked", "Reopened"],
+                    weights=[65, 15, 10, 5, 5],
+                )[0]
+                due = created + timedelta(days=rng.randint(2, 10))
+                completed = (
+                    created + timedelta(days=rng.randint(1, 9), hours=rng.randint(0, 12))
+                    if status == "Completed"
+                    else None
+                )
+                assignee = rng.choice(users)
+                cat = rng.choice(cats)
+                client_name = rng.choice(cls)
+                t = TrackerTicket(
+                    ticket_number=f"DF-{t_num}",
+                    tracker_source="Jira",
+                    title=f"{cat} for {client_name}",
+                    assignee_id=assignee.id,
+                    status=status,
+                    priority=rng.choice(["Low", "Medium", "High"]),
+                    task_category=cat,
+                    client=client_name,
+                    scenario_group=rng.choice(scens),
+                    created_at=created,
+                    completed_at=completed,
+                    due_date=due,
+                    external_url=f"https://jira.example.local/browse/DF-{t_num}",
+                )
+                db.add(t)
+                db.flush()
+                t_num += 1
+                total_t += 1
+
+                if status in ("Completed", "In Progress"):
+                    db.add(
+                        WorkLog(
+                            user_id=assignee.id,
+                            ticket_id=t.id,
+                            action_type=rng.choice(["Build", "Edit", "Content Test", "Trigger Test", "Review"]),
+                            duration_minutes=rng.randint(25, 160),
+                            processed_at=completed or created,
+                            notes="Processed compliance task",
+                        )
+                    )
+
+                if rng.random() < 0.14:
+                    etype = rng.choice(["Naming Convention", "Content", "Trigger", "Translation", "Formatting", "Other"])
+                    resolved = rng.random() < 0.6
+                    db.add(
+                        ErrorRecord(
+                            user_id=assignee.id,
+                            ticket_id=t.id,
+                            error_type=etype,
+                            severity=rng.choice(["Low", "Medium", "High", "Critical"]),
+                            description=f"{etype} issue detected on {t.ticket_number}",
+                            detected_at=created + timedelta(hours=rng.randint(1, 12)),
+                            resolved_at=(created + timedelta(days=rng.randint(1, 5))) if resolved else None,
+                            resolved_by_id=assignee.id if resolved else None,
+                        )
+                    )
+
+        db.add(
+            AuditLog(
+                actor="System",
+                role="Admin",
+                action="PERFORMANCE_DATA_SEEDED",
+                target="tracker_tickets",
+                status="Reviewed",
+                details=f"Seeded {len(users)} users and {total_t} tickets across 6 months.",
             )
         )
         db.commit()

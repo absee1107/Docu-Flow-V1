@@ -8,14 +8,16 @@ from typing import List, Optional
 from fastapi import FastAPI, Depends, UploadFile, File, Form, HTTPException, Query, Response, Header
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse, JSONResponse
-from sqlalchemy import func
+from sqlalchemy import func, text
 from sqlalchemy.orm import Session
 
 from database import Base, engine, get_db, SessionLocal
 import models
 import schemas
 from seed import seed_database
-from routers import linked_documents
+from seed_tracker_file import seed_tracker_file
+from scheduler import start_scheduler, stop_scheduler
+from routers import linked_documents, performance, tracker
 from convention_validator import build_convention_string
 from diff_engine import compute_document_diff, extract_text_from_upload
 from report_generator import generate_audit_markdown, generate_audit_pdf
@@ -108,15 +110,34 @@ TASK_CODE_MAP = {
 }
 
 
+def _ensure_sqlite_columns():
+    """Safely adds optional new columns to existing SQLite tables without dropping data."""
+    if not str(engine.url).startswith("sqlite"):
+        return
+    with engine.begin() as conn:
+        for table, col in (
+            ("document_versions", "ticket_number"),
+            ("version_comparisons", "ticket_number"),
+            ("linked_documents", "ticket_number"),
+        ):
+            existing = {row[1] for row in conn.execute(text(f"PRAGMA table_info({table})")).fetchall()}
+            if existing and col not in existing:
+                conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {col} VARCHAR DEFAULT ''"))
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
+    _ensure_sqlite_columns()
     db = SessionLocal()
     try:
         seed_database(db)
     finally:
         db.close()
+    seed_tracker_file()
+    start_scheduler()
     yield
+    stop_scheduler()
 
 
 app = FastAPI(
@@ -141,6 +162,8 @@ app.add_middleware(
 )
 
 app.include_router(linked_documents.router)
+app.include_router(performance.router)
+app.include_router(tracker.router)
 
 
 def _active_actor(role: Optional[str]) -> tuple[str, str]:
