@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_LTT_DismissalFTPTrigger_Dismissed_FTP_Pfizer_v2.docx
+Version: v2
+Task Category: Letter Trigger Tests
+Scenario: Dismissal
+Status Condition: Dismissed
+Client: Pfizer Inc.
+LOB: MEDICAID
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Dismissal workflow routing via FTP.

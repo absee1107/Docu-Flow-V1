@@ -11,11 +11,13 @@ from apscheduler.triggers.interval import IntervalTrigger
 
 from database import SessionLocal
 from tracker_connector import sync_tracker
+from lifecycle_worker import run_lifecycle_pass
 
 logger = logging.getLogger("docuflow.scheduler")
 
 _scheduler: Optional[BackgroundScheduler] = None
 JOB_ID = "tracker_sync_job"
+LIFECYCLE_JOB_ID = "lifecycle_pass_job"
 
 
 def _run_sync():
@@ -27,6 +29,17 @@ def _run_sync():
         logger.info("Scheduled sync done: %s", res.get("message"))
     except Exception as exc:
         logger.exception("Scheduled sync failed: %s", exc)
+    finally:
+        db.close()
+
+
+def _run_lifecycle():
+    db = SessionLocal()
+    try:
+        res = run_lifecycle_pass(db)
+        logger.info("Scheduled lifecycle pass done: %s", res)
+    except Exception as exc:
+        logger.exception("Scheduled lifecycle pass failed: %s", exc)
     finally:
         db.close()
 
@@ -48,6 +61,15 @@ def start_scheduler() -> Optional[BackgroundScheduler]:
         trigger=IntervalTrigger(minutes=interval),
         id=JOB_ID,
         name="Tracker Sync",
+        replace_existing=True,
+        max_instances=1,
+        coalesce=True,
+    )
+    _scheduler.add_job(
+        _run_lifecycle,
+        trigger=IntervalTrigger(hours=24),
+        id=LIFECYCLE_JOB_ID,
+        name="Daily Storage Lifecycle Pass",
         replace_existing=True,
         max_instances=1,
         coalesce=True,

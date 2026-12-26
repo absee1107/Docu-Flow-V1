@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_LTT_AddInfoManualTrig_ProviderAction_FTP_JJ_v1.docx
+Version: v1
+Task Category: Letter Trigger Tests
+Scenario: Pending / Additional Info
+Status Condition: Provider Action
+Client: Johnson & Johnson
+LOB: COMMERCIAL
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Pending / Additional Info workflow routing via FTP.

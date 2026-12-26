@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_FFTT_IREReopenUrgent_IREReviewReopenUrgent_FAX_Pfizer_v2.pdf
+Version: v2
+Task Category: Fax Form Trigger Tests
+Scenario: IRE Review
+Status Condition: IRE Review Reopen (Manual)
+Client: Pfizer Inc.
+LOB: COMMERCIAL
+Channel: FAX
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for IRE Review workflow routing via FAX.

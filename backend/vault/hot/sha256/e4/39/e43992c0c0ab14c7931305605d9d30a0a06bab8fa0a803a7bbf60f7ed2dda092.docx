@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_LCT_WithdrawalConfirm_Withdrawn_FTP_Everest_v2.docx
+Version: v2
+Task Category: Letter Content Tests
+Scenario: Withdrawal
+Status Condition: Withdrawn
+Client: Everest Clinical Care
+LOB: MEDICAID
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Withdrawal workflow routing via FTP.

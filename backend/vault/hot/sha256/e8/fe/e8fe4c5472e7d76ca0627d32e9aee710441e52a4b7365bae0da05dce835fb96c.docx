@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_LCT_OONNoticeLanguage_Denied_FTP_JJ_v3.docx
+Version: v3
+Task Category: Letter Content Tests
+Scenario: Denial
+Status Condition: Denied
+Client: Johnson & Johnson
+LOB: COMMERCIAL
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Denial workflow routing via FTP.

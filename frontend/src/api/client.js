@@ -315,4 +315,56 @@ export const api = {
     request('/performance/tracker/sync', {
       method: 'POST',
     }),
+
+  // Unified Storage Vault, Integrity & Tiering
+  getVaultHealth: () => request('/vault/health'),
+  verifyIntegrity: (documentId) => request(`/vault/documents/${documentId}/verify-integrity`),
+  getVersionDownloadUrl: (versionId) => `${API_BASE}/vault/versions/${versionId}/download`,
+  downloadVersion: async (versionId, fallbackName = `version_${versionId}`) => {
+    const token = getAuthToken();
+    const res = await fetch(`${API_BASE}/vault/versions/${versionId}/download`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) throw new Error(`Download failed (HTTP ${res.status})`);
+    const disp = res.headers.get('Content-Disposition') || '';
+    const match = disp.match(/filename="([^"]+)"/);
+    const filename = match ? match[1] : fallbackName;
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  },
+  getVersionStorageMeta: (versionId) => request(`/vault/versions/${versionId}/metadata`),
+  setVersionTier: (versionId, tier) =>
+    request(`/vault/versions/${versionId}/tier${buildQuery({ tier })}`, {
+      method: 'POST',
+    }),
+
+  // Full Lineage Graph & Unified Registry
+  getTemplateLineage: (templateId) => request(`/lineage/template/${templateId}`),
+  getDocumentLineage: (linkedDocumentId) => request(`/lineage/document/${linkedDocumentId}`),
+  getRegistry: (params = {}) => request(`/lineage/registry${buildQuery(params)}`),
+
+  // Storage Lifecycle, Retention & Two-Person Purge Approval
+  getRetentionPolicies: () => request('/lifecycle/policies'),
+  updateRetentionPolicy: (id, payload) =>
+    request(`/lifecycle/policies/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  runLifecycle: () => request('/lifecycle/run', { method: 'POST' }),
+  getStorageUsage: () => request('/lifecycle/storage-usage'),
+  requestPurge: (documentVersionId, reason) =>
+    request('/lifecycle/purge/request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ document_version_id: documentVersionId, reason }),
+    }),
+  listPendingPurges: () => request('/lifecycle/purge/pending'),
+  approvePurge: (id) => request(`/lifecycle/purge/${id}/approve`, { method: 'POST' }),
+  rejectPurge: (id) => request(`/lifecycle/purge/${id}/reject`, { method: 'POST' }),
 };

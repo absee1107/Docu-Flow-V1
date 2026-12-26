@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_OTH_TranslationVendorMap_MedicaidOnly_FTP_Everest_v1.xlsx
+Version: v1
+Task Category: Other Items
+Scenario: All
+Status Condition: Medicaid Only
+Client: Everest Clinical Care
+LOB: COMMERCIAL
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for All workflow routing via FTP.

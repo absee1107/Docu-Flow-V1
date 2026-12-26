@@ -16,8 +16,10 @@ import models
 import schemas
 from seed import seed_database
 from seed_tracker_file import seed_tracker_file
+from seed_retention import seed_retention_policies, backfill_document_version_hashes
+from azure_storage import get_storage, sha256_bytes, chain_hash as compute_chain_hash, _mime_for_ext
 from scheduler import start_scheduler, stop_scheduler
-from routers import linked_documents, performance, tracker
+from routers import linked_documents, performance, tracker, vault, lineage, lifecycle
 from convention_validator import build_convention_string
 from diff_engine import compute_document_diff, extract_text_from_upload
 from report_generator import generate_audit_markdown, generate_audit_pdf
@@ -115,14 +117,22 @@ def _ensure_sqlite_columns():
     if not str(engine.url).startswith("sqlite"):
         return
     with engine.begin() as conn:
-        for table, col in (
-            ("document_versions", "ticket_number"),
-            ("version_comparisons", "ticket_number"),
-            ("linked_documents", "ticket_number"),
+        for table, col, ddl in (
+            ("document_versions", "ticket_number", "VARCHAR DEFAULT ''"),
+            ("document_versions", "content_hash", "VARCHAR DEFAULT ''"),
+            ("document_versions", "previous_hash", "VARCHAR DEFAULT ''"),
+            ("document_versions", "chain_hash", "VARCHAR DEFAULT ''"),
+            ("document_versions", "storage_backend", "VARCHAR DEFAULT 'local'"),
+            ("document_versions", "storage_key", "VARCHAR DEFAULT ''"),
+            ("document_versions", "file_size_bytes", "INTEGER DEFAULT 0"),
+            ("document_versions", "mime_type", "VARCHAR DEFAULT 'text/plain'"),
+            ("document_versions", "legal_hold", "BOOLEAN DEFAULT 0"),
+            ("version_comparisons", "ticket_number", "VARCHAR DEFAULT ''"),
+            ("linked_documents", "ticket_number", "VARCHAR DEFAULT ''"),
         ):
             existing = {row[1] for row in conn.execute(text(f"PRAGMA table_info({table})")).fetchall()}
             if existing and col not in existing:
-                conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {col} VARCHAR DEFAULT ''"))
+                conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {col} {ddl}"))
 
 
 @asynccontextmanager
@@ -132,6 +142,8 @@ async def lifespan(app: FastAPI):
     db = SessionLocal()
     try:
         seed_database(db)
+        seed_retention_policies(db)
+        backfill_document_version_hashes(db)
     finally:
         db.close()
     seed_tracker_file()
@@ -164,6 +176,9 @@ app.add_middleware(
 app.include_router(linked_documents.router)
 app.include_router(performance.router)
 app.include_router(tracker.router)
+app.include_router(vault.router)
+app.include_router(lineage.router)
+app.include_router(lifecycle.router)
 
 
 def _active_actor(role: Optional[str]) -> tuple[str, str]:
@@ -952,6 +967,7 @@ async def upload_changed_document(
     delivery_channel: Optional[str] = Form(None),
     lob: Optional[str] = Form(None),
     pasted_text: Optional[str] = Form(None),
+    ticket_number: Optional[str] = Form(""),
     actor_role: Optional[str] = Form("Admin"),
     file: Optional[UploadFile] = File(None),
     db: Session = Depends(get_db),
@@ -963,8 +979,11 @@ async def upload_changed_document(
     if file is not None:
         raw_bytes = await file.read()
         new_text = extract_text_from_upload(file.filename or "", raw_bytes)
+        upload_ext = (file.filename or "txt").rsplit(".", 1)[-1].lower() if "." in (file.filename or "") else "txt"
     elif pasted_text and pasted_text.strip():
         new_text = pasted_text.replace("\r\n", "\n")
+        raw_bytes = new_text.encode("utf-8")
+        upload_ext = doc.file_name.rsplit(".", 1)[-1].lower() if "." in doc.file_name else "txt"
     else:
         raise HTTPException(status_code=400, detail="Please upload a file or paste revised document text.")
 
@@ -1003,6 +1022,20 @@ async def upload_changed_document(
     old_ver_label = prev_ver.version if prev_ver else "v0"
     actor, role = _active_actor(actor_role)
 
+    # Store immutable content-addressed blob & chain hash
+    storage = get_storage()
+    c_hash = sha256_bytes(raw_bytes)
+    s_key = storage.put(c_hash, raw_bytes, ext=upload_ext)
+    latest_ver = (
+        db.query(models.DocumentVersion)
+        .filter_by(document_id=doc.id)
+        .order_by(models.DocumentVersion.id.desc())
+        .first()
+    )
+    prev_hash = latest_ver.content_hash if (latest_ver and latest_ver.content_hash) else ""
+    c_chain = compute_chain_hash(c_hash, prev_hash)
+    clean_ticket = (ticket_number or "").strip()
+
     db.add(
         models.DocumentVersion(
             document_id=doc.id,
@@ -1010,9 +1043,26 @@ async def upload_changed_document(
             effective_date=str(date.today()),
             raw_content=new_text,
             uploaded_by=actor,
+            ticket_number=clean_ticket,
+            content_hash=c_hash,
+            previous_hash=prev_hash,
+            chain_hash=c_chain,
+            storage_backend=storage.name,
+            storage_key=s_key,
+            file_size_bytes=len(raw_bytes),
+            mime_type=_mime_for_ext(upload_ext),
         )
     )
     doc.current_version = new_version.strip()
+    log_audit(
+        db,
+        "DOCUMENT_VERSION_UPLOADED",
+        f"{doc.file_name} ({new_version.strip()})",
+        f"sha256={c_hash[:12]} | backend={storage.name} | ticket={clean_ticket or 'N/A'}",
+        actor,
+        role,
+        "Reviewed",
+    )
 
     diff_result = compute_document_diff(old_text, new_text)
     sections_changed = ", ".join(c["section_name"] for c in diff_result["clause_summary"]) or "Minor formatting"
@@ -1029,6 +1079,7 @@ async def upload_changed_document(
         sections_changed=sections_changed,
         audit_status="Pending Review",
         compared_date=str(date.today()),
+        ticket_number=clean_ticket,
         diff_json=json.dumps(diff_result),
     )
     db.add(comp)

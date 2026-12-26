@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_OTH_FaxRoutingTable_All_FAX_Pfizer_v2.csv
+Version: v2
+Task Category: Other Items
+Scenario: All
+Status Condition: All
+Client: Pfizer Inc.
+LOB: MEDICAID
+Channel: FAX
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for All workflow routing via FAX.

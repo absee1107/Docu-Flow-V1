@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_FFB_ReconsiderationDenial_Denied_FAX_Pfizer_v3.pdf
+Version: v3
+Task Category: Fax Form Builds
+Scenario: Denial
+Status Condition: Denied
+Client: Pfizer Inc.
+LOB: MEDICAID
+Channel: FAX
+Translation Rule: Uses translation-Medicaid Only
+Coverage Terms:
+Standard operational compliance template configured for Denial workflow routing via FAX.

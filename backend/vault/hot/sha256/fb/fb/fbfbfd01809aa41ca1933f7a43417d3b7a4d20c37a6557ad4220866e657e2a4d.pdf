@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_MPB_PharmacySpecialty_Denied_FTP_JJ_v1.pdf
+Version: v1
+Task Category: Med Policy Builds
+Scenario: Denial
+Status Condition: Denied
+Client: Johnson & Johnson
+LOB: MEDICAID
+Channel: FTP
+Translation Rule: Uses translation-Medicaid Only
+Coverage Terms:
+Standard operational compliance template configured for Denial workflow routing via FTP.

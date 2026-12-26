@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_LTT_ReopenSplitTrigger_SplitDecision_FTP_Everest_v2.docx
+Version: v2
+Task Category: Letter Trigger Tests
+Scenario: Split Decision
+Status Condition: Split Decision
+Client: Everest Clinical Care
+LOB: MEDICAID
+Channel: FTP
+Translation Rule: Uses translation-Medicaid Only
+Coverage Terms:
+Standard operational compliance template configured for Split Decision workflow routing via FTP.

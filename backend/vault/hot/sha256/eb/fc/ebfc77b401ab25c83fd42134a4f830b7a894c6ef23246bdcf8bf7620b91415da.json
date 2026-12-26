@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_OTH_SLATurnaroundRules_Urgent_FAX_Pfizer_v1.json
+Version: v1
+Task Category: Other Items
+Scenario: IRE Review
+Status Condition: Urgent
+Client: Pfizer Inc.
+LOB: MEDICAID
+Channel: FAX
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for IRE Review workflow routing via FAX.

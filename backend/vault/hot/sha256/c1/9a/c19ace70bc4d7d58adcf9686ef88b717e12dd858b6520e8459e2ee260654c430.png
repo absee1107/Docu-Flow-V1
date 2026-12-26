@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_OTH_LogoHeaderAsset_Approved_FTP_Everest_v1.png
+Version: v1
+Task Category: Other Items
+Scenario: Approval
+Status Condition: Approved
+Client: Everest Clinical Care
+LOB: MEDICAID
+Channel: FTP
+Translation Rule: Uses translation-Medicaid Only
+Coverage Terms:
+Standard operational compliance template configured for Approval workflow routing via FTP.

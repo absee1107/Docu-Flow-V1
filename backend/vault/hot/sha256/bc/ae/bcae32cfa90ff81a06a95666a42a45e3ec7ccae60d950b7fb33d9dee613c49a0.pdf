@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_FFCT_VTAckForm_ManualAny_FAX_Everest_v1.pdf
+Version: v1
+Task Category: FAX Forms Content Tests
+Scenario: VT Acknowledgement
+Status Condition: ANY
+Client: Everest Clinical Care
+LOB: COMMERCIAL
+Channel: FAX
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for VT Acknowledgement workflow routing via FAX.

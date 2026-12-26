@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_MPB_MedicalNecessityIVB_Denied_FTP_Pfizer_v1.pdf
+Version: v1
+Task Category: Med Policy Builds
+Scenario: Denial
+Status Condition: Denied
+Client: Pfizer Inc.
+LOB: MEDICAID
+Channel: FTP
+Translation Rule: Uses translation-Medicaid Only
+Coverage Terms:
+Standard operational compliance template configured for Denial workflow routing via FTP.

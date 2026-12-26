@@ -1,0 +1,626 @@
+{
+  "sha256/68/52/68520f4966283d79c53a453981a37c824bbd6e26b0143c0491198bcbd36345bf.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 365,
+    "last_modified": "2026-12-26T13:45:25.208101"
+  },
+  "sha256/6c/e9/6ce94bd9a7597960302b3d327e9fd1e525f35c340aff1fd49dba3781b47ce6d7.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 383,
+    "last_modified": "2026-12-26T13:45:25.219217"
+  },
+  "sha256/90/c2/90c2c569fcefc48426cce19f7115ac20dbd76842f08491f75d4cd7e3f512558f.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 387,
+    "last_modified": "2026-12-26T13:45:25.230338"
+  },
+  "sha256/e6/3f/e63f6271fc5c6be5954581fe1cf3ee3402cb2599d57c9d1cfcdd8e95e0750a45.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 406,
+    "last_modified": "2026-12-26T13:45:25.241981"
+  },
+  "sha256/47/5a/475a040223c0167762ceb8eadd08b4b8b995b0cf641041e673c1cd407198cbd6.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 369,
+    "last_modified": "2026-12-26T13:45:25.254795"
+  },
+  "sha256/bb/ee/bbeed2952e9aaaebde8b8a382cb2dc7f6ef0c409a0624c5f2e83ab510715889c.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 407,
+    "last_modified": "2026-12-26T13:45:25.267835"
+  },
+  "sha256/bc/ae/bcae32cfa90ff81a06a95666a42a45e3ec7ccae60d950b7fb33d9dee613c49a0.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 383,
+    "last_modified": "2026-12-26T13:45:25.279769"
+  },
+  "sha256/1a/48/1a48526184281159c1cb8923df1d33d871a30f5c8fd514b1f4879e51a7faf2ea.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 372,
+    "last_modified": "2026-12-26T13:45:25.294746"
+  },
+  "sha256/1d/f8/1df891111fbab6e215ec0836300b9d0b8ea275161266a480ff0a1968d8b9b386.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 366,
+    "last_modified": "2026-12-26T13:45:25.307766"
+  },
+  "sha256/e1/2f/e12f35932f33b8f1b69b856a666e9aa441b4bc88bb74dd52b485369508455b7d.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 373,
+    "last_modified": "2026-12-26T13:45:25.319450"
+  },
+  "sha256/bd/d4/bdd44e40c9ff008778203d9c08cd8b0f4075592e5ee85d9006c42d411386dfdb.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 353,
+    "last_modified": "2026-12-26T13:45:25.331407"
+  },
+  "sha256/d7/e7/d7e7c730f905df647f8b975e2c8e33de08960019114ff191691b458e4b2c6b5b.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 353,
+    "last_modified": "2026-12-26T13:45:25.342757"
+  },
+  "sha256/db/2e/db2ebf2cde607d3459711ae50f89765ff8596bd7d6f858ab464ea8d37c74370b.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 376,
+    "last_modified": "2026-12-26T13:45:25.353513"
+  },
+  "sha256/e4/4d/e44df1f0c9e4c4e3c0bd98d03c698fe37228ddb6e9d8e8e081518774d5c0ae13.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 391,
+    "last_modified": "2026-12-26T13:45:25.363766"
+  },
+  "sha256/47/e7/47e7cd8c63e8e6bed45845ff2ff873cf4abb7eb183cff3a226f22cefdd7db375.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 394,
+    "last_modified": "2026-12-26T13:45:25.374522"
+  },
+  "sha256/e4/02/e40288895209c23f9d5d4f20f24497358df7bc7e5ff198848d22a809a5c0dd5f.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 396,
+    "last_modified": "2026-12-26T13:45:25.385502"
+  },
+  "sha256/cf/b3/cfb3cfac92d50cc5761448d72b3fb9fbdaa1122e57d2595c663aab35a3b8ba7e.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 388,
+    "last_modified": "2026-12-26T13:45:25.395522"
+  },
+  "sha256/20/33/203343ed59adc744d52e8572b3d3575a11dd28ed2ebd7e7879fe370c9835ed5a.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 388,
+    "last_modified": "2026-12-26T13:45:25.405837"
+  },
+  "sha256/b1/e0/b1e01f21b01a6584fb71cbc9784125232f3e69740e9ca4226910abc47b003da7.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 402,
+    "last_modified": "2026-12-26T13:45:25.417284"
+  },
+  "sha256/c4/cf/c4cf2aeb8b6c09917cf6c5a89dbada9205fa814e5a0cd41b1d4ce070850c699f.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 371,
+    "last_modified": "2026-12-26T13:45:25.429375"
+  },
+  "sha256/fb/db/fbdb3ed69b04452934290f4aa9c5b36d96388498bee930767c3a341de0442484.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 360,
+    "last_modified": "2026-12-26T13:45:25.443962"
+  },
+  "sha256/29/67/29673ad82454f51d5ee0603a85b625353424af9d17fc5e5138544c9777961ddb.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 360,
+    "last_modified": "2026-12-26T13:45:25.454905"
+  },
+  "sha256/dc/3b/dc3bea04aa1e7495dddde2e5591cef12867dc722a82f36981de51b99f7aeda6c.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 377,
+    "last_modified": "2026-12-26T13:45:25.465961"
+  },
+  "sha256/fa/7d/fa7d00cb0ccd8b17889ad3059459db311fe09d2033933d20840c75c246302963.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 374,
+    "last_modified": "2026-12-26T13:45:25.477090"
+  },
+  "sha256/fb/9d/fb9d7565d03d644bf5ace8f32d4436fc4d75cfe3c9b1fdb70eebf3b3acf65009.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 354,
+    "last_modified": "2026-12-26T13:45:25.486989"
+  },
+  "sha256/55/bf/55bf66f7afccdb388aee9599913037d8c77ac01ffcfddb418583b815f03b136a.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 359,
+    "last_modified": "2026-12-26T13:45:25.498397"
+  },
+  "sha256/66/3a/663ae474ef78bc704e5690d023eb8702a82755d1b2afdd5307bbc00a0442a16f.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 392,
+    "last_modified": "2026-12-26T13:45:25.509540"
+  },
+  "sha256/dd/d6/ddd6e95e0150cba9a353cc1987d8e5ffcad8b3bfcfcfa41deb70a235157afb0f.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 352,
+    "last_modified": "2026-12-26T13:45:25.524833"
+  },
+  "sha256/07/30/073066d785b7f4fada746585a07cb1630d6010a777317a2d76d88f886398e654.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 357,
+    "last_modified": "2026-12-26T13:45:25.537329"
+  },
+  "sha256/89/f0/89f0ad792704eb1d1dba5c681f8337adb531f45422f5398833ad6ab2bdca90c5.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 409,
+    "last_modified": "2026-12-26T13:45:25.548604"
+  },
+  "sha256/23/89/2389e3dc3bc404daadd6b1455f00e3d86cd83f79d552382105844b6c38ae443b.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 358,
+    "last_modified": "2026-12-26T13:45:25.560754"
+  },
+  "sha256/31/05/3105b8067bf43372de78a4a6b42bddb59566f9d64a63809c9b13f8c66dd10ac8.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 567,
+    "last_modified": "2026-12-26T13:45:25.573003"
+  },
+  "sha256/99/da/99da09c856fc034a3a87d4e8c217e39c1e74160bb0007cac7c84e003e00a3ed9.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 551,
+    "last_modified": "2026-12-26T13:45:25.790688"
+  },
+  "sha256/97/c7/97c752683a8f425ab1bc65797deb25322ddd87bca1b98a580f21f9b12c3c758b.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 362,
+    "last_modified": "2026-12-26T13:45:25.807113"
+  },
+  "sha256/68/40/6840bd0c3243f395b3447173260c4fa1fa97fc105fedc9cd51c658f66c2ef473.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 395,
+    "last_modified": "2026-12-26T13:45:25.819235"
+  },
+  "sha256/b5/a1/b5a131c2cbd16c27eb96cc49894015a6ecde5bd600eb121d58cb0849eefa61a0.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 372,
+    "last_modified": "2026-12-26T13:45:25.830711"
+  },
+  "sha256/31/c1/31c15d20af7dcc5cd1ae638ad76f1d6684c34c616060d405910603b064e2bb02.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 349,
+    "last_modified": "2026-12-26T13:45:25.845509"
+  },
+  "sha256/03/23/03238b3bc5bc3518df102c1dce2c5918b0ed6a7ab7ab82963f03fab1bde7410b.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 368,
+    "last_modified": "2026-12-26T13:45:25.858640"
+  },
+  "sha256/da/48/da48c014fb1333608a12edf90b1d1e589bdc582a10215e151141f8e2a07f8e75.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 364,
+    "last_modified": "2026-12-26T13:45:25.870753"
+  },
+  "sha256/02/de/02de351970009aaae32faeaf5d3c57be2e16f6ca03615566a8f1e25b5032fa27.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 246,
+    "last_modified": "2026-12-26T13:45:25.881436"
+  },
+  "sha256/e7/a1/e7a1d1f2dfdf1a8724d7698c30b38fd4a2b7f917dfe9e7ec0befda7d29623c42.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 246,
+    "last_modified": "2026-12-26T13:45:25.891621"
+  },
+  "sha256/a2/a8/a2a81fb89f2d87f3b72d1b0a804739034e281f3c52ee956ff7e3d57ed1d17b8b.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 372,
+    "last_modified": "2026-12-26T13:45:25.903594"
+  },
+  "sha256/4c/f2/4cf22696d3940cb5ff1b1ea2430a43065e6ed6612582481472d916f67ccb660e.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 362,
+    "last_modified": "2026-12-26T13:45:25.915869"
+  },
+  "sha256/01/5d/015d8c4f84c77df9315e53fc1704b32d0ca67da3ed9911553a47019b5653ddbe.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 364,
+    "last_modified": "2026-12-26T13:45:25.927896"
+  },
+  "sha256/f3/09/f3095e0e51f68299fbbd5deec91d495886cda63d7da9c999e18ed3f9282670c8.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 358,
+    "last_modified": "2026-12-26T13:45:25.941059"
+  },
+  "sha256/6d/6c/6d6cdd40ba753c8d36f25df906ad989300665f772a6eac2446f402337a73fd91.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 455,
+    "last_modified": "2026-12-26T13:45:25.951664"
+  },
+  "sha256/77/44/77449b8dff8f8401a069d6ae9de100fae5335f2e0c27cd6c2f62af79532c2610.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 374,
+    "last_modified": "2026-12-26T13:45:25.963734"
+  },
+  "sha256/f9/f0/f9f0aa97e2e4c66ba8d67e21dd949c61af636f80ffb04616232c6eea3caa37a2.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 364,
+    "last_modified": "2026-12-26T13:45:25.975147"
+  },
+  "sha256/fe/93/fe93d5154208f52e496739e6c38241dc71b07e09d10c285e9f7f644b40c056a8.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 403,
+    "last_modified": "2026-12-26T13:45:25.986883"
+  },
+  "sha256/d8/82/d882cd21851c9fac1f804dd06844241a23c6bb81ce207b2bf7a9f3cd0a2f1d3d.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 369,
+    "last_modified": "2026-12-26T13:45:26.000768"
+  },
+  "sha256/c8/d4/c8d42026308e2a629ce0becbb726b4da3884cfc903a6a9dc7cd01bd4588ea693.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 367,
+    "last_modified": "2026-12-26T13:45:26.020199"
+  },
+  "sha256/69/c0/69c092a8005cd7e13c0667798245e05e7492b38efb3a61b837cedbdbeedcb9e7.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 367,
+    "last_modified": "2026-12-26T13:45:26.033339"
+  },
+  "sha256/e4/39/e43992c0c0ab14c7931305605d9d30a0a06bab8fa0a803a7bbf60f7ed2dda092.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 374,
+    "last_modified": "2026-12-26T13:45:26.044723"
+  },
+  "sha256/e8/fe/e8fe4c5472e7d76ca0627d32e9aee710441e52a4b7365bae0da05dce835fb96c.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 355,
+    "last_modified": "2026-12-26T13:45:26.056855"
+  },
+  "sha256/ee/2f/ee2fc90e4063fed42a730fc92d7fb4a1712d4038e9c12b8391b9118c047f4bd2.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 354,
+    "last_modified": "2026-12-26T13:45:26.070077"
+  },
+  "sha256/44/ef/44ef33ba993847f95856696dbec821c022ea40a844b3b8951f85ab2a5317b00a.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 395,
+    "last_modified": "2026-12-26T13:45:26.082942"
+  },
+  "sha256/53/c4/53c468acf689a4a020ab51f64cc971dbdc98b4ceb9a6ec665a4097de47afa676.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 363,
+    "last_modified": "2026-12-26T13:45:26.135512"
+  },
+  "sha256/a0/96/a096dbe2141e6a2b753523204e2d3161cb4814bae1d2f75f2584175a3958a312.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 375,
+    "last_modified": "2026-12-26T13:45:26.167456"
+  },
+  "sha256/eb/46/eb463bfc629367d2c037a8208d73fefcf5f97761f03c44d6b954f443a954d087.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 355,
+    "last_modified": "2026-12-26T13:45:26.192330"
+  },
+  "sha256/54/92/5492a5ab75be3ae9285ae882a15478b28116d26cf31ff6df60bb46888d7754b6.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 404,
+    "last_modified": "2026-12-26T13:45:26.210881"
+  },
+  "sha256/4f/11/4f117c882adecf122c075b690ccc2a6c6d9edcd723bc459d527a96bd0328bf28.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 410,
+    "last_modified": "2026-12-26T13:45:26.235063"
+  },
+  "sha256/96/17/9617c28cf350f6362132f855be3739fe510359c49ead5b30924403ce73f014c3.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 363,
+    "last_modified": "2026-12-26T13:45:26.247803"
+  },
+  "sha256/86/39/8639553086388dad68a5a733efe7cb541b9e7ab43c631efed414edd3c69cb055.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 378,
+    "last_modified": "2026-12-26T13:45:26.265126"
+  },
+  "sha256/b4/e1/b4e1dcac591598ab9907590ab1a366ed2b72f505eb3f464841522e5ec9a1a182.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 373,
+    "last_modified": "2026-12-26T13:45:26.280081"
+  },
+  "sha256/42/1f/421f437a5e394a8a7a2503f331f84586d5b9195603f1e22f5a56513a5abf9b51.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 351,
+    "last_modified": "2026-12-26T13:45:26.294272"
+  },
+  "sha256/08/6f/086ff4df81b2d1a9ee1f56240f83afddf9804bc70dc95c88db28b8edf59d2754.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 359,
+    "last_modified": "2026-12-26T13:45:26.310161"
+  },
+  "sha256/ae/bc/aebcf181eeb4b35e54b0a0d61dd5760e9f598e783e69bfe2240b11938ab3c2c2.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 359,
+    "last_modified": "2026-12-26T13:45:26.327404"
+  },
+  "sha256/f5/ca/f5caec0d20e5c72921ea0f6afbe85a71eefaf5fda74373ce935be4829bfce66d.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 367,
+    "last_modified": "2026-12-26T13:45:26.345499"
+  },
+  "sha256/96/3f/963f5381744645b091e41aa6cc7cc6b9a0d0c705c800b9335c3f7ec1688b6e4c.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 380,
+    "last_modified": "2026-12-26T13:45:26.359611"
+  },
+  "sha256/9f/d7/9fd7e9642ea6f8d6fea4c94bc8536c6297654ceacba374320e043fa23d7b48a8.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 374,
+    "last_modified": "2026-12-26T13:45:26.372531"
+  },
+  "sha256/95/ad/95add7dcf39cbf9cd5e1a13a56ec145d3a7e52a3812ae81a889ee65f00a3a5af.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 363,
+    "last_modified": "2026-12-26T13:45:26.386782"
+  },
+  "sha256/ce/79/ce796aa75809018cacbee769353628a9eb887c180b804eb943ea4a6c09aa30bf.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 401,
+    "last_modified": "2026-12-26T13:45:26.399847"
+  },
+  "sha256/e3/1f/e31fa3bcba21f971baa06749eec18bd095506db7bdb8166d455216bcdd2daba1.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 370,
+    "last_modified": "2026-12-26T13:45:26.411955"
+  },
+  "sha256/fb/fb/fbfbfd01809aa41ca1933f7a43417d3b7a4d20c37a6557ad4220866e657e2a4d.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 359,
+    "last_modified": "2026-12-26T13:45:26.424512"
+  },
+  "sha256/bf/55/bf558ad423d37e0100a5ee626af8f92a1f09111c847187b1f5185a25b4b61291.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 363,
+    "last_modified": "2026-12-26T13:45:26.437392"
+  },
+  "sha256/6c/17/6c17712030b0a376c6e055f108c6289164ed4fa2b039afb63a91b525badeecf2.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 357,
+    "last_modified": "2026-12-26T13:45:26.447766"
+  },
+  "sha256/8e/c4/8ec4f7b10f45986146960846b1404b16b1a6471dd9f1b65716cb5209e6118115.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 376,
+    "last_modified": "2026-12-26T13:45:26.458976"
+  },
+  "sha256/69/da/69da70bb1087e08832feb24b7575853b3eb29c4e39d090a3a24447c44129f608.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 357,
+    "last_modified": "2026-12-26T13:45:26.471006"
+  },
+  "sha256/a0/2f/a02f28f82a5b66779776d504b51f7f318a8f2dff83bba0e39827a6d76eb375d4.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 396,
+    "last_modified": "2026-12-26T13:45:26.482698"
+  },
+  "sha256/83/62/836289ebbf5f7ffb6fe1dc29f54ff0193673042139bfbbab1c677eb5278191ec.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 376,
+    "last_modified": "2026-12-26T13:45:26.498990"
+  },
+  "sha256/77/9a/779add5a27ed690d91aa4e3454ee4c3836fce100ffb397428062803dee4b1c44.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 378,
+    "last_modified": "2026-12-26T13:45:26.511502"
+  },
+  "sha256/d5/ed/d5ed14cbd3d0d398c80ce175d9595f046d2ab3e8d87078a05aa5adbea1578b3d.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 359,
+    "last_modified": "2026-12-26T13:45:26.524183"
+  },
+  "sha256/94/92/9492d1edf933c1011ce30a5d967d8d8885386ee4b7b2840521062aa4267dd7fd.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 383,
+    "last_modified": "2026-12-26T13:45:26.538017"
+  },
+  "sha256/23/76/2376917a4ecb7078dd75de98a36a05d4e728d6d7a1c7b83475a05a94fbb441fa.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 360,
+    "last_modified": "2026-12-26T13:45:26.551115"
+  },
+  "sha256/cc/1b/cc1b7a360b96f224211c6f6215cb938fd9ab81a284e0046cf93f97f6bbfb08d2.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 355,
+    "last_modified": "2026-12-26T13:45:26.562265"
+  },
+  "sha256/a3/7e/a37ea7768d0435c2acc5c8383d9ae54360054463e0a5b09dba774a99a81e9bca.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 382,
+    "last_modified": "2026-12-26T13:45:26.574354"
+  },
+  "sha256/53/b4/53b48703f9465aff5577c913a613181620e5737d5ecb0007f3ade422275ed7bc.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 398,
+    "last_modified": "2026-12-26T13:45:26.587199"
+  },
+  "sha256/86/c5/86c51a78a3d56bebabba4a45922a2c4178a79bf74168eb13ede126e5322e3367.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 399,
+    "last_modified": "2026-12-26T13:45:26.597971"
+  },
+  "sha256/49/7b/497b633864e5305040d40318f17f60b61d579fae58c2ca669404ebd6d245c942.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 367,
+    "last_modified": "2026-12-26T13:45:26.610267"
+  },
+  "sha256/0c/10/0c10c31a22af90d823807c87614b056d0f53283274a3d58ba50db1c27ad8ddf9.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 383,
+    "last_modified": "2026-12-26T13:45:26.622730"
+  },
+  "sha256/bd/cb/bdcbc16cf822b03eb89b3db25cabc7fde0f388baaea81f1aeab8dd53cb596b7e.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 368,
+    "last_modified": "2026-12-26T13:45:26.634279"
+  },
+  "sha256/8a/a9/8aa90c170d3eed844b49f4a71da47019c2b7fa0aba913a3f7df2f8d7b262d6d9.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 365,
+    "last_modified": "2026-12-26T13:45:26.646736"
+  },
+  "sha256/64/d5/64d56668972f9aafe2ff9227c79f32cdcd10dc4dadd695f2823390ea1f8c98d7.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 379,
+    "last_modified": "2026-12-26T13:45:26.658306"
+  },
+  "sha256/d0/86/d086134ba86f1863bc6845d61ec54574c9fbd9f03ba231d417bf36a6dc177703.pdf": {
+    "tier": "Hot",
+    "content_type": "application/pdf",
+    "size": 412,
+    "last_modified": "2026-12-26T13:45:26.669932"
+  },
+  "sha256/b9/06/b906ed9d0619fe765736e674ab2af053688897f2ddfd997aa87bafa6008ff946.json": {
+    "tier": "Hot",
+    "content_type": "application/json",
+    "size": 334,
+    "last_modified": "2026-12-26T13:45:26.684613"
+  },
+  "sha256/d8/98/d898b479c965729a088593dc3b5e52080db47c555eef28b79e65fc1e0322d916.csv": {
+    "tier": "Hot",
+    "content_type": "text/csv; charset=utf-8",
+    "size": 325,
+    "last_modified": "2026-12-26T13:45:26.696670"
+  },
+  "sha256/6a/8c/6a8cec824dab2fccfcbf11cb0055fdb17fa15dcb420a04e73436335e0761dd62.xlsx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 365,
+    "last_modified": "2026-12-26T13:45:26.713233"
+  },
+  "sha256/92/2c/922c763ae2863b4cb6217584471961e8ca6f55b7ce38c71ad342b5c2eb5414c0.json": {
+    "tier": "Hot",
+    "content_type": "application/json",
+    "size": 366,
+    "last_modified": "2026-12-26T13:45:26.735982"
+  },
+  "sha256/3a/37/3a3774cc6ec24d01e0a4865ac609371365a12651a360b3480c6fb05e89cbf281.csv": {
+    "tier": "Hot",
+    "content_type": "text/csv; charset=utf-8",
+    "size": 332,
+    "last_modified": "2026-12-26T13:45:26.752299"
+  },
+  "sha256/c1/9a/c19ace70bc4d7d58adcf9686ef88b717e12dd858b6520e8459e2ee260654c430.png": {
+    "tier": "Hot",
+    "content_type": "application/octet-stream",
+    "size": 368,
+    "last_modified": "2026-12-26T13:45:26.770478"
+  },
+  "sha256/4e/1b/4e1b64dbae908abd021eefd4f98dfe8b3b6e117a3898f700a4d75ed4c7a77ebc.docx": {
+    "tier": "Hot",
+    "content_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "size": 348,
+    "last_modified": "2026-12-26T13:45:26.786697"
+  },
+  "sha256/eb/fc/ebfc77b401ab25c83fd42134a4f830b7a894c6ef23246bdcf8bf7620b91415da.json": {
+    "tier": "Hot",
+    "content_type": "application/json",
+    "size": 349,
+    "last_modified": "2026-12-26T13:45:26.804735"
+  },
+  "sha256/5a/81/5a81c2f492107ea181be2fd88efc7170147740632171c8201f8780beb831244a.csv": {
+    "tier": "Hot",
+    "content_type": "text/csv; charset=utf-8",
+    "size": 368,
+    "last_modified": "2026-12-26T13:45:26.819852"
+  },
+  "sha256/e5/c8/e5c89206cecc7839206a26cf819a75287c04ec57f52619c026b0ad36f19ecf57.md": {
+    "tier": "Hot",
+    "content_type": "text/markdown; charset=utf-8",
+    "size": 354,
+    "last_modified": "2026-12-26T13:45:26.832081"
+  }
+}

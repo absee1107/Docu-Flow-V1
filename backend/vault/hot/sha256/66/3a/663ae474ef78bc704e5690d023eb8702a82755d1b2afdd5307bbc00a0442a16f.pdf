@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_FFB_ReconsiderationSplit_SplitDecision_FAX_Everest_v1.pdf
+Version: v1
+Task Category: Fax Form Builds
+Scenario: Split Decision
+Status Condition: Split Decision
+Client: Everest Clinical Care
+LOB: COMMERCIAL
+Channel: FAX
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Split Decision workflow routing via FAX.

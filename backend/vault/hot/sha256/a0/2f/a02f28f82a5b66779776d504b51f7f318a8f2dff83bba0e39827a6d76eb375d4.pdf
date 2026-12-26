@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_MPCT_SplitDecisionCrit_SplitDecision_FTP_Pfizer_v1.pdf
+Version: v1
+Task Category: Med Policy Content Tests
+Scenario: Split Decision
+Status Condition: Split Decision
+Client: Pfizer Inc.
+LOB: MEDICAID
+Channel: FTP
+Translation Rule: Uses translation-Medicaid Only
+Coverage Terms:
+Standard operational compliance template configured for Split Decision workflow routing via FTP.

@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_OTH_FTPDeliveryConfig_All_FTP_JJ_v1.json
+Version: v1
+Task Category: Other Items
+Scenario: All
+Status Condition: All
+Client: Johnson & Johnson
+LOB: COMMERCIAL
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for All workflow routing via FTP.

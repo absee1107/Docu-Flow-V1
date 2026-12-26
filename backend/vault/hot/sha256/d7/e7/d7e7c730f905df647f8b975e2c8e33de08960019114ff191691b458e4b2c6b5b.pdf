@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_FFTT_DenialAutoFax_Denied_FAX_JJ_v1.pdf
+Version: v1
+Task Category: Fax Form Trigger Tests
+Scenario: Denial
+Status Condition: Denied
+Client: Johnson & Johnson
+LOB: COMMERCIAL
+Channel: FAX
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Denial workflow routing via FAX.

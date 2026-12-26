@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_LCT_TranslationAccuracy_Denied_FTP_Everest_v3.docx
+Version: v3
+Task Category: Letter Content Tests
+Scenario: Denial
+Status Condition: Denied
+Client: Everest Clinical Care
+LOB: MEDICAID
+Channel: FTP
+Translation Rule: Uses translation-Medicaid Only
+Coverage Terms:
+Standard operational compliance template configured for Denial workflow routing via FTP.

@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_FFCT_ApprovalSummary_Approved_FAX_JJ_v2.pdf
+Version: v2
+Task Category: FAX Forms Content Tests
+Scenario: Approval
+Status Condition: Approved
+Client: Johnson & Johnson
+LOB: MEDICAID
+Channel: FAX
+Translation Rule: Uses translation-Medicaid Only
+Coverage Terms:
+Standard operational compliance template configured for Approval workflow routing via FAX.

@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_MPCT_ModApprovalTerms_Approved_FTP_Everest_v1.pdf
+Version: v1
+Task Category: Med Policy Content Tests
+Scenario: Approval
+Status Condition: Approved
+Client: Everest Clinical Care
+LOB: MEDICAID
+Channel: FTP
+Translation Rule: Uses translation-Medicaid Only
+Coverage Terms:
+Standard operational compliance template configured for Approval workflow routing via FTP.

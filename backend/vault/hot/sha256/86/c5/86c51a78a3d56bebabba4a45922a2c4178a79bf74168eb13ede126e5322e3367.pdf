@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_MPTT_SplitDecisionRoute_SplitDecision_FTP_JJ_v2.pdf
+Version: v2
+Task Category: Med Policy Trigger Tests
+Scenario: Split Decision
+Status Condition: Split Decision
+Client: Johnson & Johnson
+LOB: MEDICAID
+Channel: FTP
+Translation Rule: Uses translation-Medicaid Only
+Coverage Terms:
+Standard operational compliance template configured for Split Decision workflow routing via FTP.

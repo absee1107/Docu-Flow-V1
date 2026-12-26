@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_FFTT_VTAckManual_Incomplete_FAX_Everest_v1.pdf
+Version: v1
+Task Category: Fax Form Trigger Tests
+Scenario: VT Acknowledgement
+Status Condition: Incomplete
+Client: Everest Clinical Care
+LOB: MEDICAID
+Channel: FAX
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for VT Acknowledgement workflow routing via FAX.

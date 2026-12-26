@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_FFB_WithdrawalFax_Withdrawn_FAX_Pfizer_v1.pdf
+Version: v1
+Task Category: Fax Form Builds
+Scenario: Withdrawal
+Status Condition: Withdrawn
+Client: Pfizer Inc.
+LOB: COMMERCIAL
+Channel: FAX
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Withdrawal workflow routing via FAX.

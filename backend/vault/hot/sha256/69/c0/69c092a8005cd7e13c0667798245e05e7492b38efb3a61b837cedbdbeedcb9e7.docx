@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_LCT_DismissalReasonCode_Dismissed_FTP_Pfizer_v1.docx
+Version: v1
+Task Category: Letter Content Tests
+Scenario: Dismissal
+Status Condition: Dismissed
+Client: Pfizer Inc.
+LOB: COMMERCIAL
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Dismissal workflow routing via FTP.

@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_MPCT_ExperimentalClause_Denied_FTP_JJ_v2.pdf
+Version: v2
+Task Category: Med Policy Content Tests
+Scenario: Denial
+Status Condition: Denied
+Client: Johnson & Johnson
+LOB: COMMERCIAL
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Denial workflow routing via FTP.

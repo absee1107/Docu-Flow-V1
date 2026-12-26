@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_FFB_DismissalFax_Dismissed_FAX_JJ_v2.pdf
+Version: v2
+Task Category: Fax Form Builds
+Scenario: Dismissal
+Status Condition: Dismissed
+Client: Johnson & Johnson
+LOB: MEDICAID
+Channel: FAX
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Dismissal workflow routing via FAX.

@@ -448,3 +448,47 @@ az group delete --name $RG --yes --no-wait
 - [ ] Delete Firebase Hosting / Storage bucket
 - [ ] Change default `Admin@2026` password if environment stays online
 - [ ] Remove local `frontend/.env.production` before committing
+
+
+---
+
+## Unified Vault Storage Setup (Local Demo & Azure Blob)
+
+### Local Demo (Zero Cloud Dependencies — Default)
+```bash
+export STORAGE_BACKEND=local
+export LOCAL_VAULT_PATH=./vault
+export AZURE_ARCHIVE_TIER=Hot
+```
+
+### Azure Blob Storage (Full Parity)
+```bash
+# 1. Create storage account and private container
+az storage account create \
+  --name docuflowvaultacct \
+  --resource-group docuflow-rg \
+  --location eastus \
+  --sku Standard_LRS
+
+az storage container create \
+  --name docuflow-vault \
+  --account-name docuflowvaultacct
+
+# 2. Option A: Connection string
+export STORAGE_BACKEND=azure
+export AZURE_STORAGE_CONNECTION_STRING="$(az storage account show-connection-string -g docuflow-rg -n docuflowvaultacct --query connectionString -o tsv)"
+export AZURE_BLOB_CONTAINER=docuflow-vault
+export AZURE_ARCHIVE_TIER=Hot
+
+# 2. Option B: Managed Identity (recommended for production)
+az role assignment create \
+  --assignee <MANAGED_IDENTITY_PRINCIPAL_ID> \
+  --role "Storage Blob Data Contributor" \
+  --scope "$(az storage account show -g docuflow-rg -n docuflowvaultacct --query id -o tsv)"
+export AZURE_STORAGE_ACCOUNT_URL="https://docuflowvaultacct.blob.core.windows.net"
+```
+
+### Verify Storage Health
+```bash
+curl -s http://127.0.0.1:8000/api/vault/health
+```

@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_MPB_OutOfNetworkRule_Denied_FTP_Everest_v3.pdf
+Version: v3
+Task Category: Med Policy Builds
+Scenario: Denial
+Status Condition: Denied
+Client: Everest Clinical Care
+LOB: COMMERCIAL
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Denial workflow routing via FTP.

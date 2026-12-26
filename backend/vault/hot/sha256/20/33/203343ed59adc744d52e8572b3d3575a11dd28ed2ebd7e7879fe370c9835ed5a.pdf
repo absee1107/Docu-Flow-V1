@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_FFTT_VTAckTechReview_TechReview_FAX_JJ_v2.pdf
+Version: v2
+Task Category: Fax Form Trigger Tests
+Scenario: VT Acknowledgement
+Status Condition: Tech Review
+Client: Johnson & Johnson
+LOB: COMMERCIAL
+Channel: FAX
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for VT Acknowledgement workflow routing via FAX.

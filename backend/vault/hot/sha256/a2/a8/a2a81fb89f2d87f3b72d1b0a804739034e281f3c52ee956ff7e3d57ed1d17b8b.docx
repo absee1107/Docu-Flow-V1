@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_LBE_DismissalLetter_Dismissed_FTP_Everest_v1.docx
+Version: v1
+Task Category: Letter Builds/Edit
+Scenario: Dismissal
+Status Condition: Dismissed
+Client: Everest Clinical Care
+LOB: COMMERCIAL
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Dismissal workflow routing via FTP.

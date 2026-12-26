@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_LCT_ReconsiderationDenial_Denied_FTP_JJ_v2.docx
+Version: v2
+Task Category: Letter Content Tests
+Scenario: Denial
+Status Condition: Denied
+Client: Johnson & Johnson
+LOB: MEDICAID
+Channel: FTP
+Translation Rule: Uses translation-Medicaid Only
+Coverage Terms:
+Standard operational compliance template configured for Denial workflow routing via FTP.

@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_LTT_InitialApprovalTrig_Approved_FTP_JJ_v3.docx
+Version: v3
+Task Category: Letter Trigger Tests
+Scenario: Approval
+Status Condition: Approved
+Client: Johnson & Johnson
+LOB: MEDICAID
+Channel: FTP
+Translation Rule: Uses translation-Medicaid Only
+Coverage Terms:
+Standard operational compliance template configured for Approval workflow routing via FTP.

@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_LBE_P2PDenialLetter_Denied_FTP_Pfizer_v2.docx
+Version: v2
+Task Category: Letter Builds/Edit
+Scenario: Denial
+Status Condition: Denied
+Client: Pfizer Inc.
+LOB: COMMERCIAL
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Denial workflow routing via FTP.

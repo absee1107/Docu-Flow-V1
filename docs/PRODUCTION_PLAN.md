@@ -270,3 +270,15 @@ Growth scale (~500 concurrent users): approximately **3–4×** pilot cost.
 | 4 | CI/CD pipelines, monitoring dashboards, alert rules |
 | 5 | QA report, load test report, UAT sign-off, pen test report |
 | 6 | Live production system, DR drill log, ops runbooks, hypercare summary |
+
+
+---
+
+## 11. Production Vault & Retention Hardening (Azure Blob)
+
+- **Azure Blob Immutability Policies:** Enable time-based WORM retention policies on the `docuflow-vault` container aligned with `RetentionPolicy.retain_days`.
+- **Soft-Delete & Versioning:** Enable 30-day blob soft-delete and container soft-delete to recover from accidental administrative actions outside the two-person purge flow.
+- **Legal Hold via Blob Tags / Native Holds:** Mirror `DocumentVersion.legal_hold=True` onto native Azure Blob legal hold tags so holds remain enforceable even outside the application API.
+- **Cross-Region Replication (GRS/RA-GRS):** Upgrade the storage account from `LRS` to `GRS`/`RA-GRS` for disaster recovery.
+- **Secrets & Identity:** Store connection strings in Azure Key Vault (or eliminate them completely with Managed Identity + `Storage Blob Data Contributor`).
+- **Metadata DB Backup/Restore:** Schedule automated point-in-time backups of PostgreSQL holding `document_versions` hashes and `pending_purges` audit records, and test quarterly restore drills including `verify-integrity` validation.

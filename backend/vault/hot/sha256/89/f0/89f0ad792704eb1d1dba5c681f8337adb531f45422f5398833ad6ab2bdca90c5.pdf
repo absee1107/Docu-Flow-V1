@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_FFB_AdditionalInfoFax_ProviderAction_FAX_Everest_v3.pdf
+Version: v3
+Task Category: Fax Form Builds
+Scenario: Pending / Additional Info
+Status Condition: Provider Action
+Client: Everest Clinical Care
+LOB: MEDICAID
+Channel: FAX
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Pending / Additional Info workflow routing via FAX.

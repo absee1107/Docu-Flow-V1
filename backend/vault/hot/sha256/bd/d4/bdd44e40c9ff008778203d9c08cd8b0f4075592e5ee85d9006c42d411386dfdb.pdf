@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_FFCT_P2PDenialFax_Denied_FAX_JJ_v3.pdf
+Version: v3
+Task Category: FAX Forms Content Tests
+Scenario: Denial
+Status Condition: Denied
+Client: Johnson & Johnson
+LOB: COMMERCIAL
+Channel: FAX
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Denial workflow routing via FAX.

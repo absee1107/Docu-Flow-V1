@@ -1,0 +1,11 @@
+Document: Split Decision Notice Clauses
+Version: v1
+Date: 2026-01-15
+Scenario: Split Decision
+Translation: Medicaid Only
+Approved Items:
+Physical therapy visits (1-6) are approved as medically necessary.
+Denied Items:
+Extended sessions (7-12) do not meet clinical criteria at this time.
+Appeals Period:
+You may request a fair hearing within 60 calendar days.

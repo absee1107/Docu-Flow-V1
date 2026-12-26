@@ -765,6 +765,7 @@ export default function ExceptionTriggerMatrix({
       {viewLinkedDocId && (
         <DocumentViewer
           documentId={viewLinkedDocId}
+          actorRole={actorRole}
           onClose={() => setViewLinkedDocId(null)}
         />
       )}

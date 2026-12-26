@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_MPCT_P2PReviewCriteria_Approved_FTP_Everest_v2.pdf
+Version: v2
+Task Category: Med Policy Content Tests
+Scenario: Approval
+Status Condition: Approved
+Client: Everest Clinical Care
+LOB: COMMERCIAL
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Approval workflow routing via FTP.

@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_MPCT_Appeals180DayRule_Denied_FTP_Everest_v1.pdf
+Version: v1
+Task Category: Med Policy Content Tests
+Scenario: Denial
+Status Condition: Denied
+Client: Everest Clinical Care
+LOB: MEDICAID
+Channel: FTP
+Translation Rule: Uses translation-Medicaid Only
+Coverage Terms:
+Standard operational compliance template configured for Denial workflow routing via FTP.

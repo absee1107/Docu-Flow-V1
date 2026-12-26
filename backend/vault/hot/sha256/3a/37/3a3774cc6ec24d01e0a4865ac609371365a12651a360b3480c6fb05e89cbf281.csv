@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_OTH_StatusMappingTable_All_FTP_Pfizer_v3.csv
+Version: v3
+Task Category: Other Items
+Scenario: All
+Status Condition: All
+Client: Pfizer Inc.
+LOB: COMMERCIAL
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for All workflow routing via FTP.

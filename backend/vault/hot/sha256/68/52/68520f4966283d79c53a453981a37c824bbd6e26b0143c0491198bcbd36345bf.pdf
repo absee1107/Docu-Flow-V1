@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_FFCT_DenialCoverSheet_Denied_FAX_JJ_v1.pdf
+Version: v1
+Task Category: FAX Forms Content Tests
+Scenario: Denial
+Status Condition: Denied
+Client: Johnson & Johnson
+LOB: MEDICAID
+Channel: FAX
+Translation Rule: Uses translation-Medicaid Only
+Coverage Terms:
+Standard operational compliance template configured for Denial workflow routing via FAX.

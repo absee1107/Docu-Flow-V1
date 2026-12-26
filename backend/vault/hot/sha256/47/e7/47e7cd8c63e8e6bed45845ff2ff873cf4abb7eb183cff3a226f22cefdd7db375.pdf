@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_FFTT_IREReopenNormal_IREReviewReopenNormal_FAX_JJ_v1.pdf
+Version: v1
+Task Category: Fax Form Trigger Tests
+Scenario: IRE Review
+Status Condition: IRE Review Reopen (Manual)
+Client: Johnson & Johnson
+LOB: MEDICAID
+Channel: FAX
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for IRE Review workflow routing via FAX.

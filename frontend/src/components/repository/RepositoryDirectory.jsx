@@ -9,11 +9,13 @@ import {
   FileText,
   GitCompare,
   Link2,
+  GitBranch,
 } from 'lucide-react';
 import { api } from '../../api/client';
 import TemplateDocumentsPanel from './TemplateDocumentsPanel';
 import DocumentViewer from './DocumentViewer';
 import ConventionLegend from '../matrix/ConventionLegend';
+import LineageGraph from '../storage/LineageGraph';
 
 const TASK_CATEGORIES = [
   'FAX Forms Content Tests',
@@ -51,6 +53,7 @@ export default function RepositoryDirectory({ initialFilters = {}, onClearInitia
   const [selectedDoc, setSelectedDoc] = useState(null);
   const [linkedPanelTemplate, setLinkedPanelTemplate] = useState(null);
   const [viewLinkedDocId, setViewLinkedDocId] = useState(null);
+  const [lineageTemplateId, setLineageTemplateId] = useState(null);
   const [showCreate, setShowCreate] = useState(false);
   const [clients, setClients] = useState([]);
   const [error, setError] = useState('');
@@ -364,6 +367,13 @@ export default function RepositoryDirectory({ initialFilters = {}, onClearInitia
                           <Eye className="w-3.5 h-3.5" />
                         </button>
                         <button
+                          onClick={() => setLineageTemplateId(item.id)}
+                          className="p-1.5 rounded-md bg-brand-100 dark:bg-brand-800 hover:bg-brand-200 dark:hover:bg-brand-700"
+                          title="View Full Lineage Graph"
+                        >
+                          <GitBranch className="w-3.5 h-3.5" />
+                        </button>
+                        <button
                           onClick={() => onOpenCompare?.(item.id)}
                           className="p-1.5 rounded-md bg-brand-100 dark:bg-brand-800 hover:bg-brand-200 dark:hover:bg-brand-700"
                           title="Upload & Compare Version"
@@ -459,8 +469,16 @@ export default function RepositoryDirectory({ initialFilters = {}, onClearInitia
       {viewLinkedDocId && (
         <DocumentViewer
           documentId={viewLinkedDocId}
+          actorRole={actorRole}
           onClose={() => setViewLinkedDocId(null)}
           onOpenCompare={onOpenComparisonId}
+        />
+      )}
+
+      {lineageTemplateId && (
+        <LineageGraph
+          templateId={lineageTemplateId}
+          onClose={() => setLineageTemplateId(null)}
         />
       )}
     </div>

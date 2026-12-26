@@ -11,6 +11,7 @@ from convention_validator import (
 )
 from auth_service import get_optional_user
 from audit_utils import log_audit
+from azure_storage import get_storage, sha256_bytes, chain_hash as compute_chain_hash, _mime_for_ext
 
 router = APIRouter(prefix="/api", tags=["linked-documents"])
 
@@ -66,6 +67,13 @@ def link_document(
     validation = validate_against_template(tpl.file_name, clean_name)
     parsed = validation["parsed"]
 
+    resolved_text = payload.content or f"Document linked to template: {tpl.file_name}\nScenario: {tpl.scenario_group}\nClient: {tpl.client}\n"
+    raw_bytes = resolved_text.encode("utf-8")
+    ext = clean_name.rsplit(".", 1)[-1].lower() if "." in clean_name else "txt"
+    storage = get_storage()
+    c_hash = sha256_bytes(raw_bytes)
+    storage_key = storage.put(c_hash, raw_bytes, ext=ext)
+
     doc = models.LinkedDocument(
         template_id=tpl.id,
         file_name=clean_name,
@@ -77,12 +85,41 @@ def link_document(
         delivery_channel=payload.delivery_channel or tpl.delivery_channel,
         lob=payload.lob or tpl.lob,
         current_version=payload.current_version or parsed.get("Version") or "v1",
-        content=payload.content or f"Document linked to template: {tpl.file_name}\nScenario: {tpl.scenario_group}\nClient: {tpl.client}\n",
-        storage_path=payload.storage_path or f"/repository/{tpl.folder_group.lower().replace(' ', '_')}/{clean_name}",
+        content=resolved_text,
+        storage_path=payload.storage_path or storage_key,
     )
     db.add(doc)
     db.commit()
     db.refresh(doc)
+
+    # Also record an immutable DocumentVersion link when content is provided
+    if payload.content:
+        prev_ver = (
+            db.query(models.DocumentVersion)
+            .filter_by(document_id=tpl.id)
+            .order_by(models.DocumentVersion.id.desc())
+            .first()
+        )
+        prev_hash = prev_ver.content_hash if (prev_ver and prev_ver.content_hash) else ""
+        ver_label = payload.current_version or parsed.get("Version") or tpl.current_version or "v1"
+        db.add(
+            models.DocumentVersion(
+                document_id=tpl.id,
+                version=ver_label,
+                effective_date=doc.created_at.strftime("%Y-%m-%d"),
+                raw_content=resolved_text,
+                uploaded_by=_actor(authorization, db)[0],
+                content_hash=c_hash,
+                previous_hash=prev_hash,
+                chain_hash=compute_chain_hash(c_hash, prev_hash),
+                storage_backend=storage.name,
+                storage_key=storage_key,
+                file_size_bytes=len(raw_bytes),
+                mime_type=_mime_for_ext(ext),
+            )
+        )
+        tpl.current_version = ver_label
+        db.commit()
 
     actor, role = _actor(authorization, db)
     log_audit(

@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_MPB_DurableMedEquip_Approved_FTP_Everest_v2.pdf
+Version: v2
+Task Category: Med Policy Builds
+Scenario: Approval
+Status Condition: Approved
+Client: Everest Clinical Care
+LOB: MEDICAID
+Channel: FTP
+Translation Rule: Uses translation-Medicaid Only
+Coverage Terms:
+Standard operational compliance template configured for Approval workflow routing via FTP.

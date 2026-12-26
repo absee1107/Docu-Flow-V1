@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_FFB_AdminDenialFax_AdminDenied_FAX_Everest_v1.pdf
+Version: v1
+Task Category: Fax Form Builds
+Scenario: Denial
+Status Condition: Admin Denied
+Client: Everest Clinical Care
+LOB: MEDICAID
+Channel: FAX
+Translation Rule: Uses translation-Medicaid Only
+Coverage Terms:
+Standard operational compliance template configured for Denial workflow routing via FAX.

@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_MPTT_UrgentIREEscalate_IREReviewUrgent_FAX_Everest_v1.pdf
+Version: v1
+Task Category: Med Policy Trigger Tests
+Scenario: IRE Review
+Status Condition: IRE Review (Manual)
+Client: Everest Clinical Care
+LOB: COMMERCIAL
+Channel: FAX
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for IRE Review workflow routing via FAX.

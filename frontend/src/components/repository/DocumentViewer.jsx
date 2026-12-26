@@ -10,8 +10,9 @@ import {
   Code2,
 } from 'lucide-react';
 import { api } from '../../api/client';
+import VaultIntegrityPanel from '../storage/VaultIntegrityPanel';
 
-export default function DocumentViewer({ documentId, onClose, onOpenCompare }) {
+export default function DocumentViewer({ documentId, onClose, onOpenCompare, actorRole = 'Viewer' }) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -256,6 +257,9 @@ export default function DocumentViewer({ documentId, onClose, onOpenCompare }) {
               {displayContent || 'No stored content available for this document.'}
             </pre>
           </section>
+
+          {/* Vault Integrity & Immutable Hash Chain */}
+          <VaultIntegrityPanel documentId={template.id} actorRole={actorRole} />
 
           {/* Latest Diff Summary + Jump to Compare */}
           {data.diff_summary && (

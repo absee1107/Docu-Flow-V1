@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_MPCT_ReconsiderationText_Denied_FTP_Pfizer_v3.pdf
+Version: v3
+Task Category: Med Policy Content Tests
+Scenario: Denial
+Status Condition: Denied
+Client: Pfizer Inc.
+LOB: COMMERCIAL
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Denial workflow routing via FTP.

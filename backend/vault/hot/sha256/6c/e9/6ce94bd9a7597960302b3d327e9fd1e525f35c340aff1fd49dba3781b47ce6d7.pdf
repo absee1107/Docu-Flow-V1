@@ -1,0 +1,10 @@
+Document: Provider Faxback Denial Form
+Version: v1
+Date: 2026-02-19
+Scenario: Denied
+Channel: FAX
+Clinical Request:
+Prior Authorization requires clinical charts. The initial charts provided lacked lab panel results for the requested drug protocol.
+Effective Date: Feb 19, 2026
+Submission Window:
+Submit supplemental clinical documentation within 14 calendar days via secure fax line.

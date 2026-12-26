@@ -1,0 +1,10 @@
+Document: Provider Faxback Denial Form
+Version: v2
+Date: 2026-04-10
+Scenario: Denied
+Channel: FAX
+Clinical Request:
+Prior Authorization requires clinical charts and comprehensive medical history, specifically focusing on previous therapeutic failures.
+Effective Date: Apr 12, 2026
+Submission Window:
+Submit supplemental clinical documentation within 14 calendar days via secure fax line.

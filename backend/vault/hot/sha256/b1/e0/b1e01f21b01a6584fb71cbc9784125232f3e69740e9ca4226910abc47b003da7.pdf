@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_FFTT_AddInfoManual_ProviderAction_FAX_Pfizer_v1.pdf
+Version: v1
+Task Category: Fax Form Trigger Tests
+Scenario: Pending / Additional Info
+Status Condition: Provider Action
+Client: Pfizer Inc.
+LOB: MEDICAID
+Channel: FAX
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Pending / Additional Info workflow routing via FAX.

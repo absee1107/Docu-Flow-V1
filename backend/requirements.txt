@@ -13,3 +13,6 @@ beautifulsoup4
 htmldiff2
 httpx==0.27.2
 apscheduler==3.10.4
+# Optional Azure Blob vault backend (not required when STORAGE_BACKEND=local):
+azure-storage-blob==12.19.1
+azure-identity==1.19.0

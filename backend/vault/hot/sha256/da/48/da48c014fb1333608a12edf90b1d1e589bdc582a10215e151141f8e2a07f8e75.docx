@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_LBE_ReopenApprovalLetter_Approved_FTP_JJ_v3.docx
+Version: v3
+Task Category: Letter Builds/Edit
+Scenario: Approval
+Status Condition: Approved
+Client: Johnson & Johnson
+LOB: COMMERCIAL
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Approval workflow routing via FTP.

@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_MPTT_AdminDenialRoute_AdminDenied_FTP_Pfizer_v1.pdf
+Version: v1
+Task Category: Med Policy Trigger Tests
+Scenario: Denial
+Status Condition: Admin Denied
+Client: Pfizer Inc.
+LOB: COMMERCIAL
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Denial workflow routing via FTP.

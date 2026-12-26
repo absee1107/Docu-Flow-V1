@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_FFTT_IRENormalFax_IREReviewNormal_FAX_Pfizer_v2.pdf
+Version: v2
+Task Category: Fax Form Trigger Tests
+Scenario: IRE Review
+Status Condition: IRE Review (Manual)
+Client: Pfizer Inc.
+LOB: MEDICAID
+Channel: FAX
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for IRE Review workflow routing via FAX.

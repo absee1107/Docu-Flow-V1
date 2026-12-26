@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_MPB_PriorAuthOncology_Approved_FTP_JJ_v2.pdf
+Version: v2
+Task Category: Med Policy Builds
+Scenario: Approval
+Status Condition: Approved
+Client: Johnson & Johnson
+LOB: MEDICAID
+Channel: FTP
+Translation Rule: Uses translation-Medicaid Only
+Coverage Terms:
+Standard operational compliance template configured for Approval workflow routing via FTP.

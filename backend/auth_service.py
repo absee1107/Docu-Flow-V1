@@ -16,6 +16,7 @@ ALL_PERMISSIONS = [
     {"key": "letters", "label": "Medicare & Medicaid Letters"},
     {"key": "compare", "label": "Wording Analysis & Compare"},
     {"key": "performance", "label": "Performance Dashboard"},
+    {"key": "retention", "label": "Storage & Retention"},
     {"key": "audit", "label": "Audit Trail"},
 ]
 
@@ -23,7 +24,7 @@ ALL_PERMISSION_KEYS = [p["key"] for p in ALL_PERMISSIONS]
 
 DEFAULT_PERMISSIONS_BY_ROLE = {
     "Admin": list(ALL_PERMISSION_KEYS),
-    "Editor": ["dashboard", "repository", "matrix", "letters", "compare", "performance"],
+    "Editor": ["dashboard", "repository", "matrix", "letters", "compare", "performance", "retention"],
     "Viewer": ["dashboard", "matrix", "letters", "performance"],
 }
 

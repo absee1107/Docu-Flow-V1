@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_LBE_WithdrawalLetter_Withdrawn_FTP_JJ_v2.docx
+Version: v2
+Task Category: Letter Builds/Edit
+Scenario: Withdrawal
+Status Condition: Withdrawn
+Client: Johnson & Johnson
+LOB: MEDICAID
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Withdrawal workflow routing via FTP.

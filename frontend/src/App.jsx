@@ -10,6 +10,7 @@ import {
   Users,
   X,
   BarChart3,
+  Archive,
 } from 'lucide-react';
 import ThemeToggle from './components/layout/ThemeToggle';
 import GlobalSearch from './components/layout/GlobalSearch';
@@ -22,6 +23,7 @@ import RepositoryDirectory from './components/repository/RepositoryDirectory';
 import AuditLogsTab from './components/layout/AuditLogsTab';
 import PerformanceDashboard from './components/performance/PerformanceDashboard';
 import HeaderTrackerIcon from './components/performance/HeaderTrackerIcon';
+import RetentionManagerPanel from './components/storage/RetentionManagerPanel';
 import { api, getAuthToken, setAuthToken } from './api/client';
 
 const ALL_TABS = [
@@ -30,6 +32,7 @@ const ALL_TABS = [
   { id: 'matrix', label: 'Exception Trigger Matrix', icon: Filter, perm: 'matrix' },
   { id: 'compare', label: 'Wording Analysis & Compare', icon: GitCompare, perm: 'compare' },
   { id: 'performance', label: 'Performance', icon: BarChart3, perm: 'performance' },
+  { id: 'retention', label: 'Retention', icon: Archive, perm: 'retention' },
   { id: 'access', label: 'Access Control', icon: Users, adminOnly: true },
 ];
 
@@ -294,6 +297,9 @@ export default function App() {
             )}
             {activeTab === 'performance' && (
               <PerformanceDashboard user={user} />
+            )}
+            {activeTab === 'retention' && (
+              <RetentionManagerPanel user={user} />
             )}
             {activeTab === 'access' && user.role === 'Admin' && (
               <AdminAccessPanel currentUser={user} />

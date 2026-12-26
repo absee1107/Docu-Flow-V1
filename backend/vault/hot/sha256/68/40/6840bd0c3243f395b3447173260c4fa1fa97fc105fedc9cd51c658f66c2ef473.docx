@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_LBE_SplitDecisionLetter_SplitDecision_FTP_Everest_v1.docx
+Version: v1
+Task Category: Letter Builds/Edit
+Scenario: Split Decision
+Status Condition: Split Decision
+Client: Everest Clinical Care
+LOB: COMMERCIAL
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Split Decision workflow routing via FTP.

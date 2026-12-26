@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_MPTT_ReopenApprovalTrig_Approved_FTP_JJ_v1.pdf
+Version: v1
+Task Category: Med Policy Trigger Tests
+Scenario: Approval
+Status Condition: Approved
+Client: Johnson & Johnson
+LOB: COMMERCIAL
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Approval workflow routing via FTP.

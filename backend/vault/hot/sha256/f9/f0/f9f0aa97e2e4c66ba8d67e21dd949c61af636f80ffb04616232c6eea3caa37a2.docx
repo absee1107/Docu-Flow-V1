@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_LCT_AdminDenialText_AdminDenied_FTP_JJ_v1.docx
+Version: v1
+Task Category: Letter Content Tests
+Scenario: Denial
+Status Condition: Admin Denied
+Client: Johnson & Johnson
+LOB: COMMERCIAL
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Denial workflow routing via FTP.

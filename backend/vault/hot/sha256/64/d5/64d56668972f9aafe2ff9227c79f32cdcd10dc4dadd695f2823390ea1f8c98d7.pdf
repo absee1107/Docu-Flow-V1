@@ -1,0 +1,11 @@
+Document: MEDICAID_HPH_MPTT_WithdrawalRuleTrig_Withdrawn_FTP_Everest_v1.pdf
+Version: v1
+Task Category: Med Policy Trigger Tests
+Scenario: Withdrawal
+Status Condition: Withdrawn
+Client: Everest Clinical Care
+LOB: MEDICAID
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Withdrawal workflow routing via FTP.

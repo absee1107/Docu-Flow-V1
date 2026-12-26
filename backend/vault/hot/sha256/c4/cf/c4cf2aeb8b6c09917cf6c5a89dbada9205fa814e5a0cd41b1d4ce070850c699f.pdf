@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_FFTT_ReopenApproval_Approved_FAX_Everest_v2.pdf
+Version: v2
+Task Category: Fax Form Trigger Tests
+Scenario: Approval
+Status Condition: Approved
+Client: Everest Clinical Care
+LOB: COMMERCIAL
+Channel: FAX
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Approval workflow routing via FAX.

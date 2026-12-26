@@ -1,0 +1,11 @@
+Document: COMMERCIAL_HPH_LTT_ReopenDenialTrigger_Denied_FTP_Pfizer_v1.docx
+Version: v1
+Task Category: Letter Trigger Tests
+Scenario: Denial
+Status Condition: Denied
+Client: Pfizer Inc.
+LOB: COMMERCIAL
+Channel: FTP
+Translation Rule: Standard / English
+Coverage Terms:
+Standard operational compliance template configured for Denial workflow routing via FTP.

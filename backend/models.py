@@ -68,6 +68,14 @@ class DocumentVersion(Base):
     raw_content = Column(Text, nullable=False)
     uploaded_by = Column(String, default="Clara Admin")
     ticket_number = Column(String, default="")
+    content_hash = Column(String, default="", index=True)
+    previous_hash = Column(String, default="")
+    chain_hash = Column(String, default="")
+    storage_backend = Column(String, default="local")
+    storage_key = Column(String, default="")
+    file_size_bytes = Column(Integer, default=0)
+    mime_type = Column(String, default="text/plain")
+    legal_hold = Column(Boolean, default=False)
     created_at = Column(DateTime, default=datetime.utcnow)
 
     document = relationship("TemplateDocument", back_populates="versions")
@@ -290,3 +298,34 @@ class TrackerSyncLog(Base):
     tickets_updated = Column(Integer, default=0)
     status = Column(String, default="Success")  # Success, Partial, Failed
     message = Column(Text, default="")
+
+
+class RetentionPolicy(Base):
+    """Per-task-category lifecycle tiering & retention policy."""
+    __tablename__ = "retention_policies"
+
+    id = Column(Integer, primary_key=True, index=True)
+    task_category = Column(String, unique=True, nullable=False, index=True)
+    active_days = Column(Integer, default=365)
+    archive_days = Column(Integer, default=1825)
+    retain_days = Column(Integer, default=2555)
+    legal_hold_default = Column(Boolean, default=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+
+class PendingPurge(Base):
+    """Two-person approval record for deleting a stored DocumentVersion binary."""
+    __tablename__ = "pending_purges"
+
+    id = Column(Integer, primary_key=True, index=True)
+    document_version_id = Column(Integer, ForeignKey("document_versions.id"), nullable=False, index=True)
+    requested_by_id = Column(Integer, ForeignKey("user_accounts.id"), nullable=False, index=True)
+    requested_at = Column(DateTime, default=datetime.utcnow)
+    reason = Column(Text, default="")
+    status = Column(String, default="Pending", index=True)  # Pending, Approved, Rejected
+    approved_by_id = Column(Integer, ForeignKey("user_accounts.id"), nullable=True)
+    approved_at = Column(DateTime, nullable=True)
+
+    version = relationship("DocumentVersion")
+    requested_by = relationship("UserAccount", foreign_keys=[requested_by_id])
+    approved_by = relationship("UserAccount", foreign_keys=[approved_by_id])

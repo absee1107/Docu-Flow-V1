@@ -275,9 +275,32 @@ project/
 - **Matrix cascade:** `GET /api/matrix?scenario=Denial` → verifies zero non-Denial templates appear.
 - **Excel round-trip:** Verify `40` Trigger Grid rows and `167` Letter Catalog rows (`Medicaid 49`, `Medicare 87`, `DSNP 56`, `Commercial 31`), plus `.xlsx` downloads.
 - **RBAC:** Pending user login returns `403`; non-Admin write to Trigger Grid / Letter Catalog returns `403`; non-Admin access to `/api/performance/tracker/*` returns `403`; Admin login (`ADMIN-001` / `Admin@2026`) returns bearer token with all module permissions.
-- **Backend Unit & Integration Tests:** `cd backend; .\venv\Scripts\pytest.exe -v` (17 tests covering monthly performance math, error-rate %, on-time SLA %, local Jira REST v3 sandbox integration, and APScheduler lifecycle).
+- **Backend Unit & Integration Tests:** `cd backend; .\venv\Scripts\pytest.exe -v` (22 tests covering monthly performance math, error-rate %, on-time SLA %, local Jira REST v3 sandbox integration, APScheduler lifecycle, LocalStorage tier parity, vault integrity/corruption detection, lineage graph resolution, lifecycle tiering + legal hold, and two-person purge approval).
 - **Optional Background Tracker Sync Env Vars:** `TRACKER_SYNC_ENABLED=true`, `TRACKER_SYNC_INTERVAL_MINUTES=15`, `TRACKER_SOURCE=mock` (or `jira` / `servicenow` / `azure`), `TRACKER_FILE_PATH=data/tracker.xlsx`.
 - **Draftable comparison & Track Changes export:** `POST /api/compare/docx-from-text` + `POST /api/compare/export-docx` returns valid `.docx` ZIP with `<w:ins>`/`<w:del>` runs.
+
+---
+
+### Unified Storage, Versioning & Traceability
+
+All document/template versions are stored through `backend/azure_storage.py` with **full parity** between Local filesystem and Azure Blob Storage (switch via `STORAGE_BACKEND=local|azure` with zero code changes):
+
+| Feature | Local Vault (`STORAGE_BACKEND=local`) | Azure Blob (`STORAGE_BACKEND=azure`) |
+|---------|----------------------------------------|---------------------------------------|
+| Root / Container | `LOCAL_VAULT_PATH` (default `backend/vault/`) | `AZURE_BLOB_CONTAINER` (default `docuflow-vault`) |
+| Object Key | `<tier>/sha256/<h[:2]>/<h[2:4]>/<hash>.<ext>` | `sha256/<h[:2]>/<h[2:4]>/<hash>.<ext>` |
+| Tiering | Folder moves (`hot/`, `cool/`, `cold/`, `archive/`) + `metadata.json` | Native `set_standard_blob_tier` |
+| Integrity | SHA-256 blob re-hash + immutable `chain_hash(content_hash, previous_hash)` | Identical |
+| Lifecycle | Daily APScheduler pass (`Hot → Cool → Archive`, skips `legal_hold=True`) | Identical |
+| Purge Safety | Two-person approval (`requested_by_id != approved_by_id`) | Identical |
+
+**New Endpoints:**
+- `GET /api/vault/health`, `GET /api/vault/documents/{id}/verify-integrity`, `GET /api/vault/versions/{id}/download`, `GET /api/vault/versions/{id}/metadata`, `POST /api/vault/versions/{id}/tier` *(Admin)*
+- `GET /api/lineage/template/{id}`, `GET /api/lineage/document/{id}`, `GET /api/lineage/registry`
+- `GET /api/lifecycle/policies`, `PATCH /api/lifecycle/policies/{id}` *(Admin)*, `POST /api/lifecycle/run` *(Admin)*, `GET /api/lifecycle/storage-usage`
+- `POST /api/lifecycle/purge/request`, `GET /api/lifecycle/purge/pending` *(Admin)*, `POST /api/lifecycle/purge/{id}/approve` *(Admin, two-person rule)*, `POST /api/lifecycle/purge/{id}/reject` *(Admin)*
+
+On startup, `seed_retention_policies(db)` seeds default retention rules for all 10 task categories (Letters 365/1825/2555, Fax 180/1095/1825, Med Policies 730/2555/3650, Other 90/365/730) and `backfill_document_version_hashes(db)` performs a one-time SHA-256 + vault backfill for any pre-existing `DocumentVersion` rows.
 
 ---
 
