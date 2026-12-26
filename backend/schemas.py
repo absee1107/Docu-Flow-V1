@@ -68,6 +68,8 @@ class TemplateDocOut(BaseModel):
     folder_group: str
     current_version: str
     created_at: datetime
+    linked_documents_count: Optional[int] = 0
+    naming_convention: Optional[str] = "{LOB}_{Product}_{TaskCode}_{DocumentOrRule}_{Scenario}_{Channel}_{Client}_v{Version}.{ext}"
 
 
 class TemplateDocDetailOut(TemplateDocOut):
@@ -179,3 +181,61 @@ class SearchResultResponse(BaseModel):
     templates: List[TemplateDocOut]
     rules: List[TriggerRuleOut]
     comparisons: List[ComparisonSummaryOut]
+
+
+class LinkedDocumentCreate(BaseModel):
+    file_name: str
+    document_type: Optional[str] = "Letter"
+    current_version: Optional[str] = None
+    content: Optional[str] = ""
+    client: Optional[str] = None
+    scenario_group: Optional[str] = None
+    delivery_channel: Optional[str] = None
+    lob: Optional[str] = None
+    storage_path: Optional[str] = ""
+
+
+class LinkedDocumentOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    template_id: int
+    template_file_name: Optional[str] = None
+    file_name: str
+    naming_convention: str
+    convention_matches: bool
+    document_type: str
+    client: str
+    scenario_group: str
+    delivery_channel: str
+    lob: str
+    current_version: str
+    storage_path: Optional[str] = ""
+    mismatches: List[Dict[str, Any]] = []
+    created_at: datetime
+    updated_at: datetime
+
+
+class LinkedDocumentViewOut(BaseModel):
+    document: LinkedDocumentOut
+    template: TemplateDocOut
+    naming_convention_breakdown: Dict[str, Any]
+    convention_matches: bool
+    mismatches: List[Dict[str, Any]]
+    suggestions: List[str] = []
+    applicable_rules: List[TriggerRuleOut] = []
+    content: str
+    versions: List[Dict[str, Any]]
+    diff_summary: Optional[Dict[str, Any]] = None
+
+
+class ConventionValidateRequest(BaseModel):
+    template_id: int
+    file_name: str
+
+
+class ConventionValidateOut(BaseModel):
+    matches: bool
+    mismatches: List[Dict[str, Any]]
+    parsed: Dict[str, Any]
+    template_parsed: Dict[str, Any]
+    suggestions: List[str]

@@ -8,16 +8,17 @@ import {
   ShieldCheck,
   LogOut,
   Users,
+  X,
 } from 'lucide-react';
-import ThemeToggle from './components/ThemeToggle';
-import GlobalSearch from './components/GlobalSearch';
-import AuthPage from './components/AuthPage';
-import AdminAccessPanel from './components/AdminAccessPanel';
-import ExecutiveDashboard from './components/ExecutiveDashboard';
-import ExceptionTriggerMatrix from './components/ExceptionTriggerMatrix';
-import WordingAnalysisCompare from './components/WordingAnalysisCompare';
-import RepositoryDirectory from './components/RepositoryDirectory';
-import AuditLogsTab from './components/AuditLogsTab';
+import ThemeToggle from './components/layout/ThemeToggle';
+import GlobalSearch from './components/layout/GlobalSearch';
+import AuthPage from './components/auth/AuthPage';
+import AdminAccessPanel from './components/auth/AdminAccessPanel';
+import ExecutiveDashboard from './components/dashboard/ExecutiveDashboard';
+import ExceptionTriggerMatrix from './components/matrix/ExceptionTriggerMatrix';
+import WordingAnalysisCompare from './components/compare/WordingAnalysisCompare';
+import RepositoryDirectory from './components/repository/RepositoryDirectory';
+import AuditLogsTab from './components/layout/AuditLogsTab';
 import { api, getAuthToken, setAuthToken } from './api/client';
 
 const ALL_TABS = [
@@ -25,7 +26,6 @@ const ALL_TABS = [
   { id: 'repository', label: 'Repository Directory', icon: FolderOpen, perm: 'repository' },
   { id: 'matrix', label: 'Exception Trigger Matrix', icon: Filter, perm: 'matrix' },
   { id: 'compare', label: 'Wording Analysis & Compare', icon: GitCompare, perm: 'compare' },
-  { id: 'audit', label: 'Audit Trail', icon: Activity, perm: 'audit' },
   { id: 'access', label: 'Access Control', icon: Users, adminOnly: true },
 ];
 
@@ -37,6 +37,7 @@ export default function App() {
   const [authChecking, setAuthChecking] = useState(true);
   const [user, setUser] = useState(null);
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [auditModalOpen, setAuditModalOpen] = useState(false);
   const [apiStatus, setApiStatus] = useState('checking');
   const [navParams, setNavParams] = useState({});
 
@@ -111,10 +112,16 @@ export default function App() {
   };
 
   const handleNavigate = (tabId, params = {}) => {
+    if (tabId === 'audit') {
+      if (canViewAudit) setAuditModalOpen(true);
+      return;
+    }
     if (!allowedTabs.some((t) => t.id === tabId)) return;
     setNavParams(params);
     setActiveTab(tabId);
   };
+
+  const canViewAudit = user ? user.role === 'Admin' || user.permissions.includes('audit') : false;
 
   const handleOpenCompareForDoc = (docId) => {
     if (!allowedTabs.some((t) => t.id === 'compare')) return;
@@ -195,6 +202,16 @@ export default function App() {
               </div>
             </div>
             <ThemeToggle themeMode={themeMode} onChange={setThemeMode} />
+            {canViewAudit && (
+              <button
+                onClick={() => setAuditModalOpen(true)}
+                className="flex items-center justify-center p-2 rounded-full border border-brand-300 dark:border-brand-700 bg-white/80 dark:bg-brand-900 text-brand-700 dark:text-brand-200 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition"
+                title="Open Audit Trail"
+                aria-label="Open Audit Trail"
+              >
+                <Activity className="w-4 h-4" />
+              </button>
+            )}
             <button
               onClick={handleLogout}
               className="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold border border-slate-300 dark:border-brand-700 bg-white dark:bg-brand-900 text-slate-700 dark:text-brand-100 hover:bg-red-50 hover:text-red-600 hover:border-red-300 transition"
@@ -249,6 +266,7 @@ export default function App() {
                 onClearInitialFilters={() => setNavParams({})}
                 actorRole={actorRole}
                 onOpenCompare={handleOpenCompareForDoc}
+                onOpenComparisonId={(cid) => handleNavigate('compare', { comparisonId: cid })}
               />
             )}
             {activeTab === 'matrix' && (
@@ -266,13 +284,42 @@ export default function App() {
                 actorRole={actorRole}
               />
             )}
-            {activeTab === 'audit' && <AuditLogsTab />}
             {activeTab === 'access' && user.role === 'Admin' && (
               <AdminAccessPanel currentUser={user} />
             )}
           </>
         )}
       </main>
+
+      {/* Separate Audit Trail Modal Window (opened via header Activity icon) */}
+      {auditModalOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4"
+          onClick={() => setAuditModalOpen(false)}
+        >
+          <div
+            className="w-full max-w-6xl max-h-[90vh] overflow-y-auto rounded-2xl border border-brand-200 dark:border-slate-800 bg-white dark:bg-[#141824] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-5 py-3.5 bg-brand-700 text-white flex items-center justify-between sticky top-0 z-10">
+              <div className="flex items-center gap-2">
+                <Activity className="w-4 h-4" />
+                <span className="text-sm font-bold">Audit Trail &amp; Traceability Log</span>
+              </div>
+              <button
+                onClick={() => setAuditModalOpen(false)}
+                className="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition"
+                aria-label="Close Audit Trail"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-5">
+              <AuditLogsTab />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ShieldCheck, CheckCircle2, Clock, Ban, Trash2, RefreshCw } from 'lucide-react';
-import { api } from '../api/client';
+import { api } from '../../api/client';
 
 export default function AdminAccessPanel({ currentUser }) {
   const [users, setUsers] = useState([]);

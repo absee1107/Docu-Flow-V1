@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Search, FileText, GitCompare, ShieldAlert, X } from 'lucide-react';
-import { api } from '../api/client';
+import { api } from '../../api/client';
 
 export default function GlobalSearch({ onNavigate }) {
   const [query, setQuery] = useState('');

@@ -1,5 +1,5 @@
 from datetime import datetime
-from sqlalchemy import Column, Integer, String, Text, Float, DateTime, ForeignKey
+from sqlalchemy import Column, Integer, String, Text, Float, DateTime, ForeignKey, Boolean
 from sqlalchemy.orm import relationship
 from database import Base
 
@@ -52,6 +52,9 @@ class TemplateDocument(Base):
 
     versions = relationship(
         "DocumentVersion", back_populates="document", cascade="all, delete-orphan"
+    )
+    linked_documents = relationship(
+        "LinkedDocument", back_populates="template", cascade="all, delete-orphan"
     )
 
 
@@ -171,3 +174,29 @@ class UserSession(Base):
     token = Column(String, unique=True, nullable=False, index=True)
     user_id = Column(Integer, ForeignKey("user_accounts.id"), nullable=False, index=True)
     created_at = Column(DateTime, default=datetime.utcnow)
+
+
+class LinkedDocument(Base):
+    """Document instance linked back to its source TemplateDocument & naming convention."""
+    __tablename__ = "linked_documents"
+
+    id = Column(Integer, primary_key=True, index=True)
+    template_id = Column(Integer, ForeignKey("template_documents.id"), nullable=False, index=True)
+    file_name = Column(String, unique=True, nullable=False, index=True)
+    naming_convention = Column(
+        String,
+        default="{LOB}_{Product}_{TaskCode}_{DocumentOrRule}_{Scenario}_{Channel}_{Client}_v{Version}.{ext}",
+    )
+    convention_matches = Column(Boolean, default=True, index=True)
+    document_type = Column(String, default="Letter")
+    client = Column(String, default="", index=True)
+    scenario_group = Column(String, default="", index=True)
+    delivery_channel = Column(String, default="")
+    lob = Column(String, default="")
+    current_version = Column(String, default="v1")
+    content = Column(Text, default="")
+    storage_path = Column(String, default="")
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    template = relationship("TemplateDocument", back_populates="linked_documents")

@@ -23,7 +23,7 @@ import {
   Tooltip,
   Cell,
 } from 'recharts';
-import { api } from '../api/client';
+import { api } from '../../api/client';
 import DraftableCompareWorkspace from './DraftableCompareWorkspace';
 
 const TASK_CATEGORIES = [

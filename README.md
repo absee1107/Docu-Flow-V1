@@ -197,6 +197,11 @@ Includes `DENIAL LETTERS`, `IRE REVIEW` (Normal/Urgent & Reopen), `SPLIT DECISIO
 | `GET` | `/api/compare/{id}/report` & `/export-pdf` | Markdown & pure-Python PDF audit reports |
 | `GET` | `/api/search?q=...` | Global search across rules, templates, content, comparisons |
 | `GET` | `/api/audit-logs`, `/export`, `/export-json` | Audit trail + CSV/JSON exports |
+| `POST/GET` | `/api/templates/{id}/documents` | Link a document to a template / list linked documents |
+| `DELETE` | `/api/templates/{id}/documents/{doc_id}` | Unlink a document (logged to audit trail) |
+| `GET` | `/api/documents` | List/filter all linked documents (`convention_matches`, `client`, `scenario`, `search`) |
+| `GET` | `/api/documents/{id}/view` | Full document view, naming convention breakdown, trigger rules & `?format=raw` download |
+| `POST` | `/api/conventions/validate` | Real-time filename validation with mismatches & suggestions |
 
 Full interactive docs: **`http://127.0.0.1:8000/docs`**.
 

@@ -8,12 +8,15 @@ from typing import List, Optional
 from fastapi import FastAPI, Depends, UploadFile, File, Form, HTTPException, Query, Response, Header
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse, JSONResponse
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from database import Base, engine, get_db, SessionLocal
 import models
 import schemas
 from seed import seed_database
+from routers import linked_documents
+from convention_validator import build_convention_string
 from diff_engine import compute_document_diff, extract_text_from_upload
 from report_generator import generate_audit_markdown, generate_audit_pdf
 from audit_utils import log_audit
@@ -136,6 +139,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(linked_documents.router)
 
 
 def _active_actor(role: Optional[str]) -> tuple[str, str]:
@@ -370,6 +375,8 @@ def get_dashboard(
             "compliance_score": compliance_score,
             "medicaid_templates": sum(1 for d in docs if d.lob == "MEDICAID"),
             "commercial_templates": sum(1 for d in docs if d.lob == "COMMERCIAL"),
+            "linked_documents_total": db.query(models.LinkedDocument).count(),
+            "convention_mismatches_total": db.query(models.LinkedDocument).filter_by(convention_matches=False).count(),
         },
         "scenario_breakdown": scenario_breakdown,
         "task_category_breakdown": task_category_breakdown,
@@ -461,6 +468,16 @@ def get_exception_matrix(
         "commercial_count": sum(1 for d in matching_docs if d.lob == "COMMERCIAL"),
         "manual_rule_count": sum(1 for r in matching_rules if r.trigger_type == "Manual Only"),
     }
+
+    linked_counts = dict(
+        db.query(models.LinkedDocument.template_id, func.count(models.LinkedDocument.id))
+        .group_by(models.LinkedDocument.template_id)
+        .all()
+    )
+    conv_str = build_convention_string()
+    for d in matching_docs:
+        d.linked_documents_count = linked_counts.get(d.id, 0)
+        d.naming_convention = conv_str
 
     return {
         "rules": matching_rules,
@@ -602,7 +619,7 @@ def list_repository(
     q = db.query(models.TemplateDocument)
     if search and search.strip():
         like = f"%{search.strip()}%"
-        # Also search inside version text content
+        # Also search inside version text content AND linked document filenames/content
         content_doc_ids = [
             row[0]
             for row in db.query(models.DocumentVersion.document_id)
@@ -610,23 +627,27 @@ def list_repository(
             .distinct()
             .all()
         ]
-        if content_doc_ids:
-            q = q.filter(
-                (models.TemplateDocument.file_name.ilike(like))
-                | (models.TemplateDocument.task_category.ilike(like))
-                | (models.TemplateDocument.scenario_group.ilike(like))
-                | (models.TemplateDocument.status_tag.ilike(like))
-                | (models.TemplateDocument.client.ilike(like))
-                | (models.TemplateDocument.id.in_(content_doc_ids))
+        linked_tpl_ids = [
+            row[0]
+            for row in db.query(models.LinkedDocument.template_id)
+            .filter(
+                (models.LinkedDocument.file_name.ilike(like))
+                | (models.LinkedDocument.content.ilike(like))
             )
-        else:
-            q = q.filter(
-                (models.TemplateDocument.file_name.ilike(like))
-                | (models.TemplateDocument.task_category.ilike(like))
-                | (models.TemplateDocument.scenario_group.ilike(like))
-                | (models.TemplateDocument.status_tag.ilike(like))
-                | (models.TemplateDocument.client.ilike(like))
-            )
+            .distinct()
+            .all()
+        ]
+        combined_ids = list(set(content_doc_ids + linked_tpl_ids))
+        base_filter = (
+            (models.TemplateDocument.file_name.ilike(like))
+            | (models.TemplateDocument.task_category.ilike(like))
+            | (models.TemplateDocument.scenario_group.ilike(like))
+            | (models.TemplateDocument.status_tag.ilike(like))
+            | (models.TemplateDocument.client.ilike(like))
+        )
+        if combined_ids:
+            base_filter = base_filter | (models.TemplateDocument.id.in_(combined_ids))
+        q = q.filter(base_filter)
     if scenario and scenario != "All":
         q = q.filter(models.TemplateDocument.scenario_group == scenario)
     if client and client != "All":
@@ -640,6 +661,15 @@ def list_repository(
     if lob and lob != "All":
         q = q.filter(models.TemplateDocument.lob == lob.upper())
     results = q.order_by(models.TemplateDocument.id.desc()).all()
+    linked_counts = dict(
+        db.query(models.LinkedDocument.template_id, func.count(models.LinkedDocument.id))
+        .group_by(models.LinkedDocument.template_id)
+        .all()
+    )
+    conv_str = build_convention_string()
+    for d in results:
+        d.linked_documents_count = linked_counts.get(d.id, 0)
+        d.naming_convention = conv_str
     if search and search.strip():
         log_audit(
             db,

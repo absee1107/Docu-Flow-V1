@@ -11,10 +11,12 @@ from models import (
     TriggerGridSheet1Row,
     LetterCatalogSheet2Row,
     UserAccount,
+    LinkedDocument,
 )
 from diff_engine import compute_document_diff
 from excel_service import parse_workbook_file
 from auth_service import hash_password, ALL_PERMISSION_KEYS, DEFAULT_PERMISSIONS_BY_ROLE
+from convention_validator import build_convention_string, validate_against_template
 
 CLIENTS = [
     ("Johnson & Johnson", "JJ", "FTP"),
@@ -563,6 +565,101 @@ def seed_database(db: Session):
                 status="pending",
                 permissions_json=json.dumps(["dashboard", "matrix"]),
                 authorized_by="",
+            )
+        )
+        db.commit()
+
+    # Seed linked documents for every template (100 conforming + 8 intentionally mismatched for validation demo)
+    if db.query(LinkedDocument).count() == 0:
+        templates = db.query(TemplateDocument).all()
+        conv_str = build_convention_string()
+        created = 0
+        mismatched = 0
+
+        for idx, tpl in enumerate(templates):
+            stem, _, ext = tpl.file_name.rpartition(".")
+            parts = stem.split("_")
+            ver = parts[-1]
+            num = int(ver[1:]) if ver.startswith("v") and ver[1:].isdigit() else 1
+            conforming_name = "_".join(parts[:-1] + [f"v{num + 1}"]) + f".{ext}"
+
+            check = validate_against_template(tpl.file_name, conforming_name)
+            ver_row = (
+                db.query(DocumentVersion)
+                .filter_by(document_id=tpl.id)
+                .order_by(DocumentVersion.id.desc())
+                .first()
+            )
+            sample_body = (
+                ver_row.raw_content
+                if ver_row
+                else (
+                    f"Document: {conforming_name}\n"
+                    f"Source Template: {tpl.file_name}\n"
+                    f"Task Category: {tpl.task_category}\n"
+                    f"Scenario: {tpl.scenario_group}\n"
+                    f"Client: {tpl.client}\n"
+                    f"Channel: {tpl.delivery_channel}\n"
+                    f"LOB: {tpl.lob}\n"
+                )
+            )
+            db.add(
+                LinkedDocument(
+                    template_id=tpl.id,
+                    file_name=conforming_name,
+                    naming_convention=conv_str,
+                    convention_matches=check["matches"],
+                    document_type=(
+                        "Letter"
+                        if tpl.folder_group == "Letters"
+                        else ("Fax Form" if tpl.folder_group == "Fax Forms" else "Med Policy")
+                    ),
+                    client=tpl.client,
+                    scenario_group=tpl.scenario_group,
+                    delivery_channel=tpl.delivery_channel,
+                    lob=tpl.lob,
+                    current_version=f"v{num + 1}",
+                    content=sample_body,
+                    storage_path=f"/repository/{tpl.folder_group.lower().replace(' ', '_')}/{conforming_name}",
+                )
+            )
+            created += 1
+
+            # Intentionally mismatched sample documents to showcase convention validation
+            if idx % 12 == 0 and mismatched < 8:
+                bad_name = f"COMMERCIAL_HPH_WRONGCODE_UnvalidatedDoc_{idx + 1}_EMAIL_UNKNOWN.{ext}"
+                bad_check = validate_against_template(tpl.file_name, bad_name)
+                db.add(
+                    LinkedDocument(
+                        template_id=tpl.id,
+                        file_name=bad_name,
+                        naming_convention=conv_str,
+                        convention_matches=bad_check["matches"],
+                        document_type="Letter" if tpl.folder_group == "Letters" else "Other",
+                        client=tpl.client,
+                        scenario_group=tpl.scenario_group,
+                        delivery_channel=tpl.delivery_channel,
+                        lob=tpl.lob,
+                        current_version="v0",
+                        content=(
+                            f"WARNING: Non-conforming filename demo instance.\n"
+                            f"Expected template pattern based on: {tpl.file_name}\n"
+                            f"Uploaded filename: {bad_name}\n"
+                            f"Issues detected: {len(bad_check['mismatches'])}\n"
+                        ),
+                        storage_path=f"/quarantine/{bad_name}",
+                    )
+                )
+                mismatched += 1
+
+        db.add(
+            AuditLog(
+                actor="System",
+                role="Admin",
+                action="LINKED_DOCUMENTS_SEEDED",
+                target="linked_documents",
+                status="Reviewed",
+                details=f"Seeded {created} conforming and {mismatched} intentionally mismatched linked documents.",
             )
         )
         db.commit()

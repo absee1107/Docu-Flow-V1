@@ -21,7 +21,7 @@ import {
   CartesianGrid,
   Cell,
 } from 'recharts';
-import { api } from '../api/client';
+import { api } from '../../api/client';
 
 const BAR_COLORS = ['#7F56D9', '#9E77ED', '#6941C6', '#B692F6', '#53389E', '#42307D', '#D6BBFB', '#9E77ED'];
 
@@ -177,11 +177,11 @@ export default function ExecutiveDashboard({ onNavigate, actorRole }) {
             action: () => onNavigate('repository'),
           },
           {
-            label: 'Trigger Rules',
-            value: k.total_rules,
-            sub: 'Active Matrix Definitions',
+            label: 'Linked Documents',
+            value: k.linked_documents_total ?? 0,
+            sub: `${k.convention_mismatches_total ?? 0} Convention Mismatch(es)`,
             icon: Layers,
-            action: () => onNavigate('matrix'),
+            action: () => onNavigate('repository'),
           },
           {
             label: 'Compliance Rate',

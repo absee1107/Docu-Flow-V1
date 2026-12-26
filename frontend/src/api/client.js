@@ -241,4 +241,27 @@ export const api = {
     if (!res.ok) throw new Error('Failed to export Word redline (.docx)');
     return res.blob();
   },
+
+  // Linked Documents & Naming Convention Validation
+  listTemplateDocuments: (templateId) => request(`/templates/${templateId}/documents`),
+  linkDocument: (templateId, payload) =>
+    request(`/templates/${templateId}/documents`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  unlinkDocument: (templateId, documentId) =>
+    request(`/templates/${templateId}/documents/${documentId}`, {
+      method: 'DELETE',
+    }),
+  listDocuments: (params = {}) => request(`/documents${buildQuery(params)}`),
+  getDocument: (id) => request(`/documents/${id}`),
+  viewDocument: (id) => request(`/documents/${id}/view`),
+  getRawDocumentUrl: (id) => `${API_BASE}/documents/${id}/view?format=raw`,
+  validateConvention: (templateId, fileName) =>
+    request('/conventions/validate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ template_id: templateId, file_name: fileName }),
+    }),
 };

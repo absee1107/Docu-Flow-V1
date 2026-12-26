@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Download, RefreshCw, Activity } from 'lucide-react';
-import { api } from '../api/client';
+import { api } from '../../api/client';
 
 export default function AuditLogsTab() {
   const [logs, setLogs] = useState([]);

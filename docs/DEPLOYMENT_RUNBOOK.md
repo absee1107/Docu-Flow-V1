@@ -420,8 +420,9 @@ az group delete --name $RG --yes --no-wait
 5. **Wording Analysis & Compare**:
    - Show **Draftable-Style 3-Pane Workspace** — upload two `.docx` files → demonstrate **Side-by-Side synchronized scroll**, **Unified Redline**, **Rich Word Layout**, **`↑ Prev`/`↓ Next`** (`Alt+↑/↓`), **Export PDF**, and **Export Word (.docx) Track Changes**.
    - Scroll down to **Modification % Over Time** chart, click bars to switch diffs, toggle `Reviewed` / `Pending Review`, generate Markdown report, and export Audit Logs CSV/JSON.
-6. **Repository Directory & Global Search** — search `AdminDenied` from the top bar.
-7. **Theme Toggle** — toggle **Light** (soft blush pink canvas + purple headers/buttons), **Dark** (neutral dark + purple headers/buttons), and **System**.
+6. **Repository Directory & Linked Documents** — click any template hyperlink to open the Linked Documents slide-over, link/validate a document filename in real time, open the **Document Viewer** (9-segment naming convention breakdown + trigger rules + version switcher), and explore the dedicated **Linked Documents** tab (Conforming vs Mismatched filters).
+7. **Global Search** — search `AdminDenied` from the top bar.
+8. **Theme Toggle** — toggle **Light** (soft blush pink canvas + purple headers/buttons), **Dark** (neutral dark + purple headers/buttons), and **System**.
 
 ---
 

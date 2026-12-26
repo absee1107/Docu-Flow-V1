@@ -11,7 +11,7 @@ import {
   X,
   BookOpen,
 } from 'lucide-react';
-import { api } from '../api/client';
+import { api } from '../../api/client';
 
 const EMPTY_FILTERS = {
   lob_group: 'All',

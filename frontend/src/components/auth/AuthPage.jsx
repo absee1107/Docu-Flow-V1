@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ShieldCheck, Lock, UserPlus, LogIn, CheckCircle2, FileCheck2, Eye, EyeOff } from 'lucide-react';
-import { api, setAuthToken } from '../api/client';
-import ThemeToggle from './ThemeToggle';
+import { api, setAuthToken } from '../../api/client';
+import ThemeToggle from '../layout/ThemeToggle';
 
 export default function AuthPage({ onAuthenticated, themeMode, onChangeTheme }) {
   const [mode, setMode] = useState('login'); // 'login' | 'register'

@@ -12,9 +12,12 @@ import {
   FileSpreadsheet,
   BookOpen,
 } from 'lucide-react';
-import { api } from '../api/client';
+import { api } from '../../api/client';
 import TriggerGridSheet1Tab from './TriggerGridSheet1Tab';
 import LetterCatalogSheet2Tab from './LetterCatalogSheet2Tab';
+import ConventionLegend from './ConventionLegend';
+import TemplateDocumentsPanel from '../repository/TemplateDocumentsPanel';
+import DocumentViewer from '../repository/DocumentViewer';
 
 const EMPTY_FILTERS = {
   scenario: 'All',
@@ -46,6 +49,8 @@ export default function ExceptionTriggerMatrix({
 }) {
   const [matrixSubTab, setMatrixSubTab] = useState('summary'); // 'summary' | 'sheet1' | 'sheet2'
   const [counts, setCounts] = useState({ sheet1: 40, sheet2: 167 });
+  const [linkedPanelTemplate, setLinkedPanelTemplate] = useState(null);
+  const [viewLinkedDocId, setViewLinkedDocId] = useState(null);
   const [filters, setFilters] = useState({ ...EMPTY_FILTERS, ...initialFilters });
 
   const refreshCounts = () => {
@@ -246,6 +251,7 @@ export default function ExceptionTriggerMatrix({
 
       {matrixSubTab === 'summary' && (
         <div className="space-y-6">
+          <ConventionLegend />
           {/* Cascading Multi-Filter Panel */}
       <div className="p-5 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-900 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -694,14 +700,21 @@ export default function ExceptionTriggerMatrix({
                 <th className="px-4 py-3">LOB</th>
                 <th className="px-4 py-3">Channel</th>
                 <th className="px-4 py-3">Client</th>
+                <th className="px-4 py-3">Linked</th>
                 <th className="px-4 py-3 text-right">Compare</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-brand-100 dark:divide-brand-800">
               {visibleTemplates.map((tpl) => (
                 <tr key={tpl.id} className="hover:bg-brand-50 dark:hover:bg-brand-800/60 transition">
-                  <td className="px-4 py-2.5 font-mono text-[11px] font-medium text-brand-800 dark:text-brand-200">
-                    {tpl.file_name}
+                  <td className="px-4 py-2.5 font-mono text-[11px] font-medium">
+                    <button
+                      onClick={() => setLinkedPanelTemplate(tpl)}
+                      className="text-left text-brand-700 dark:text-brand-300 underline decoration-brand-400 hover:text-brand-900 dark:hover:text-white"
+                      title="Click to view & link documents"
+                    >
+                      {tpl.file_name}
+                    </button>
                   </td>
                   <td className="px-4 py-2.5 whitespace-nowrap">{tpl.task_category}</td>
                   <td className="px-4 py-2.5 whitespace-nowrap">
@@ -712,6 +725,9 @@ export default function ExceptionTriggerMatrix({
                   <td className="px-4 py-2.5 whitespace-nowrap">{tpl.lob}</td>
                   <td className="px-4 py-2.5 whitespace-nowrap font-semibold">{tpl.delivery_channel}</td>
                   <td className="px-4 py-2.5 whitespace-nowrap">{tpl.client}</td>
+                  <td className="px-4 py-2.5 whitespace-nowrap font-bold text-brand-700 dark:text-brand-300">
+                    {tpl.linked_documents_count ?? 0}
+                  </td>
                   <td className="px-4 py-2.5 text-right">
                     <button
                       onClick={() => onOpenCompare?.(tpl.id)}
@@ -734,6 +750,23 @@ export default function ExceptionTriggerMatrix({
         </div>
       </div>
         </div>
+      )}
+
+      {linkedPanelTemplate && (
+        <TemplateDocumentsPanel
+          template={linkedPanelTemplate}
+          actorRole={actorRole}
+          onClose={() => setLinkedPanelTemplate(null)}
+          onViewDocument={(docId) => setViewLinkedDocId(docId)}
+          onChanged={() => fetchMatrix(filters)}
+        />
+      )}
+
+      {viewLinkedDocId && (
+        <DocumentViewer
+          documentId={viewLinkedDocId}
+          onClose={() => setViewLinkedDocId(null)}
+        />
       )}
     </div>
   );

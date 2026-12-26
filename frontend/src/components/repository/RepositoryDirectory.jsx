@@ -8,8 +8,12 @@ import {
   X,
   FileText,
   GitCompare,
+  Link2,
 } from 'lucide-react';
-import { api } from '../api/client';
+import { api } from '../../api/client';
+import TemplateDocumentsPanel from './TemplateDocumentsPanel';
+import DocumentViewer from './DocumentViewer';
+import ConventionLegend from '../matrix/ConventionLegend';
 
 const TASK_CATEGORIES = [
   'FAX Forms Content Tests',
@@ -36,7 +40,7 @@ const SCENARIOS = [
   'All',
 ];
 
-export default function RepositoryDirectory({ initialFilters = {}, onClearInitialFilters, actorRole, onOpenCompare }) {
+export default function RepositoryDirectory({ initialFilters = {}, onClearInitialFilters, actorRole, onOpenCompare, onOpenComparisonId }) {
   const [search, setSearch] = useState(initialFilters.search || '');
   const [folderGroup, setFolderGroup] = useState('All');
   const [taskCategory, setTaskCategory] = useState('All');
@@ -45,6 +49,8 @@ export default function RepositoryDirectory({ initialFilters = {}, onClearInitia
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(false);
   const [selectedDoc, setSelectedDoc] = useState(null);
+  const [linkedPanelTemplate, setLinkedPanelTemplate] = useState(null);
+  const [viewLinkedDocId, setViewLinkedDocId] = useState(null);
   const [showCreate, setShowCreate] = useState(false);
   const [clients, setClients] = useState([]);
   const [error, setError] = useState('');
@@ -294,13 +300,16 @@ export default function RepositoryDirectory({ initialFilters = {}, onClearInitia
         </form>
       )}
 
+      <ConventionLegend />
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div className={`${selectedDoc ? 'lg:col-span-2' : 'lg:col-span-3'} rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-25 dark:bg-brand-900 overflow-hidden`}>
           <div className="overflow-x-auto max-h-[560px]">
             <table className="w-full text-left text-xs">
               <thead className="bg-brand-100 dark:bg-brand-950 text-brand-900 dark:text-brand-200 uppercase sticky top-0">
                 <tr>
-                  <th className="px-4 py-3">Template Name</th>
+                  <th className="px-4 py-3">Template Name (Click for Linked Docs)</th>
+                  <th className="px-4 py-3">Linked</th>
                   <th className="px-4 py-3">Task Category</th>
                   <th className="px-4 py-3">Scenario</th>
                   <th className="px-4 py-3">Folder</th>
@@ -318,8 +327,22 @@ export default function RepositoryDirectory({ initialFilters = {}, onClearInitia
                       selectedDoc?.id === item.id ? 'bg-brand-100/70 dark:bg-brand-800/80' : ''
                     }`}
                   >
-                    <td className="px-4 py-2.5 font-mono text-[11px] font-medium text-brand-900 dark:text-brand-100">
-                      {item.file_name}
+                    <td className="px-4 py-2.5 font-mono text-[11px] font-medium">
+                      <button
+                        onClick={() => setLinkedPanelTemplate(item)}
+                        className="text-left text-brand-700 dark:text-brand-300 underline decoration-brand-400 hover:text-brand-900 dark:hover:text-white"
+                        title="Click to view & link documents"
+                      >
+                        {item.file_name}
+                      </button>
+                    </td>
+                    <td className="px-4 py-2.5 whitespace-nowrap">
+                      <button
+                        onClick={() => setLinkedPanelTemplate(item)}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-brand-100 dark:bg-brand-800 text-brand-800 dark:text-brand-100 text-[10px] font-bold hover:bg-brand-200"
+                      >
+                        <Link2 className="w-3 h-3" /> {item.linked_documents_count ?? 0}
+                      </button>
                     </td>
                     <td className="px-4 py-2.5 whitespace-nowrap">{item.task_category}</td>
                     <td className="px-4 py-2.5 whitespace-nowrap">
@@ -422,6 +445,24 @@ export default function RepositoryDirectory({ initialFilters = {}, onClearInitia
           </div>
         )}
       </div>
+
+      {linkedPanelTemplate && (
+        <TemplateDocumentsPanel
+          template={linkedPanelTemplate}
+          actorRole={actorRole}
+          onClose={() => setLinkedPanelTemplate(null)}
+          onViewDocument={(docId) => setViewLinkedDocId(docId)}
+          onChanged={loadDocs}
+        />
+      )}
+
+      {viewLinkedDocId && (
+        <DocumentViewer
+          documentId={viewLinkedDocId}
+          onClose={() => setViewLinkedDocId(null)}
+          onOpenCompare={onOpenComparisonId}
+        />
+      )}
     </div>
   );
 }
