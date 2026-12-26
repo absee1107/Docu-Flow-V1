@@ -1,0 +1,21 @@
+Document: MVP ADL Pre-Service Denial Mem
+Version: v4
+Date: 2026-06-15
+Scenario: Denied
+Client: Johnson & Johnson
+Channel: FTP
+
+Member Address:
+789 Pine Blvd
+Brooklyn, NY 11201
+
+Denial Reason:
+Experimental procedure. The clinical board classified this session as Tier-3 Experimental requiring updated peer-reviewed evidence and prior specialized board approval.
+
+Effective Date: Jun 1, 2026
+
+Coverage Terms:
+Coverage does not extend to clinical trial treatments or cosmetic/experimental therapies unless pre-authorized via specific riders. Medicaid Only translation pack required for applicable plans.
+
+Appeals Period:
+You have 180 calendar days from the date of this letter to ask for a first-level review or expedited appeal.

@@ -1,0 +1,6 @@
+{
+  "name": "Document Management & Analytics Module",
+  "description": "Enterprise-grade document repository with automatic naming convention enforcers, Excel-like trigger grid managers, and side-by-side version comparison tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,244 @@
+const API_BASE = import.meta.env.VITE_API_BASE || '/api';
+
+export function getAuthToken() {
+  return localStorage.getItem('docuflow_token') || '';
+}
+
+export function setAuthToken(token) {
+  if (token) localStorage.setItem('docuflow_token', token);
+  else localStorage.removeItem('docuflow_token');
+}
+
+async function request(path, options = {}) {
+  const token = getAuthToken();
+  const headers = { ...(options.headers || {}) };
+  if (token && !headers.Authorization) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
+  if (!res.ok) {
+    let detail = `HTTP ${res.status}`;
+    try {
+      const errJson = await res.json();
+      detail = errJson.detail || JSON.stringify(errJson);
+    } catch {
+      const text = await res.text();
+      if (text) detail = text;
+    }
+    throw new Error(detail);
+  }
+  return res.json();
+}
+
+function buildQuery(params = {}) {
+  const entries = Object.entries(params).filter(
+    ([, v]) => v !== undefined && v !== null && v !== '' && v !== 'All'
+  );
+  const qs = new URLSearchParams(entries).toString();
+  return qs ? `?${qs}` : '';
+}
+
+export const api = {
+  baseUrl: API_BASE,
+
+  health: () => request('/health'),
+
+  // Auth & Role Profiles
+  getRoles: () => request('/auth/roles'),
+  getMe: (role) => request(`/auth/me${buildQuery({ role })}`),
+
+  // Dashboard
+  getDashboard: (client = 'All') => request(`/dashboard${buildQuery({ client })}`),
+
+  // Clients
+  getClients: () => request('/clients'),
+  createClient: (payload, actor_role = 'Admin') =>
+    request(`/clients${buildQuery({ actor_role })}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+
+  // Exception Trigger Matrix
+  getMatrix: (params = {}) => request(`/matrix${buildQuery(params)}`),
+  createMatrixRule: (payload, actor_role = 'Admin') =>
+    request(`/matrix/rules${buildQuery({ actor_role })}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  updateMatrixRule: (id, payload, actor_role = 'Admin') =>
+    request(`/matrix/rules/${id}${buildQuery({ actor_role })}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  deleteMatrixRule: (id, actor_role = 'Admin') =>
+    request(`/matrix/rules/${id}${buildQuery({ actor_role })}`, {
+      method: 'DELETE',
+    }),
+  getMatrixExportUrl: (params = {}) => `${API_BASE}/matrix/export${buildQuery(params)}`,
+
+  // Tasks (10 operational categories)
+  getTasks: () => request('/tasks'),
+
+  // Repository Directory
+  getRepository: (params = {}) => request(`/repository${buildQuery(params)}`),
+  getTemplateDetail: (id) => request(`/repository/${id}`),
+  createTemplate: (payload, actor_role = 'Admin') =>
+    request(`/repository${buildQuery({ actor_role })}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  deleteTemplate: (id, actor_role = 'Admin') =>
+    request(`/repository/${id}${buildQuery({ actor_role })}`, {
+      method: 'DELETE',
+    }),
+
+  // Wording Analysis & Compare
+  listComparisons: (params = {}) => request(`/compare${buildQuery(params)}`),
+  getComparisonDetail: (id) => request(`/compare/${id}`),
+  updateComparisonStatus: (id, audit_status, actor_role = 'Admin') =>
+    request(`/compare/${id}/status${buildQuery({ actor_role })}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ audit_status }),
+    }),
+  uploadChangedDocument: (formData) =>
+    request('/compare/upload', {
+      method: 'POST',
+      body: formData,
+    }),
+  compareDirect: (payload, actor_role = 'Admin') =>
+    request(`/compare/direct${buildQuery({ actor_role })}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  getAuditReport: (id, actor_role = 'Admin') =>
+    request(`/compare/${id}/report${buildQuery({ actor_role })}`),
+  getAuditPdfUrl: (id, actor_role = 'Admin') =>
+    `${API_BASE}/compare/${id}/export-pdf${buildQuery({ actor_role })}`,
+
+  // Global Search
+  globalSearch: (q) => request(`/search${buildQuery({ q })}`),
+
+  // Audit Logs
+  getAuditLogs: (params = {}) => request(`/audit-logs${buildQuery(params)}`),
+  exportAuditLogsCsvUrl: `${API_BASE}/audit-logs/export`,
+  exportAuditLogsJsonUrl: `${API_BASE}/audit-logs/export-json`,
+
+  // Real Excel Workbook Tabs (Sheet1 & Sheet2 Separate)
+  getSheet1: (params = {}) => request(`/excel/sheet1${buildQuery(params)}`),
+  createSheet1Row: (payload, actor_role = 'Admin') =>
+    request(`/excel/sheet1${buildQuery({ actor_role })}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  updateSheet1Row: (id, payload, actor_role = 'Admin') =>
+    request(`/excel/sheet1/${id}${buildQuery({ actor_role })}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  deleteSheet1Row: (id, actor_role = 'Admin') =>
+    request(`/excel/sheet1/${id}${buildQuery({ actor_role })}`, {
+      method: 'DELETE',
+    }),
+  uploadSheet1: (formData) =>
+    request('/excel/sheet1/upload', {
+      method: 'POST',
+      body: formData,
+    }),
+  getSheet1ExportUrl: (params = {}, format = 'xlsx', actor_role = 'Admin') =>
+    `${API_BASE}/excel/sheet1/export${buildQuery({ ...params, format, actor_role })}`,
+
+  getSheet2: (params = {}) => request(`/excel/sheet2${buildQuery(params)}`),
+  createSheet2Row: (payload, actor_role = 'Admin') =>
+    request(`/excel/sheet2${buildQuery({ actor_role })}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  updateSheet2Row: (id, payload, actor_role = 'Admin') =>
+    request(`/excel/sheet2/${id}${buildQuery({ actor_role })}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  deleteSheet2Row: (id, actor_role = 'Admin') =>
+    request(`/excel/sheet2/${id}${buildQuery({ actor_role })}`, {
+      method: 'DELETE',
+    }),
+  uploadSheet2: (formData) =>
+    request('/excel/sheet2/upload', {
+      method: 'POST',
+      body: formData,
+    }),
+  getSheet2ExportUrl: (params = {}, format = 'xlsx', actor_role = 'Admin') =>
+    `${API_BASE}/excel/sheet2/export${buildQuery({ ...params, format, actor_role })}`,
+
+  uploadCombinedWorkbook: (formData) =>
+    request('/excel/workbook/upload', {
+      method: 'POST',
+      body: formData,
+    }),
+  getCombinedWorkbookExportUrl: (actor_role = 'Admin') =>
+    `${API_BASE}/excel/workbook/export${buildQuery({ actor_role })}`,
+
+  // Modern Auth & Admin Access Control (RBAC)
+  login: (identifier, password) =>
+    request('/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ identifier, password }),
+    }),
+  register: (payload) =>
+    request('/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  logout: () => request('/auth/logout', { method: 'POST' }),
+  getSession: () => request('/auth/session'),
+  getPermissions: () => request('/auth/permissions'),
+  adminListUsers: () => request('/admin/users'),
+  adminAuthorizeUser: (userId, payload) =>
+    request(`/admin/users/${userId}/authorize`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  adminDeleteUser: (userId) =>
+    request(`/admin/users/${userId}`, {
+      method: 'DELETE',
+    }),
+
+  // Draftable-Style Local Word Comparison
+  compareDocxDraftable: (formData) =>
+    request('/compare/docx', {
+      method: 'POST',
+      body: formData,
+    }),
+  compareTextDraftable: (payload) =>
+    request('/compare/docx-from-text', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  exportRedlineDocx: async (payload) => {
+    const token = getAuthToken();
+    const res = await fetch(`${API_BASE}/compare/export-docx`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error('Failed to export Word redline (.docx)');
+    return res.blob();
+  },
+};

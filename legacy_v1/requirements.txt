@@ -1,0 +1,99 @@
+# ============================================
+# CORE FRAMEWORKS
+# ============================================
+fastapi
+uvicorn[standard]
+python-dotenv
+
+# ============================================
+# DATABASE
+# ============================================
+sqlalchemy
+#psycopg2-binary
+alembic
+asyncpg
+
+# ============================================
+# FILE PROCESSING & DOCUMENT COMPARISON
+# ============================================
+python-multipart
+boto3  # For AWS S3
+mammoth  # For DOCX to HTML conversion
+python-docx  # For DOCX manipulation
+PyPDF2  # For PDF text extraction
+pdfplumber  # Better PDF text extraction
+diff-match-patch  # For text diffing
+chardet  # For encoding detection
+#textract==1.6.5  # For various document formats
+#rtftext==0.1  # For RTF files
+markdown  # For markdown comparison
+
+# ============================================
+# EXCEL PROCESSING
+# ============================================
+openpyxl  # For Excel files
+pandas  # For data manipulation
+xlrd  # For older Excel files
+
+# ============================================
+# AUTHENTICATION & SECURITY
+# ============================================
+python-jose[cryptography]  # JWT
+passlib[bcrypt]  # Password hashing
+bcrypt  # Password hashing
+python-multipart  # For multipart form data
+
+# ============================================
+# UTILITIES
+# ============================================
+pydantic
+pydantic-settings  # For settings management
+httpx  # For async HTTP requests
+aiofiles  # For async file operations
+celery  # For background tasks
+redis  # For caching and task queues
+
+# ============================================
+# LOGGING & MONITORING
+# ============================================
+python-json-logger
+prometheus-client  # For metrics
+
+# ============================================
+# DEVELOPMENT & TESTING
+# ============================================
+pytest
+pytest-asyncio
+pytest-cov
+black
+flake8
+mypy
+
+# ============================================
+# EMAIL
+# ============================================
+fastapi-mail
+jinja2  # For email templates
+
+# ============================================
+# RATE LIMITING
+# ============================================
+slowapi
+
+# Minimal requirements.txt for Windows
+fastapi
+uvicorn[standard]
+python-dotenv
+sqlalchemy
+#psycopg2-binary
+python-multipart
+PyPDF2
+pdfplumber
+python-docx
+striprtf
+openpyxl
+diff-match-patch
+python-jose[cryptography]
+passlib[bcrypt]
+pydantic
+aiofiles

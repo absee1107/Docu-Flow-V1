@@ -1,0 +1,3373 @@
+Create a comprehensive prompt for modifying my app which I have already created for below description of work. Please do make sure that client is now looking to show the exception matrix trigger basis on the Filters of Denial, Approval etc and this exception trigger matcix has multiple filters in it which should be dynamically changeable for their naming covention on multiple choices like for Denial it should show only Denial Template in the convention after applying all filters also. Word Comparison Page is still not functional I want complete project to be developed in such a manner in which I want a backed and Frontend to be developed dedicately separated
+
+Backend - FastAPI for the excellent web framework
+Frontend - React 
+
+Please create a sample template of each kind of task please include a sample
+I have been working in an operations where I am working on below kinds of task in which I basically work on given instructin by our client on below kind of task which basically used in scenarior of Denial and Approval, Rejection, Pending scenario
+FAX Forms Content Tests, 
+Fax Form Trigger Tests, 
+Fax Form Builds, 
+Letter Builds/Edit, 
+Letter Content Tests, 
+Letter Trigger Tests, 
+Med Policy Builds, 
+Med Policy Content Tests, 
+Med Policy Trigger Tests, 
+Other Items
+
+Basic Sample of file naming conventions 
+I dont have any sample of 
+
+"DENIAL LETTERS
+(Status = Denied)
+**Uses translation-Medicaid Only**
+"			"IRE REVIEW
+Status = IRE Review (Manual)
+PA Priority = Normal
+*Must have IRE User Role*"	"IRE REVIEW
+Status = IRE Review (Manual)
+PA Priority = Urgent
+*Must have IRE User Role*"	"IRE REVIEW REOPEN
+Status = IRE Review Reopen (Manual)
+PA Priority = Normal
+*Must have IRE User Role*"	"IRE REVIEW REOPEN
+Status = IRE Review Reopen (Manual)
+PA Priority = Urgent
+*Must have IRE User Role*"	"SPLIT DECISION LETTERS
+(Status = Split Decision)
+**Uses translation-Medicaid Only**"			"Peer to Peer DENIAL LETTERS
+(Status = Denied)
+"			"OON DENIAL LETTERS
+(Status = Denied)
+"			"ADMIN DENIAL LETTERS
+(Status = Admin Denied)
+**Uses translation-Medicaid Only**"			"REOPEN / RECONSIDERATION DENIAL LETTERS
+(Status = Denied)
+"			"REOPEN SPLIT DECISION/ RECONSIDERATION SPLIT DECISION LETTERS
+(Status = Split Decision)
+**Uses translation-Medicaid Only**
+"			"VT ACKNOWLEDGEMENT 
+(Status: ANY) 
+i.e.  Incomplete, Tech Review, Provider Action
+MANUAL TRIGGER ONLY  
+
+
+
+FAX "	"ADDITIONAL INFO LETTERS 
+(Status = Provider Action)
+[Provider Action = Manually Triggered]"			"DISMISSAL LETTERS 
+(Status = Dismissed)
+"			"WITHDRAWAL LETTERS
+(Status = Withdrawn)
+
+"			"REOPEN / RECONSIDERATION APPROVAL LETTERS
+(Status = Approved)
+Initial approval letters generate with Modifications
+"			"Peer to Peer APPROVAL LETTERS
+(Status = Approved)
+Initial approval letters generate with Modifications
+"			"APPROVAL LETTERS
+(Status = Approved)
+Letters will generate with Modifications
+
+
+
+**Uses translation-Medicaid Only**"		
+DENIAL FTP	DENIAL FAX	DENIAL FAX					SPLIT DECISION  FTP	SPLIT DECISION FAX	SPLIT DECISION FAX	DENIAL FTP	DENIAL FAX	DENIAL FAX	DENIAL FTP	DENIAL FAX	DENIAL FAX	DENIAL FTP	DENIAL FAX	DENIAL FAX	DENIAL FTP	DENIAL FAX	DENIAL FAX	SPLIT DECISION  FTP	SPLIT DECISION FAX	SPLIT DECISION FAX		ADDITIONAL INFO FTP	ADDITIONAL INFO FAX	ADDITIONAL INFO FAX	DISMISSAL  FTP	DISMISSAL FAX	DISMISSAL FAX	WITHDRAWL  FTP	WITHDRAWL FAX	WITHDRAWL FAX	APPROVALS  FTP	APPROVALS FAX	APPROVALS FAX	APPROVALS  FTP	APPROVALS FAX	APPROVALS FAX	APPROVALS  FTP	APPROVALS FAX	APPROVALS FAX
+
+
+Here is a summarized Requirements Document based on your current **DOCU-FLOW COMPLIANCE HUB** application, your operational notes, and the UI/UX design references you provided. Following that is a **comprehensive, ready-to-use development prompt** you can paste into your coding assistant to rebuild and upgrade the app with a separated **FastAPI** backend and **React** frontend.
+
+---
+
+# Part 1: Summarized Requirements Document
+
+## 1. Current State Analysis (DOCU-FLOW Compliance Hub)
+
+* **Platform Purpose:** A secure, high-density regulatory compliance audit platform (`DOCU-FLOW COMPLIANCE HUB`) with simulated Admin clearance.
+* **Existing Navigation Modules:** Executive Dashboard, Repository Directory, Exception Trigger Matrix, and Wording Analysis & Compare (with global search across name, metadata, and content).
+* **Current Pain Points:**
+* The **Wording Analysis & Compare** page (side-by-side diff viewer, historical modification bar chart, and tabular clause change summary) is not yet fully functional with live backend data.
+* The **Exception Trigger Matrix** lacks dynamic, cascading multi-filters that strictly enforce naming conventions and template visibility per scenario (e.g., selecting *Denial* must only display *Denial* templates).
+* The UI currently shows a multi-color theme selector (`DESIGN | SLATE | EMERALD | OCEAN | MIDNIGHT | AMBER`) that needs to be replaced with a single **Light / Dark (Purple)** toggle using the provided purple palette.
+* Frontend and backend need to be cleanly decoupled into **React** (frontend) and **FastAPI** (backend), with every action live, traceable, and populated with realistic operational data.
+
+
+
+## 2. Architecture & UI/UX Requirements
+
+* **Backend:** FastAPI (Python) with RESTful APIs, Pydantic validation, automated audit logging, and real database persistence (SQLite/PostgreSQL).
+* **Frontend:** React (Vite/Tailwind CSS) communicating strictly with FastAPI endpoints.
+* **Theme & Color Palette:**
+* Remove the existing `SLATE | EMERALD | OCEAN | MIDNIGHT | AMBER` theme picker completely.
+* Add a single **Light Mode / Dark Mode (Purple)** toggle.
+* Enforce the exact purple scale:
+* `500`: `#9E77ED` (Accents, active highlights, focus rings)
+* `600`: `#7F56D9` (Primary buttons/CTAs, checkboxes)
+* `700`: `#6941C6` (Button hover states, key headers)
+* `800`: `#53389E` (Secondary dark surfaces, borders)
+* `900`: `#42307D` (Dark mode cards/panels)
+* `950`: `#2C1C5F` (Dark mode primary background/navigation bar)
+
+
+
+
+
+## 3. Functional Requirements
+
+1. **Dynamic Exception Trigger Matrix:**
+* Multi-filter bar supporting: **Scenario/Outcome** (`Denial`, `Approval`, `Split Decision`, `Dismissal`, `Withdrawal`, `Pending/Additional Info`, `IRE Review`, `VT Acknowledgement`), **Client** (e.g., Johnson & Johnson, Pfizer Inc., Everest Clinical Care), **Task Type**, **Line of Business / Translation** (e.g., Medicaid Only), and **Delivery Channel** (`FTP`, `FAX`).
+* **Strict Dynamic Filtering:** Selecting a scenario (e.g., `Denial`) must dynamically filter *both* the matrix rows and the **Naming Convention / Template dropdowns** so only matching templates (e.g., Denial Letters, Denial FTP, Denial Fax) appear.
+
+
+2. **Operational Task Categories & Sample Templates:**
+* Support and pre-seed realistic sample records and naming conventions for all 10 task types:
+* `FAX Forms Content Tests`, `Fax Form Trigger Tests`, `Fax Form Builds`
+* `Letter Builds/Edit`, `Letter Content Tests`, `Letter Trigger Tests`
+* `Med Policy Builds`, `Med Policy Content Tests`, `Med Policy Trigger Tests`
+* `Other Items`
+
+
+
+
+3. **Functional Wording Analysis & Compare (Diff Viewer):**
+* Live backend endpoint that compares two document versions (uploaded files or stored versions), computes the exact **% Delta**, generates a **side-by-side line-by-line diff** (Deleted, Added, Modified), updates the **Modification % Over Time** chart (Red `≥ 30%`, Amber `10–30%`, Blue `< 10%`), and outputs a **Tabular Clause Change Audit Summary**.
+* Working actions for **Upload Changed Document**, **Generate Audit Report**, **Export Audit Logs (CSV/JSON)**, and **Export Audit PDF**.
+
+
+4. **Live Traceability & Audit Logging:**
+* Every filter execution, upload, version compare, template build/edit, and export is logged in the backend with timestamp, user role (`Admin`), entity ID, and status (`Reviewed` / `Pending Review`).
+
+
+
+---
+
+# Part 2: Comprehensive Prompt to Modify Your App
+
+Copy and paste the prompt below into your AI coding tool:
+
+```markdown
+You are a Senior Full-Stack Architect specializing in **FastAPI (Python)** and **React**. Refactor and upgrade my existing **DOCU-FLOW COMPLIANCE HUB** application into a fully decoupled, production-ready, live-traceable full-stack system with a dedicated `backend/` (FastAPI) and `frontend/` (React) architecture.
+
+Every button, filter, upload, chart, table, and export must be fully functional, backed by real FastAPI endpoints and a persistent SQLite database (via SQLAlchemy) seeded with realistic healthcare compliance data.
+
+---
+
+### 1. Project Architecture (Strictly Separated)
+- **`backend/` (FastAPI):**
+  - `main.py`, `database.py`, `models.py`, `schemas.py`, `seed.py`
+  - Routers: `/api/dashboard`, `/api/repository`, `/api/matrix` (Exception Trigger Matrix), `/api/compare` (Wording Analysis & Diff Engine), `/api/tasks`, `/api/audit-logs`, `/api/auth`
+  - Real diffing engine using Python `difflib` / structured section parsing to calculate exact `% Delta`, line-by-line diffs (`added`, `deleted`, `modified`), and tabular clause summaries.
+  - Real file export endpoints for CSV/JSON audit logs and PDF/Markdown audit reports.
+  - CORS configured cleanly for the React dev server.
+- **`frontend/` (React + Vite + Tailwind CSS + Recharts/Chart.js + Lucide Icons):**
+  - Clean component structure: `ExecutiveDashboard`, `RepositoryDirectory`, `ExceptionTriggerMatrix`, `WordingAnalysisCompare`, `GlobalSearch`, `ThemeToggle`.
+  - Centralized API service layer (`src/api/client.js`).
+
+---
+
+### 2. UI/UX & Theme Overhaul (CRITICAL)
+- **REMOVE** the existing multi-theme picker (`DESIGN | SLATE | EMERALD | OCEAN | MIDNIGHT | AMBER`) completely.
+- **ADD** a single **Light Mode / Dark Mode (Purple)** toggle switch in the top header.
+- **Color Palette (Exact Hex Codes):**
+  - Purple `500`: `#9E77ED` (highlights, active rings, checkboxes, subtle accents)
+  - Purple `600`: `#7F56D9` (primary CTA buttons, active states)
+  - Purple `700`: `#6941C6` (hover states, strong accents)
+  - Purple `800`: `#53389E` (secondary dark surfaces, borders)
+  - Purple `900`: `#42307D` (dark mode cards/containers)
+  - Purple `950`: `#2C1C5F` (dark mode primary canvas & header)
+- Ensure crisp contrast: white/light-gray surfaces with Purple `600/700` CTAs in **Light Mode**, and deep Purple `950/900/800` surfaces with `#9E77ED`/`#7F56D9` accents in **Dark Mode (Purple)**.
+
+---
+
+### 3. Exception Trigger Matrix (Dynamic Cascading Filters & Rules)
+Build a live, dynamic **Exception Trigger Matrix** powered by `/api/matrix`.
+- **Multiple Cascading Filters:**
+  1. `Scenario / Outcome` (All, Denial, Approval, Split Decision, Rejection/Dismissal, Withdrawal, Pending/Additional Info, IRE Review, VT Acknowledgement)
+  2. `Client` (All, Johnson & Johnson, Pfizer Inc., Everest Clinical Care)
+  3. `Task Type` (All 10 operational task types listed below)
+  4. `Delivery Channel` (All, FTP, FAX)
+  5. `PA Priority / Trigger Type` (All, Normal, Urgent, Manual Only)
+  6. `Translation / LOB` (All, Medicaid Only, Commercial)
+- **Strict Dynamic Naming Convention Rule:** When a user applies filters—for example, selecting `Denial`—the matrix table, summary counts, **and** the naming convention/template dropdown options must dynamically update to show **ONLY** Denial-related templates and conventions (e.g., `DENIAL FTP`, `DENIAL FAX`, and Denial letter templates). Applying additional filters must further narrow all dependent dropdowns and displayed rows in real time.
+
+Seed the database with **all** of the following exact business trigger rules and delivery outputs:
+1. **DENIAL LETTERS** | Status = `Denied` | Note: `Uses translation-Medicaid Only` | Outputs: `DENIAL FTP`, `DENIAL FAX`
+2. **IRE REVIEW (Normal)** | Status = `IRE Review (Manual)` | PA Priority = `Normal` | Note: `Must have IRE User Role`
+3. **IRE REVIEW (Urgent)** | Status = `IRE Review (Manual)` | PA Priority = `Urgent` | Note: `Must have IRE User Role`
+4. **IRE REVIEW REOPEN (Normal)** | Status = `IRE Review Reopen (Manual)` | PA Priority = `Normal` | Note: `Must have IRE User Role`
+5. **IRE REVIEW REOPEN (Urgent)** | Status = `IRE Review Reopen (Manual)` | PA Priority = `Urgent` | Note: `Must have IRE User Role`
+6. **SPLIT DECISION LETTERS** | Status = `Split Decision` | Note: `Uses translation-Medicaid Only` | Outputs: `SPLIT DECISION FTP`, `SPLIT DECISION FAX`
+7. **Peer to Peer DENIAL LETTERS** | Status = `Denied` | Outputs: `DENIAL FTP`, `DENIAL FAX`
+8. **OON DENIAL LETTERS** | Status = `Denied` | Outputs: `DENIAL FTP`, `DENIAL FAX`
+9. **ADMIN DENIAL LETTERS** | Status = `Admin Denied` | Note: `Uses translation-Medicaid Only` | Outputs: `DENIAL FTP`, `DENIAL FAX`
+10. **REOPEN / RECONSIDERATION DENIAL LETTERS** | Status = `Denied` | Outputs: `DENIAL FTP`, `DENIAL FAX`
+11. **REOPEN SPLIT DECISION / RECONSIDERATION SPLIT DECISION LETTERS** | Status = `Split Decision` | Note: `Uses translation-Medicaid Only` | Outputs: `SPLIT DECISION FTP`, `SPLIT DECISION FAX`
+12. **VT ACKNOWLEDGEMENT** | Status = `ANY` (Incomplete, Tech Review, Provider Action) | Trigger: `MANUAL TRIGGER ONLY` | Output: `FAX`
+13. **ADDITIONAL INFO LETTERS** | Status = `Provider Action` | Trigger: `Provider Action = Manually Triggered` | Outputs: `ADDITIONAL INFO FTP`, `ADDITIONAL INFO FAX`
+14. **DISMISSAL LETTERS** | Status = `Dismissed` | Outputs: `DISMISSAL FTP`, `DISMISSAL FAX`
+15. **WITHDRAWAL LETTERS** | Status = `Withdrawn` | Outputs: `WITHDRAWAL FTP`, `WITHDRAWAL FAX`
+16. **REOPEN / RECONSIDERATION APPROVAL LETTERS** | Status = `Approved` | Note: `Initial approval letters generate with Modifications` | Outputs: `APPROVALS FTP`, `APPROVALS FAX`
+17. **Peer to Peer APPROVAL LETTERS** | Status = `Approved` | Note: `Initial approval letters generate with Modifications` | Outputs: `APPROVALS FTP`, `APPROVALS FAX`
+18. **APPROVAL LETTERS** | Status = `Approved` | Note: `Letters will generate with Modifications; Uses translation-Medicaid Only` | Outputs: `APPROVALS FTP`, `APPROVALS FAX`
+
+---
+
+### 4. Operational Task Categories & Sample Naming Conventions
+Support and pre-seed **at least one rich, realistic sample record & template** for each of these 10 task categories using a consistent naming convention pattern: `{LOB}_{Product}_{TaskType}_{DocumentType}_{Scenario}_{Client/Code}_v{Version}.{ext}`
+
+1. **FAX Forms Content Tests** — e.g., `MEDICAID_HPH_FaxFormContentTest_ProviderFaxback_Denial_JJ_v2.pdf`
+2. **Fax Form Trigger Tests** — e.g., `COMMERCIAL_HPH_FaxFormTriggerTest_VTAcknowledgement_Manual_Pfizer_v1.pdf`
+3. **Fax Form Builds** — e.g., `MEDICAID_HPH_FaxFormBuild_AdditionalInfo_ProviderAction_Everest_v3.pdf`
+4. **Letter Builds/Edit** — e.g., `COMMERCIAL_HPH_LetterBuild_MVP_ADL_PreServiceDenial_JJ_v3.docx`
+5. **Letter Content Tests** — e.g., `MEDICAID_HPH_LetterContentTest_SplitDecision_Translation_Pfizer_v2.docx`
+6. **Letter Trigger Tests** — e.g., `COMMERCIAL_HPH_LetterTriggerTest_IREReviewUrgent_Manual_JJ_v1.docx`
+7. **Med Policy Builds** — e.g., `COMMERCIAL_HPH_MedPolicyBuild_Tier3Experimental_Denial_Everest_v2.pdf`
+8. **Med Policy Content Tests** — e.g., `MEDICAID_HPH_MedPolicyContentTest_AdminDenial_JJ_v1.pdf`
+9. **Med Policy Trigger Tests** — e.g., `COMMERCIAL_HPH_MedPolicyTriggerTest_PeerToPeerApproval_Mod_Pfizer_v2.pdf`
+10. **Other Items** — e.g., `COMMERCIAL_HPH_Other_DismissalWithdrawal_FTP_Config_Everest_v1.json`
+
+---
+
+### 5. Wording Analysis & Compare Page (Make 100% Functional)
+- **Live Data & Filtering:** Filter by Client, Folder Group (`Letters`, `Templates`, `Fax Forms`), `% Change Range` (`High > 30%`, `Medium 10%-30%`, `Low < 10%`), and Audit Status (`Reviewed`, `Pending Review`).
+- **Interactive Bar Chart:** Displays Document Modification Percentages Over Time (`Red ≥ 30%`, `Amber 10–30%`, `Blue < 10%`). Clicking a bar or logged shift loads its exact diff below.
+- **Side-by-Side Diff Viewer:** Compares Historical Version (e.g., `v2`) vs. Active Version (e.g., `v3`) with line numbers and color-coded highlights for **Deleted**, **Added**, and **Modified** text.
+- **Tabular Clause Change Audit Summary:** Displays `Section Name`, `Historical Wording`, `Revised Active Wording`, and `Action` (`MODIFIED` / `ADDED` / `DELETED`).
+- **Working Action Buttons:**
+  - `Upload Changed Document`: Real multipart upload to FastAPI that parses text, compares against the selected base version, saves the new version, computes `% Delta`, and refreshes the UI.
+  - `Generate Audit Report` / `Export Audit PDF` / `Export Audit Logs`: Generates and downloads real files from FastAPI.
+
+---
+
+### 6. Live Traceability & Deliverables
+- Log every user action (create, edit, upload, diff compare, status toggle, export) in an `audit_logs` table with timestamp, actor (`Clara Admin`), role (`Admin`), action, target document/rule, and details.
+- Provide clear setup instructions (`README.md`) to run `backend` (`uvicorn main:app --reload`) and `frontend` (`npm run dev`), plus a single startup script if helpful.
+- Return clean, runnable code with zero placeholders or mock-only frontend state.
+
+```
+
+Here are **10 realistic sample records/naming conventions for each of your 10 operational task categories** (100 samples total), followed by the **dummy template upload blueprint** so you can upload real templates later and have the FastAPI + React tool parse, validate, trigger, and diff them automatically.
+
+---
+
+# Part 1: Naming Convention Pattern Used
+
+All samples follow a deterministic, filter-friendly pattern so your **Exception Trigger Matrix** can dynamically filter templates by Scenario, LOB, Channel, and Client:
+
+```text
+{LOB}_{Product}_{TaskCode}_{DocumentOrRule}_{Scenario}_{Channel}_{Client}_v{Version}.{ext}
+
+```
+
+---
+
+# Part 2: 100 Sample Templates (10 per Task Category)
+
+### 1. FAX Forms Content Tests
+
+1. `MEDICAID_HPH_FFCT_DenialCoverSheet_Denied_FAX_JJ_v1.pdf`
+2. `COMMERCIAL_HPH_FFCT_ProviderFaxback_Denied_FAX_Pfizer_v2.pdf`
+3. `MEDICAID_HPH_FFCT_SplitDecisionForm_SplitDecision_FAX_Everest_v1.pdf`
+4. `COMMERCIAL_HPH_FFCT_AdminDenialNotice_AdminDenied_FAX_JJ_v3.pdf`
+5. `MEDICAID_HPH_FFCT_AdditionalInfoReq_ProviderAction_FAX_Pfizer_v2.pdf`
+6. `COMMERCIAL_HPH_FFCT_VTAckForm_ManualAny_FAX_Everest_v1.pdf`
+7. `MEDICAID_HPH_FFCT_ApprovalSummary_Approved_FAX_JJ_v2.pdf`
+8. `COMMERCIAL_HPH_FFCT_DismissalNotice_Dismissed_FAX_Pfizer_v1.pdf`
+9. `MEDICAID_HPH_FFCT_WithdrawalAck_Withdrawn_FAX_Everest_v2.pdf`
+10. `COMMERCIAL_HPH_FFCT_P2PDenialFax_Denied_FAX_JJ_v3.pdf`
+
+### 2. Fax Form Trigger Tests
+
+1. `COMMERCIAL_HPH_FFTT_DenialAutoFax_Denied_FAX_JJ_v1.pdf`
+2. `MEDICAID_HPH_FFTT_IRENormalFax_IREReviewNormal_FAX_Pfizer_v2.pdf`
+3. `COMMERCIAL_HPH_FFTT_IREUrgentFax_IREReviewUrgent_FAX_Everest_v1.pdf`
+4. `MEDICAID_HPH_FFTT_IREReopenNormal_IREReviewReopenNormal_FAX_JJ_v1.pdf`
+5. `COMMERCIAL_HPH_FFTT_IREReopenUrgent_IREReviewReopenUrgent_FAX_Pfizer_v2.pdf`
+6. `MEDICAID_HPH_FFTT_VTAckManual_Incomplete_FAX_Everest_v1.pdf`
+7. `COMMERCIAL_HPH_FFTT_VTAckTechReview_TechReview_FAX_JJ_v2.pdf`
+8. `MEDICAID_HPH_FFTT_AddInfoManual_ProviderAction_FAX_Pfizer_v1.pdf`
+9. `COMMERCIAL_HPH_FFTT_ReopenApproval_Approved_FAX_Everest_v2.pdf`
+10. `MEDICAID_HPH_FFTT_OONDenialFax_Denied_FAX_JJ_v1.pdf`
+
+### 3. Fax Form Builds
+
+1. `MEDICAID_HPH_FFB_DenialTranslationFax_Denied_FAX_JJ_v3.pdf`
+2. `COMMERCIAL_HPH_FFB_SplitDecisionFax_SplitDecision_FAX_Pfizer_v2.pdf`
+3. `MEDICAID_HPH_FFB_AdminDenialFax_AdminDenied_FAX_Everest_v1.pdf`
+4. `COMMERCIAL_HPH_FFB_P2PApprovalFax_Approved_FAX_JJ_v2.pdf`
+5. `MEDICAID_HPH_FFB_ReconsiderationDenial_Denied_FAX_Pfizer_v3.pdf`
+6. `COMMERCIAL_HPH_FFB_ReconsiderationSplit_SplitDecision_FAX_Everest_v1.pdf`
+7. `MEDICAID_HPH_FFB_DismissalFax_Dismissed_FAX_JJ_v2.pdf`
+8. `COMMERCIAL_HPH_FFB_WithdrawalFax_Withdrawn_FAX_Pfizer_v1.pdf`
+9. `MEDICAID_HPH_FFB_AdditionalInfoFax_ProviderAction_FAX_Everest_v3.pdf`
+10. `COMMERCIAL_HPH_FFB_InitialApprovalMod_Approved_FAX_JJ_v2.pdf`
+
+### 4. Letter Builds/Edit
+
+1. `COMMERCIAL_HPH_LBE_DenialLetter_MVP_ADL_Denied_FTP_JJ_v3.docx`
+2. `MEDICAID_HPH_LBE_DenialLetter_Spanish_Denied_FTP_Pfizer_v2.docx`
+3. `COMMERCIAL_HPH_LBE_SplitDecisionLetter_SplitDecision_FTP_Everest_v1.docx`
+4. `MEDICAID_HPH_LBE_AdminDenialLetter_AdminDenied_FTP_JJ_v4.docx`
+5. `COMMERCIAL_HPH_LBE_P2PDenialLetter_Denied_FTP_Pfizer_v2.docx`
+6. `MEDICAID_HPH_LBE_OONDenialLetter_Denied_FTP_Everest_v1.docx`
+7. `COMMERCIAL_HPH_LBE_ReopenApprovalLetter_Approved_FTP_JJ_v3.docx`
+8. `MEDICAID_HPH_LBE_ApprovalWithMod_Approved_FTP_Pfizer_v2.docx`
+9. `COMMERCIAL_HPH_LBE_DismissalLetter_Dismissed_FTP_Everest_v1.docx`
+10. `MEDICAID_HPH_LBE_WithdrawalLetter_Withdrawn_FTP_JJ_v2.docx`
+
+### 5. Letter Content Tests
+
+1. `MEDICAID_HPH_LCT_DenialAppealRights_Denied_FTP_JJ_v2.docx`
+2. `COMMERCIAL_HPH_LCT_SplitDecisionClauses_SplitDecision_FTP_Pfizer_v1.docx`
+3. `MEDICAID_HPH_LCT_TranslationAccuracy_Denied_FTP_Everest_v3.docx`
+4. `COMMERCIAL_HPH_LCT_AdminDenialText_AdminDenied_FTP_JJ_v1.docx`
+5. `MEDICAID_HPH_LCT_AddInfoChecklist_ProviderAction_FTP_Pfizer_v2.docx`
+6. `COMMERCIAL_HPH_LCT_P2PApprovalMod_Approved_FTP_Everest_v1.docx`
+7. `MEDICAID_HPH_LCT_ReconsiderationDenial_Denied_FTP_JJ_v2.docx`
+8. `COMMERCIAL_HPH_LCT_DismissalReasonCode_Dismissed_FTP_Pfizer_v1.docx`
+9. `MEDICAID_HPH_LCT_WithdrawalConfirm_Withdrawn_FTP_Everest_v2.docx`
+10. `COMMERCIAL_HPH_LCT_OONNoticeLanguage_Denied_FTP_JJ_v3.docx`
+
+### 6. Letter Trigger Tests
+
+1. `COMMERCIAL_HPH_LTT_DenialFTPTrigger_Denied_FTP_JJ_v1.docx`
+2. `MEDICAID_HPH_LTT_SplitDecisionTrigger_SplitDecision_FTP_Pfizer_v2.docx`
+3. `COMMERCIAL_HPH_LTT_P2PDenialTrigger_Denied_FTP_Everest_v1.docx`
+4. `MEDICAID_HPH_LTT_AdminDenialTrigger_AdminDenied_FTP_JJ_v2.docx`
+5. `COMMERCIAL_HPH_LTT_ReopenDenialTrigger_Denied_FTP_Pfizer_v1.docx`
+6. `MEDICAID_HPH_LTT_ReopenSplitTrigger_SplitDecision_FTP_Everest_v2.docx`
+7. `COMMERCIAL_HPH_LTT_AddInfoManualTrig_ProviderAction_FTP_JJ_v1.docx`
+8. `MEDICAID_HPH_LTT_DismissalFTPTrigger_Dismissed_FTP_Pfizer_v2.docx`
+9. `COMMERCIAL_HPH_LTT_WithdrawalTrigger_Withdrawn_FTP_Everest_v1.docx`
+10. `MEDICAID_HPH_LTT_InitialApprovalTrig_Approved_FTP_JJ_v3.docx`
+
+### 7. Med Policy Builds
+
+1. `COMMERCIAL_HPH_MPB_Tier3Experimental_Denied_FTP_JJ_v2.pdf`
+2. `MEDICAID_HPH_MPB_MedicalNecessityIVB_Denied_FTP_Pfizer_v1.pdf`
+3. `COMMERCIAL_HPH_MPB_OutOfNetworkRule_Denied_FTP_Everest_v3.pdf`
+4. `MEDICAID_HPH_MPB_PriorAuthOncology_Approved_FTP_JJ_v2.pdf`
+5. `COMMERCIAL_HPH_MPB_StepTherapyPolicy_SplitDecision_FTP_Pfizer_v1.pdf`
+6. `MEDICAID_HPH_MPB_DurableMedEquip_Approved_FTP_Everest_v2.pdf`
+7. `COMMERCIAL_HPH_MPB_CosmeticExclusions_AdminDenied_FTP_JJ_v3.pdf`
+8. `MEDICAID_HPH_MPB_BehavioralHealthPA_ProviderAction_FTP_Pfizer_v1.pdf`
+9. `COMMERCIAL_HPH_MPB_RadiologyGuidelines_Approved_FTP_Everest_v2.pdf`
+10. `MEDICAID_HPH_MPB_PharmacySpecialty_Denied_FTP_JJ_v1.pdf`
+
+### 8. Med Policy Content Tests
+
+1. `MEDICAID_HPH_MPCT_ArticleIVSecB_Denied_FTP_JJ_v1.pdf`
+2. `COMMERCIAL_HPH_MPCT_ClinicalBoardCite_Denied_FTP_Pfizer_v2.pdf`
+3. `MEDICAID_HPH_MPCT_Appeals180DayRule_Denied_FTP_Everest_v1.pdf`
+4. `COMMERCIAL_HPH_MPCT_OONBenefitCheck_Denied_FTP_JJ_v2.pdf`
+5. `MEDICAID_HPH_MPCT_SplitDecisionCrit_SplitDecision_FTP_Pfizer_v1.pdf`
+6. `COMMERCIAL_HPH_MPCT_P2PReviewCriteria_Approved_FTP_Everest_v2.pdf`
+7. `MEDICAID_HPH_MPCT_AdminExclusionDef_AdminDenied_FTP_JJ_v1.pdf`
+8. `COMMERCIAL_HPH_MPCT_ReconsiderationText_Denied_FTP_Pfizer_v3.pdf`
+9. `MEDICAID_HPH_MPCT_ModApprovalTerms_Approved_FTP_Everest_v1.pdf`
+10. `COMMERCIAL_HPH_MPCT_ExperimentalClause_Denied_FTP_JJ_v2.pdf`
+
+### 9. Med Policy Trigger Tests
+
+1. `COMMERCIAL_HPH_MPTT_AutoDenyTier3_Denied_FTP_JJ_v1.pdf`
+2. `MEDICAID_HPH_MPTT_ManualIRETrigger_IREReviewNormal_FAX_Pfizer_v2.pdf`
+3. `COMMERCIAL_HPH_MPTT_UrgentIREEscalate_IREReviewUrgent_FAX_Everest_v1.pdf`
+4. `MEDICAID_HPH_MPTT_SplitDecisionRoute_SplitDecision_FTP_JJ_v2.pdf`
+5. `COMMERCIAL_HPH_MPTT_AdminDenialRoute_AdminDenied_FTP_Pfizer_v1.pdf`
+6. `MEDICAID_HPH_MPTT_P2PApprovalRoute_Approved_FTP_Everest_v2.pdf`
+7. `COMMERCIAL_HPH_MPTT_ReopenApprovalTrig_Approved_FTP_JJ_v1.pdf`
+8. `COMMERCIAL_HPH_MPTT_DismissalRuleTrig_Dismissed_FTP_Pfizer_v2.pdf`
+9. `MEDICAID_HPH_MPTT_WithdrawalRuleTrig_Withdrawn_FTP_Everest_v1.pdf`
+10. `COMMERCIAL_HPH_MPTT_AddInfoHoldTrig_ProviderAction_FTP_JJ_v2.pdf`
+
+### 10. Other Items
+
+1. `COMMERCIAL_HPH_OTH_FTPDeliveryConfig_All_FTP_JJ_v1.json`
+2. `MEDICAID_HPH_OTH_FaxRoutingTable_All_FAX_Pfizer_v2.csv`
+3. `COMMERCIAL_HPH_OTH_TranslationVendorMap_MedicaidOnly_FTP_Everest_v1.xlsx`
+4. `MEDICAID_HPH_OTH_IREUserRoleMatrix_IREReview_FAX_JJ_v1.json`
+5. `COMMERCIAL_HPH_OTH_StatusMappingTable_All_FTP_Pfizer_v3.csv`
+6. `MEDICAID_HPH_OTH_LogoHeaderAsset_Approved_FTP_Everest_v1.png`
+7. `COMMERCIAL_HPH_OTH_SignatureBlockAudit_Denied_FTP_JJ_v2.docx`
+8. `MEDICAID_HPH_OTH_SLATurnaroundRules_Urgent_FAX_Pfizer_v1.json`
+9. `COMMERCIAL_HPH_OTH_ArchiveRetentionLog_Dismissed_FTP_Everest_v2.csv`
+10. `MEDICAID_HPH_OTH_BatchJobChecklist_Withdrawn_FTP_JJ_v1.md`
+
+---
+
+# Part 3: Dummy Template Upload Blueprint (How the Tool Should Work)
+
+When you create a real template and upload it via **Upload Changed Document**, structure it with simple key-value headings (like your current MVP ADL letter). That way, the FastAPI backend can automatically extract sections, compute the **% Delta**, and populate the **Side-by-Side Diff Viewer** and **Tabular Clause Change Audit Summary**:
+
+```text
+Document: MVP ADL Pre-Service Denial Mem
+Version: v3
+Date: 2026-05-20
+Scenario: Denied
+Client: Johnson & Johnson
+Channel: FTP
+
+Member Address:
+456 Oak Ave
+Brooklyn, NY 11201
+
+Denial Reason:
+Experimental procedure. The clinical board classified this session as Tier-3 Experimental which requires prior specialized board approval.
+
+Effective Date:
+Feb 1, 2025
+
+Coverage Terms:
+Coverage does not extend to clinical trial treatments or cosmetic/experimental therapies unless pre-authorized via specific riders.
+
+Appeals Period:
+You have 180 calendar days from the date of this letter to ask for a first-level review.
+
+```
+
+### Metadata Fields the Upload Modal Should Accept
+
+So uploaded files immediately wire into the **Exception Trigger Matrix** and **Wording Analysis & Compare** views, include these fields in the upload form:
+
+* `Client` (`Johnson & Johnson`, `Pfizer Inc.`, `Everest Clinical Care`, etc.)
+* `Task Type` (one of the 10 task categories above)
+* `Scenario / Status` (`Denied`, `Approved`, `Split Decision`, `Admin Denied`, `Provider Action`, `Dismissed`, `Withdrawn`, `IRE Review (Manual)`, `ANY`)
+* `Delivery Channel` (`FTP`, `FAX`, or both)
+* `LOB / Translation` (`Commercial`, `Medicaid Only`)
+* `Base Version to Compare Against` (e.g., `v2` — optional; if selected, FastAPI immediately runs the diff and logs the audit shift)
+
+Would you like me to generate the complete `backend/` FastAPI code (`models.py`, `schemas.py`, `seed.py`, and `main.py`) with these 100 sample records and the working diff engine next?
+
+Here is the complete, runnable **`backend/`** FastAPI codebase wired with SQLAlchemy, SQLite, Pydantic, a real section-by-section diff engine (`difflib`), dynamic cascading filters for the **Exception Trigger Matrix**, audit logging, and a seed script containing all 18 trigger rules and all 100 sample templates.
+
+### Folder Structure
+
+```text
+backend/
+├── requirements.txt
+├── database.py
+├── models.py
+├── schemas.py
+├── diff_engine.py
+├── seed.py
+└── main.py
+
+```
+
+---
+
+### 1. `backend/requirements.txt`
+
+```txt
+fastapi==0.115.6
+uvicorn==0.34.0
+sqlalchemy==2.0.36
+pydantic==2.10.3
+python-multipart==0.0.20
+
+```
+
+---
+
+### 2. `backend/database.py`
+
+```python
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker, declarative_base
+
+SQLALCHEMY_DATABASE_URL = "sqlite:///./docuflow.db"
+
+engine = create_engine(
+    SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False}
+)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+Base = declarative_base()
+
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+```
+
+---
+
+### 3. `backend/models.py`
+
+```python
+from datetime import datetime
+from sqlalchemy import Column, Integer, String, Text, Float, DateTime, ForeignKey
+from sqlalchemy.orm import relationship
+from database import Base
+
+
+class TriggerMatrixRule(Base):
+    __tablename__ = "trigger_matrix_rules"
+
+    id = Column(Integer, primary_key=True, index=True)
+    rule_name = Column(String, nullable=False)
+    scenario_group = Column(String, nullable=False, index=True)  # Denial, Approval, Split Decision, etc.
+    status_condition = Column(String, nullable=False)
+    pa_priority = Column(String, default="Any")  # Normal, Urgent, Any
+    trigger_type = Column(String, default="Automated")  # Automated, Manual Only
+    translation_note = Column(String, default="Commercial / Standard")
+    role_requirement = Column(String, default="Standard")
+    delivery_channels = Column(String, nullable=False)  # Comma-separated: FTP,FAX
+    outputs = Column(String, nullable=False)  # Comma-separated: DENIAL FTP,DENIAL FAX
+    notes = Column(Text, default="")
+
+
+class TemplateDocument(Base):
+    __tablename__ = "template_documents"
+
+    id = Column(Integer, primary_key=True, index=True)
+    file_name = Column(String, unique=True, nullable=False, index=True)
+    lob = Column(String, nullable=False)  # MEDICAID, COMMERCIAL
+    product = Column(String, default="HPH")
+    task_category = Column(String, nullable=False, index=True)
+    task_code = Column(String, nullable=False)
+    scenario_group = Column(String, nullable=False, index=True)
+    status_tag = Column(String, nullable=False)
+    delivery_channel = Column(String, nullable=False)  # FTP, FAX
+    client = Column(String, nullable=False, index=True)
+    folder_group = Column(String, nullable=False)  # Letters, Templates, Fax Forms
+    current_version = Column(String, default="v1")
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    versions = relationship(
+        "DocumentVersion", back_populates="document", cascade="all, delete-orphan"
+    )
+
+
+class DocumentVersion(Base):
+    __tablename__ = "document_versions"
+
+    id = Column(Integer, primary_key=True, index=True)
+    document_id = Column(Integer, ForeignKey("template_documents.id"), nullable=False)
+    version = Column(String, nullable=False)
+    effective_date = Column(String, nullable=False)
+    raw_content = Column(Text, nullable=False)
+    uploaded_by = Column(String, default="Clara Admin")
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    document = relationship("TemplateDocument", back_populates="versions")
+
+
+class VersionComparison(Base):
+    __tablename__ = "version_comparisons"
+
+    id = Column(Integer, primary_key=True, index=True)
+    document_id = Column(Integer, ForeignKey("template_documents.id"), nullable=False)
+    document_name = Column(String, nullable=False)
+    client = Column(String, nullable=False)
+    folder_group = Column(String, nullable=False)
+    old_version = Column(String, nullable=False)
+    new_version = Column(String, nullable=False)
+    delta_percent = Column(Float, nullable=False)
+    audit_status = Column(String, default="Pending Review")  # Reviewed, Pending Review
+    compared_date = Column(String, nullable=False)
+    diff_json = Column(Text, nullable=False)  # JSON string of line-by-line & clause table diffs
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+
+class AuditLog(Base):
+    __tablename__ = "audit_logs"
+
+    id = Column(Integer, primary_key=True, index=True)
+    timestamp = Column(DateTime, default=datetime.utcnow)
+    actor = Column(String, default="Clara Admin")
+    role = Column(String, default="Admin")
+    action = Column(String, nullable=False)
+    target = Column(String, nullable=False)
+    details = Column(Text, default="")
+
+```
+
+---
+
+### 4. `backend/schemas.py`
+
+```python
+from datetime import datetime
+from typing import List, Optional, Dict, Any
+from pydantic import BaseModel
+
+
+class TriggerRuleOut(BaseModel):
+    id: int
+    rule_name: str
+    scenario_group: str
+    status_condition: str
+    pa_priority: str
+    trigger_type: str
+    translation_note: str
+    role_requirement: str
+    delivery_channels: str
+    outputs: str
+    notes: str
+
+    class Config:
+        from_attributes = True
+
+
+class TemplateDocOut(BaseModel):
+    id: int
+    file_name: str
+    lob: str
+    product: str
+    task_category: str
+    task_code: str
+    scenario_group: str
+    status_tag: str
+    delivery_channel: str
+    client: str
+    folder_group: str
+    current_version: str
+
+    class Config:
+        from_attributes = True
+
+
+class MatrixResponse(BaseModel):
+    rules: List[TriggerRuleOut]
+    matching_templates: List[TemplateDocOut]
+    available_filters: Dict[str, List[str]]
+
+
+class ComparisonSummaryOut(BaseModel):
+    id: int
+    document_id: int
+    document_name: str
+    client: str
+    folder_group: str
+    old_version: str
+    new_version: str
+    delta_percent: float
+    audit_status: str
+    compared_date: str
+
+    class Config:
+        from_attributes = True
+
+
+class ComparisonDetailOut(ComparisonSummaryOut):
+    diff_data: Dict[str, Any]
+
+
+class AuditStatusUpdate(BaseModel):
+    audit_status: str  # "Reviewed" or "Pending Review"
+
+
+class AuditLogOut(BaseModel):
+    id: int
+    timestamp: datetime
+    actor: str
+    role: str
+    action: str
+    target: str
+    details: str
+
+    class Config:
+        from_attributes = True
+
+```
+
+---
+
+### 5. `backend/diff_engine.py`
+
+Parses `Section Name:\nContent` blocks from uploaded/stored documents, computes exact `% Delta`, and builds both the side-by-side line diff and the tabular clause change summary.
+
+```python
+import difflib
+import re
+from typing import Dict, Any, List
+
+
+def parse_sections(text: str) -> Dict[str, str]:
+    """
+    Parses documents structured with 'Header: Value' or 'Header:\nValue' blocks.
+    """
+    sections: Dict[str, str] = {}
+    current_key = "General"
+    buffer: List[str] = []
+
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        match = re.match(r"^([A-Za-z][A-Za-z0-9\s/\-]{1,40}):\s*(.*)$", line)
+        if match:
+            if buffer:
+                sections[current_key] = "\n".join(buffer).strip()
+                buffer = []
+            current_key = match.group(1).strip()
+            val = match.group(2).strip()
+            if val:
+                buffer.append(val)
+        else:
+            buffer.append(line)
+
+    if buffer:
+        sections[current_key] = "\n".join(buffer).strip()
+    return sections
+
+
+def compute_document_diff(old_text: str, new_text: str) -> Dict[str, Any]:
+    old_lines = old_text.splitlines()
+    new_lines = new_text.splitlines()
+
+    matcher = difflib.SequenceMatcher(None, old_text, new_text)
+    delta_percent = round((1.0 - matcher.ratio()) * 100, 1)
+
+    line_diffs: List[Dict[str, Any]] = []
+    unified = list(difflib.unified_diff(old_lines, new_lines, lineterm=""))
+    old_ln, new_ln = 1, 1
+
+    for row in unified:
+        if row.startswith(("---", "+++", "@@")):
+            continue
+        if row.startswith("-"):
+            line_diffs.append(
+                {"old_line": old_ln, "new_line": None, "type": "deleted", "text": row[1:]}
+            )
+            old_ln += 1
+        elif row.startswith("+"):
+            line_diffs.append(
+                {"old_line": None, "new_line": new_ln, "type": "added", "text": row[1:]}
+            )
+            new_ln += 1
+        else:
+            line_diffs.append(
+                {
+                    "old_line": old_ln,
+                    "new_line": new_ln,
+                    "type": "unchanged",
+                    "text": row[1:] if row.startswith(" ") else row,
+                }
+            )
+            old_ln += 1
+            new_ln += 1
+
+    old_sections = parse_sections(old_text)
+    new_sections = parse_sections(new_text)
+    all_keys = list(dict.fromkeys(list(old_sections.keys()) + list(new_sections.keys())))
+
+    clause_summary: List[Dict[str, str]] = []
+    for key in all_keys:
+        o_val = old_sections.get(key, "")
+        n_val = new_sections.get(key, "")
+        if o_val == n_val:
+            continue
+        if not o_val and n_val:
+            action = "ADDED"
+        elif o_val and not n_val:
+            action = "DELETED"
+        else:
+            action = "MODIFIED"
+        clause_summary.append(
+            {
+                "section_name": key,
+                "historical_wording": o_val or "—",
+                "revised_wording": n_val or "—",
+                "action": action,
+            }
+        )
+
+    return {
+        "delta_percent": delta_percent,
+        "line_diffs": line_diffs,
+        "clause_summary": clause_summary,
+    }
+
+```
+
+---
+
+### 6. `backend/seed.py`
+
+Seeds all **18 Exception Trigger Matrix rules**, all **100 sample templates**, and the initial **MVP ADL Pre-Service Denial Mem** `v2` vs `v3` comparison so the dashboard and Wording Analysis & Compare page work immediately on first launch.
+
+```python
+import json
+from datetime import date
+from sqlalchemy.orm import Session
+from models import (
+    TriggerMatrixRule,
+    TemplateDocument,
+    DocumentVersion,
+    VersionComparison,
+    AuditLog,
+)
+from diff_engine import compute_document_diff
+
+TRIGGER_RULES = [
+    ("DENIAL LETTERS", "Denial", "Denied", "Any", "Automated", "Medicaid Only", "Standard", "FTP,FAX", "DENIAL FTP,DENIAL FAX", "Uses translation-Medicaid Only"),
+    ("IRE REVIEW (Normal)", "IRE Review", "IRE Review (Manual)", "Normal", "Manual Only", "Commercial / Standard", "IRE User Role", "FAX", "IRE REVIEW FAX", "Must have IRE User Role"),
+    ("IRE REVIEW (Urgent)", "IRE Review", "IRE Review (Manual)", "Urgent", "Manual Only", "Commercial / Standard", "IRE User Role", "FAX", "IRE REVIEW FAX", "Must have IRE User Role"),
+    ("IRE REVIEW REOPEN (Normal)", "IRE Review", "IRE Review Reopen (Manual)", "Normal", "Manual Only", "Commercial / Standard", "IRE User Role", "FAX", "IRE REVIEW FAX", "Must have IRE User Role"),
+    ("IRE REVIEW REOPEN (Urgent)", "IRE Review", "IRE Review Reopen (Manual)", "Urgent", "Manual Only", "Commercial / Standard", "IRE User Role", "FAX", "IRE REVIEW FAX", "Must have IRE User Role"),
+    ("SPLIT DECISION LETTERS", "Split Decision", "Split Decision", "Any", "Automated", "Medicaid Only", "Standard", "FTP,FAX", "SPLIT DECISION FTP,SPLIT DECISION FAX", "Uses translation-Medicaid Only"),
+    ("Peer to Peer DENIAL LETTERS", "Denial", "Denied", "Any", "Automated", "Commercial / Standard", "Standard", "FTP,FAX", "DENIAL FTP,DENIAL FAX", ""),
+    ("OON DENIAL LETTERS", "Denial", "Denied", "Any", "Automated", "Commercial / Standard", "Standard", "FTP,FAX", "DENIAL FTP,DENIAL FAX", ""),
+    ("ADMIN DENIAL LETTERS", "Denial", "Admin Denied", "Any", "Automated", "Medicaid Only", "Standard", "FTP,FAX", "DENIAL FTP,DENIAL FAX", "Uses translation-Medicaid Only"),
+    ("REOPEN / RECONSIDERATION DENIAL LETTERS", "Denial", "Denied", "Any", "Automated", "Commercial / Standard", "Standard", "FTP,FAX", "DENIAL FTP,DENIAL FAX", ""),
+    ("REOPEN SPLIT DECISION / RECONSIDERATION SPLIT DECISION LETTERS", "Split Decision", "Split Decision", "Any", "Automated", "Medicaid Only", "Standard", "FTP,FAX", "SPLIT DECISION FTP,SPLIT DECISION FAX", "Uses translation-Medicaid Only"),
+    ("VT ACKNOWLEDGEMENT", "VT Acknowledgement", "ANY (Incomplete, Tech Review, Provider Action)", "Any", "Manual Only", "Commercial / Standard", "Standard", "FAX", "FAX", "MANUAL TRIGGER ONLY"),
+    ("ADDITIONAL INFO LETTERS", "Pending / Additional Info", "Provider Action", "Any", "Manual Only", "Commercial / Standard", "Standard", "FTP,FAX", "ADDITIONAL INFO FTP,ADDITIONAL INFO FAX", "Provider Action = Manually Triggered"),
+    ("DISMISSAL LETTERS", "Dismissal", "Dismissed", "Any", "Automated", "Commercial / Standard", "Standard", "FTP,FAX", "DISMISSAL FTP,DISMISSAL FAX", ""),
+    ("WITHDRAWAL LETTERS", "Withdrawal", "Withdrawn", "Any", "Automated", "Commercial / Standard", "Standard", "FTP,FAX", "WITHDRAWAL FTP,WITHDRAWAL FAX", ""),
+    ("REOPEN / RECONSIDERATION APPROVAL LETTERS", "Approval", "Approved", "Any", "Automated", "Commercial / Standard", "Standard", "FTP,FAX", "APPROVALS FTP,APPROVALS FAX", "Initial approval letters generate with Modifications"),
+    ("Peer to Peer APPROVAL LETTERS", "Approval", "Approved", "Any", "Automated", "Commercial / Standard", "Standard", "FTP,FAX", "APPROVALS FTP,APPROVALS FAX", "Initial approval letters generate with Modifications"),
+    ("APPROVAL LETTERS", "Approval", "Approved", "Any", "Automated", "Medicaid Only", "Standard", "FTP,FAX", "APPROVALS FTP,APPROVALS FAX", "Letters will generate with Modifications; Uses translation-Medicaid Only"),
+]
+
+SAMPLE_TEMPLATES = [
+    # 1. FAX Forms Content Tests
+    ("MEDICAID_HPH_FFCT_DenialCoverSheet_Denied_FAX_JJ_v1.pdf", "FAX Forms Content Tests", "FFCT", "Denial", "Denied", "FAX", "Johnson & Johnson", "Fax Forms"),
+    ("COMMERCIAL_HPH_FFCT_ProviderFaxback_Denied_FAX_Pfizer_v2.pdf", "FAX Forms Content Tests", "FFCT", "Denial", "Denied", "FAX", "Pfizer Inc.", "Fax Forms"),
+    ("MEDICAID_HPH_FFCT_SplitDecisionForm_SplitDecision_FAX_Everest_v1.pdf", "FAX Forms Content Tests", "FFCT", "Split Decision", "Split Decision", "FAX", "Everest Clinical Care", "Fax Forms"),
+    ("COMMERCIAL_HPH_FFCT_AdminDenialNotice_AdminDenied_FAX_JJ_v3.pdf", "FAX Forms Content Tests", "FFCT", "Denial", "Admin Denied", "FAX", "Johnson & Johnson", "Fax Forms"),
+    ("MEDICAID_HPH_FFCT_AdditionalInfoReq_ProviderAction_FAX_Pfizer_v2.pdf", "FAX Forms Content Tests", "FFCT", "Pending / Additional Info", "Provider Action", "FAX", "Pfizer Inc.", "Fax Forms"),
+    ("COMMERCIAL_HPH_FFCT_VTAckForm_ManualAny_FAX_Everest_v1.pdf", "FAX Forms Content Tests", "FFCT", "VT Acknowledgement", "ANY", "FAX", "Everest Clinical Care", "Fax Forms"),
+    ("MEDICAID_HPH_FFCT_ApprovalSummary_Approved_FAX_JJ_v2.pdf", "FAX Forms Content Tests", "FFCT", "Approval", "Approved", "FAX", "Johnson & Johnson", "Fax Forms"),
+    ("COMMERCIAL_HPH_FFCT_DismissalNotice_Dismissed_FAX_Pfizer_v1.pdf", "FAX Forms Content Tests", "FFCT", "Dismissal", "Dismissed", "FAX", "Pfizer Inc.", "Fax Forms"),
+    ("MEDICAID_HPH_FFCT_WithdrawalAck_Withdrawn_FAX_Everest_v2.pdf", "FAX Forms Content Tests", "FFCT", "Withdrawal", "Withdrawn", "FAX", "Everest Clinical Care", "Fax Forms"),
+    ("COMMERCIAL_HPH_FFCT_P2PDenialFax_Denied_FAX_JJ_v3.pdf", "FAX Forms Content Tests", "FFCT", "Denial", "Denied", "FAX", "Johnson & Johnson", "Fax Forms"),
+    # 2. Fax Form Trigger Tests
+    ("COMMERCIAL_HPH_FFTT_DenialAutoFax_Denied_FAX_JJ_v1.pdf", "Fax Form Trigger Tests", "FFTT", "Denial", "Denied", "FAX", "Johnson & Johnson", "Fax Forms"),
+    ("MEDICAID_HPH_FFTT_IRENormalFax_IREReviewNormal_FAX_Pfizer_v2.pdf", "Fax Form Trigger Tests", "FFTT", "IRE Review", "IRE Review (Manual)", "FAX", "Pfizer Inc.", "Fax Forms"),
+    ("COMMERCIAL_HPH_FFTT_IREUrgentFax_IREReviewUrgent_FAX_Everest_v1.pdf", "Fax Form Trigger Tests", "FFTT", "IRE Review", "IRE Review (Manual)", "FAX", "Everest Clinical Care", "Fax Forms"),
+    ("MEDICAID_HPH_FFTT_IREReopenNormal_IREReviewReopenNormal_FAX_JJ_v1.pdf", "Fax Form Trigger Tests", "FFTT", "IRE Review", "IRE Review Reopen (Manual)", "FAX", "Johnson & Johnson", "Fax Forms"),
+    ("COMMERCIAL_HPH_FFTT_IREReopenUrgent_IREReviewReopenUrgent_FAX_Pfizer_v2.pdf", "Fax Form Trigger Tests", "FFTT", "IRE Review", "IRE Review Reopen (Manual)", "FAX", "Pfizer Inc.", "Fax Forms"),
+    ("MEDICAID_HPH_FFTT_VTAckManual_Incomplete_FAX_Everest_v1.pdf", "Fax Form Trigger Tests", "FFTT", "VT Acknowledgement", "Incomplete", "FAX", "Everest Clinical Care", "Fax Forms"),
+    ("COMMERCIAL_HPH_FFTT_VTAckTechReview_TechReview_FAX_JJ_v2.pdf", "Fax Form Trigger Tests", "FFTT", "VT Acknowledgement", "Tech Review", "FAX", "Johnson & Johnson", "Fax Forms"),
+    ("MEDICAID_HPH_FFTT_AddInfoManual_ProviderAction_FAX_Pfizer_v1.pdf", "Fax Form Trigger Tests", "FFTT", "Pending / Additional Info", "Provider Action", "FAX", "Pfizer Inc.", "Fax Forms"),
+    ("COMMERCIAL_HPH_FFTT_ReopenApproval_Approved_FAX_Everest_v2.pdf", "Fax Form Trigger Tests", "FFTT", "Approval", "Approved", "FAX", "Everest Clinical Care", "Fax Forms"),
+    ("MEDICAID_HPH_FFTT_OONDenialFax_Denied_FAX_JJ_v1.pdf", "Fax Form Trigger Tests", "FFTT", "Denial", "Denied", "FAX", "Johnson & Johnson", "Fax Forms"),
+    # 3. Fax Form Builds
+    ("MEDICAID_HPH_FFB_DenialTranslationFax_Denied_FAX_JJ_v3.pdf", "Fax Form Builds", "FFB", "Denial", "Denied", "FAX", "Johnson & Johnson", "Fax Forms"),
+    ("COMMERCIAL_HPH_FFB_SplitDecisionFax_SplitDecision_FAX_Pfizer_v2.pdf", "Fax Form Builds", "FFB", "Split Decision", "Split Decision", "FAX", "Pfizer Inc.", "Fax Forms"),
+    ("MEDICAID_HPH_FFB_AdminDenialFax_AdminDenied_FAX_Everest_v1.pdf", "Fax Form Builds", "FFB", "Denial", "Admin Denied", "FAX", "Everest Clinical Care", "Fax Forms"),
+    ("COMMERCIAL_HPH_FFB_P2PApprovalFax_Approved_FAX_JJ_v2.pdf", "Fax Form Builds", "FFB", "Approval", "Approved", "FAX", "Johnson & Johnson", "Fax Forms"),
+    ("MEDICAID_HPH_FFB_ReconsiderationDenial_Denied_FAX_Pfizer_v3.pdf", "Fax Form Builds", "FFB", "Denial", "Denied", "FAX", "Pfizer Inc.", "Fax Forms"),
+    ("COMMERCIAL_HPH_FFB_ReconsiderationSplit_SplitDecision_FAX_Everest_v1.pdf", "Fax Form Builds", "FFB", "Split Decision", "Split Decision", "FAX", "Everest Clinical Care", "Fax Forms"),
+    ("MEDICAID_HPH_FFB_DismissalFax_Dismissed_FAX_JJ_v2.pdf", "Fax Form Builds", "FFB", "Dismissal", "Dismissed", "FAX", "Johnson & Johnson", "Fax Forms"),
+    ("COMMERCIAL_HPH_FFB_WithdrawalFax_Withdrawn_FAX_Pfizer_v1.pdf", "Fax Form Builds", "FFB", "Withdrawal", "Withdrawn", "FAX", "Pfizer Inc.", "Fax Forms"),
+    ("MEDICAID_HPH_FFB_AdditionalInfoFax_ProviderAction_FAX_Everest_v3.pdf", "Fax Form Builds", "FFB", "Pending / Additional Info", "Provider Action", "FAX", "Everest Clinical Care", "Fax Forms"),
+    ("COMMERCIAL_HPH_FFB_InitialApprovalMod_Approved_FAX_JJ_v2.pdf", "Fax Form Builds", "FFB", "Approval", "Approved", "FAX", "Johnson & Johnson", "Fax Forms"),
+    # 4. Letter Builds/Edit
+    ("COMMERCIAL_HPH_LBE_DenialLetter_MVP_ADL_Denied_FTP_JJ_v3.docx", "Letter Builds/Edit", "LBE", "Denial", "Denied", "FTP", "Johnson & Johnson", "Letters"),
+    ("MEDICAID_HPH_LBE_DenialLetter_Spanish_Denied_FTP_Pfizer_v2.docx", "Letter Builds/Edit", "LBE", "Denial", "Denied", "FTP", "Pfizer Inc.", "Letters"),
+    ("COMMERCIAL_HPH_LBE_SplitDecisionLetter_SplitDecision_FTP_Everest_v1.docx", "Letter Builds/Edit", "LBE", "Split Decision", "Split Decision", "FTP", "Everest Clinical Care", "Letters"),
+    ("MEDICAID_HPH_LBE_AdminDenialLetter_AdminDenied_FTP_JJ_v4.docx", "Letter Builds/Edit", "LBE", "Denial", "Admin Denied", "FTP", "Johnson & Johnson", "Letters"),
+    ("COMMERCIAL_HPH_LBE_P2PDenialLetter_Denied_FTP_Pfizer_v2.docx", "Letter Builds/Edit", "LBE", "Denial", "Denied", "FTP", "Pfizer Inc.", "Letters"),
+    ("MEDICAID_HPH_LBE_OONDenialLetter_Denied_FTP_Everest_v1.docx", "Letter Builds/Edit", "LBE", "Denial", "Denied", "FTP", "Everest Clinical Care", "Letters"),
+    ("COMMERCIAL_HPH_LBE_ReopenApprovalLetter_Approved_FTP_JJ_v3.docx", "Letter Builds/Edit", "LBE", "Approval", "Approved", "FTP", "Johnson & Johnson", "Letters"),
+    ("MEDICAID_HPH_LBE_ApprovalWithMod_Approved_FTP_Pfizer_v2.docx", "Letter Builds/Edit", "LBE", "Approval", "Approved", "FTP", "Pfizer Inc.", "Letters"),
+    ("COMMERCIAL_HPH_LBE_DismissalLetter_Dismissed_FTP_Everest_v1.docx", "Letter Builds/Edit", "LBE", "Dismissal", "Dismissed", "FTP", "Everest Clinical Care", "Letters"),
+    ("MEDICAID_HPH_LBE_WithdrawalLetter_Withdrawn_FTP_JJ_v2.docx", "Letter Builds/Edit", "LBE", "Withdrawal", "Withdrawn", "FTP", "Johnson & Johnson", "Letters"),
+    # 5. Letter Content Tests
+    ("MEDICAID_HPH_LCT_DenialAppealRights_Denied_FTP_JJ_v2.docx", "Letter Content Tests", "LCT", "Denial", "Denied", "FTP", "Johnson & Johnson", "Letters"),
+    ("COMMERCIAL_HPH_LCT_SplitDecisionClauses_SplitDecision_FTP_Pfizer_v1.docx", "Letter Content Tests", "LCT", "Split Decision", "Split Decision", "FTP", "Pfizer Inc.", "Letters"),
+    ("MEDICAID_HPH_LCT_TranslationAccuracy_Denied_FTP_Everest_v3.docx", "Letter Content Tests", "LCT", "Denial", "Denied", "FTP", "Everest Clinical Care", "Letters"),
+    ("COMMERCIAL_HPH_LCT_AdminDenialText_AdminDenied_FTP_JJ_v1.docx", "Letter Content Tests", "LCT", "Denial", "Admin Denied", "FTP", "Johnson & Johnson", "Letters"),
+    ("MEDICAID_HPH_LCT_AddInfoChecklist_ProviderAction_FTP_Pfizer_v2.docx", "Letter Content Tests", "LCT", "Pending / Additional Info", "Provider Action", "FTP", "Pfizer Inc.", "Letters"),
+    ("COMMERCIAL_HPH_LCT_P2PApprovalMod_Approved_FTP_Everest_v1.docx", "Letter Content Tests", "LCT", "Approval", "Approved", "FTP", "Everest Clinical Care", "Letters"),
+    ("MEDICAID_HPH_LCT_ReconsiderationDenial_Denied_FTP_JJ_v2.docx", "Letter Content Tests", "LCT", "Denial", "Denied", "FTP", "Johnson & Johnson", "Letters"),
+    ("COMMERCIAL_HPH_LCT_DismissalReasonCode_Dismissed_FTP_Pfizer_v1.docx", "Letter Content Tests", "LCT", "Dismissal", "Dismissed", "FTP", "Pfizer Inc.", "Letters"),
+    ("MEDICAID_HPH_LCT_WithdrawalConfirm_Withdrawn_FTP_Everest_v2.docx", "Letter Content Tests", "LCT", "Withdrawal", "Withdrawn", "FTP", "Everest Clinical Care", "Letters"),
+    ("COMMERCIAL_HPH_LCT_OONNoticeLanguage_Denied_FTP_JJ_v3.docx", "Letter Content Tests", "LCT", "Denial", "Denied", "FTP", "Johnson & Johnson", "Letters"),
+    # 6. Letter Trigger Tests
+    ("COMMERCIAL_HPH_LTT_DenialFTPTrigger_Denied_FTP_JJ_v1.docx", "Letter Trigger Tests", "LTT", "Denial", "Denied", "FTP", "Johnson & Johnson", "Letters"),
+    ("MEDICAID_HPH_LTT_SplitDecisionTrigger_SplitDecision_FTP_Pfizer_v2.docx", "Letter Trigger Tests", "LTT", "Split Decision", "Split Decision", "FTP", "Pfizer Inc.", "Letters"),
+    ("COMMERCIAL_HPH_LTT_P2PDenialTrigger_Denied_FTP_Everest_v1.docx", "Letter Trigger Tests", "LTT", "Denial", "Denied", "FTP", "Everest Clinical Care", "Letters"),
+    ("MEDICAID_HPH_LTT_AdminDenialTrigger_AdminDenied_FTP_JJ_v2.docx", "Letter Trigger Tests", "LTT", "Denial", "Admin Denied", "FTP", "Johnson & Johnson", "Letters"),
+    ("COMMERCIAL_HPH_LTT_ReopenDenialTrigger_Denied_FTP_Pfizer_v1.docx", "Letter Trigger Tests", "LTT", "Denial", "Denied", "FTP", "Pfizer Inc.", "Letters"),
+    ("MEDICAID_HPH_LTT_ReopenSplitTrigger_SplitDecision_FTP_Everest_v2.docx", "Letter Trigger Tests", "LTT", "Split Decision", "Split Decision", "FTP", "Everest Clinical Care", "Letters"),
+    ("COMMERCIAL_HPH_LTT_AddInfoManualTrig_ProviderAction_FTP_JJ_v1.docx", "Letter Trigger Tests", "LTT", "Pending / Additional Info", "Provider Action", "FTP", "Johnson & Johnson", "Letters"),
+    ("MEDICAID_HPH_LTT_DismissalFTPTrigger_Dismissed_FTP_Pfizer_v2.docx", "Letter Trigger Tests", "LTT", "Dismissal", "Dismissed", "FTP", "Pfizer Inc.", "Letters"),
+    ("COMMERCIAL_HPH_LTT_WithdrawalTrigger_Withdrawn_FTP_Everest_v1.docx", "Letter Trigger Tests", "LTT", "Withdrawal", "Withdrawn", "FTP", "Everest Clinical Care", "Letters"),
+    ("MEDICAID_HPH_LTT_InitialApprovalTrig_Approved_FTP_JJ_v3.docx", "Letter Trigger Tests", "LTT", "Approval", "Approved", "FTP", "Johnson & Johnson", "Letters"),
+    # 7. Med Policy Builds
+    ("COMMERCIAL_HPH_MPB_Tier3Experimental_Denied_FTP_JJ_v2.pdf", "Med Policy Builds", "MPB", "Denial", "Denied", "FTP", "Johnson & Johnson", "Templates"),
+    ("MEDICAID_HPH_MPB_MedicalNecessityIVB_Denied_FTP_Pfizer_v1.pdf", "Med Policy Builds", "MPB", "Denial", "Denied", "FTP", "Pfizer Inc.", "Templates"),
+    ("COMMERCIAL_HPH_MPB_OutOfNetworkRule_Denied_FTP_Everest_v3.pdf", "Med Policy Builds", "MPB", "Denial", "Denied", "FTP", "Everest Clinical Care", "Templates"),
+    ("MEDICAID_HPH_MPB_PriorAuthOncology_Approved_FTP_JJ_v2.pdf", "Med Policy Builds", "MPB", "Approval", "Approved", "FTP", "Johnson & Johnson", "Templates"),
+    ("COMMERCIAL_HPH_MPB_StepTherapyPolicy_SplitDecision_FTP_Pfizer_v1.pdf", "Med Policy Builds", "MPB", "Split Decision", "Split Decision", "FTP", "Pfizer Inc.", "Templates"),
+    ("MEDICAID_HPH_MPB_DurableMedEquip_Approved_FTP_Everest_v2.pdf", "Med Policy Builds", "MPB", "Approval", "Approved", "FTP", "Everest Clinical Care", "Templates"),
+    ("COMMERCIAL_HPH_MPB_CosmeticExclusions_AdminDenied_FTP_JJ_v3.pdf", "Med Policy Builds", "MPB", "Denial", "Admin Denied", "FTP", "Johnson & Johnson", "Templates"),
+    ("MEDICAID_HPH_MPB_BehavioralHealthPA_ProviderAction_FTP_Pfizer_v1.pdf", "Med Policy Builds", "MPB", "Pending / Additional Info", "Provider Action", "FTP", "Pfizer Inc.", "Templates"),
+    ("COMMERCIAL_HPH_MPB_RadiologyGuidelines_Approved_FTP_Everest_v2.pdf", "Med Policy Builds", "MPB", "Approval", "Approved", "FTP", "Everest Clinical Care", "Templates"),
+    ("MEDICAID_HPH_MPB_PharmacySpecialty_Denied_FTP_JJ_v1.pdf", "Med Policy Builds", "MPB", "Denial", "Denied", "FTP", "Johnson & Johnson", "Templates"),
+    # 8. Med Policy Content Tests
+    ("MEDICAID_HPH_MPCT_ArticleIVSecB_Denied_FTP_JJ_v1.pdf", "Med Policy Content Tests", "MPCT", "Denial", "Denied", "FTP", "Johnson & Johnson", "Templates"),
+    ("COMMERCIAL_HPH_MPCT_ClinicalBoardCite_Denied_FTP_Pfizer_v2.pdf", "Med Policy Content Tests", "MPCT", "Denial", "Denied", "FTP", "Pfizer Inc.", "Templates"),
+    ("MEDICAID_HPH_MPCT_Appeals180DayRule_Denied_FTP_Everest_v1.pdf", "Med Policy Content Tests", "MPCT", "Denial", "Denied", "FTP", "Everest Clinical Care", "Templates"),
+    ("COMMERCIAL_HPH_MPCT_OONBenefitCheck_Denied_FTP_JJ_v2.pdf", "Med Policy Content Tests", "MPCT", "Denial", "Denied", "FTP", "Johnson & Johnson", "Templates"),
+    ("MEDICAID_HPH_MPCT_SplitDecisionCrit_SplitDecision_FTP_Pfizer_v1.pdf", "Med Policy Content Tests", "MPCT", "Split Decision", "Split Decision", "FTP", "Pfizer Inc.", "Templates"),
+    ("COMMERCIAL_HPH_MPCT_P2PReviewCriteria_Approved_FTP_Everest_v2.pdf", "Med Policy Content Tests", "MPCT", "Approval", "Approved", "FTP", "Everest Clinical Care", "Templates"),
+    ("MEDICAID_HPH_MPCT_AdminExclusionDef_AdminDenied_FTP_JJ_v1.pdf", "Med Policy Content Tests", "MPCT", "Denial", "Admin Denied", "FTP", "Johnson & Johnson", "Templates"),
+    ("COMMERCIAL_HPH_MPCT_ReconsiderationText_Denied_FTP_Pfizer_v3.pdf", "Med Policy Content Tests", "MPCT", "Denial", "Denied", "FTP", "Pfizer Inc.", "Templates"),
+    ("MEDICAID_HPH_MPCT_ModApprovalTerms_Approved_FTP_Everest_v1.pdf", "Med Policy Content Tests", "MPCT", "Approval", "Approved", "FTP", "Everest Clinical Care", "Templates"),
+    ("COMMERCIAL_HPH_MPCT_ExperimentalClause_Denied_FTP_JJ_v2.pdf", "Med Policy Content Tests", "MPCT", "Denial", "Denied", "FTP", "Johnson & Johnson", "Templates"),
+    # 9. Med Policy Trigger Tests
+    ("COMMERCIAL_HPH_MPTT_AutoDenyTier3_Denied_FTP_JJ_v1.pdf", "Med Policy Trigger Tests", "MPTT", "Denial", "Denied", "FTP", "Johnson & Johnson", "Templates"),
+    ("MEDICAID_HPH_MPTT_ManualIRETrigger_IREReviewNormal_FAX_Pfizer_v2.pdf", "Med Policy Trigger Tests", "MPTT", "IRE Review", "IRE Review (Manual)", "FAX", "Pfizer Inc.", "Templates"),
+    ("COMMERCIAL_HPH_MPTT_UrgentIREEscalate_IREReviewUrgent_FAX_Everest_v1.pdf", "Med Policy Trigger Tests", "MPTT", "IRE Review", "IRE Review (Manual)", "FAX", "Everest Clinical Care", "Templates"),
+    ("MEDICAID_HPH_MPTT_SplitDecisionRoute_SplitDecision_FTP_JJ_v2.pdf", "Med Policy Trigger Tests", "MPTT", "Split Decision", "Split Decision", "FTP", "Johnson & Johnson", "Templates"),
+    ("COMMERCIAL_HPH_MPTT_AdminDenialRoute_AdminDenied_FTP_Pfizer_v1.pdf", "Med Policy Trigger Tests", "MPTT", "Denial", "Admin Denied", "FTP", "Pfizer Inc.", "Templates"),
+    ("MEDICAID_HPH_MPTT_P2PApprovalRoute_Approved_FTP_Everest_v2.pdf", "Med Policy Trigger Tests", "MPTT", "Approval", "Approved", "FTP", "Everest Clinical Care", "Templates"),
+    ("COMMERCIAL_HPH_MPTT_ReopenApprovalTrig_Approved_FTP_JJ_v1.pdf", "Med Policy Trigger Tests", "MPTT", "Approval", "Approved", "FTP", "Johnson & Johnson", "Templates"),
+    ("MEDICAID_HPH_MPTT_DismissalRuleTrig_Dismissed_FTP_Pfizer_v2.pdf", "Med Policy Trigger Tests", "MPTT", "Dismissal", "Dismissed", "FTP", "Pfizer Inc.", "Templates"),
+    ("MEDICAID_HPH_MPTT_WithdrawalRuleTrig_Withdrawn_FTP_Everest_v1.pdf", "Med Policy Trigger Tests", "MPTT", "Withdrawal", "Withdrawn", "FTP", "Everest Clinical Care", "Templates"),
+    ("COMMERCIAL_HPH_MPTT_AddInfoHoldTrig_ProviderAction_FTP_JJ_v2.pdf", "Med Policy Trigger Tests", "MPTT", "Pending / Additional Info", "Provider Action", "FTP", "Johnson & Johnson", "Templates"),
+    # 10. Other Items
+    ("COMMERCIAL_HPH_OTH_FTPDeliveryConfig_All_FTP_JJ_v1.json", "Other Items", "OTH", "All", "All", "FTP", "Johnson & Johnson", "Templates"),
+    ("MEDICAID_HPH_OTH_FaxRoutingTable_All_FAX_Pfizer_v2.csv", "Other Items", "OTH", "All", "All", "FAX", "Pfizer Inc.", "Templates"),
+    ("COMMERCIAL_HPH_OTH_TranslationVendorMap_MedicaidOnly_FTP_Everest_v1.xlsx", "Other Items", "OTH", "All", "Medicaid Only", "FTP", "Everest Clinical Care", "Templates"),
+    ("MEDICAID_HPH_OTH_IREUserRoleMatrix_IREReview_FAX_JJ_v1.json", "Other Items", "OTH", "IRE Review", "IRE Review (Manual)", "FAX", "Johnson & Johnson", "Templates"),
+    ("COMMERCIAL_HPH_OTH_StatusMappingTable_All_FTP_Pfizer_v3.csv", "Other Items", "OTH", "All", "All", "FTP", "Pfizer Inc.", "Templates"),
+    ("MEDICAID_HPH_OTH_LogoHeaderAsset_Approved_FTP_Everest_v1.png", "Other Items", "OTH", "Approval", "Approved", "FTP", "Everest Clinical Care", "Templates"),
+    ("COMMERCIAL_HPH_OTH_SignatureBlockAudit_Denied_FTP_JJ_v2.docx", "Other Items", "OTH", "Denial", "Denied", "FTP", "Johnson & Johnson", "Templates"),
+    ("MEDICAID_HPH_OTH_SLATurnaroundRules_Urgent_FAX_Pfizer_v1.json", "Other Items", "OTH", "IRE Review", "Urgent", "FAX", "Pfizer Inc.", "Templates"),
+    ("COMMERCIAL_HPH_OTH_ArchiveRetentionLog_Dismissed_FTP_Everest_v2.csv", "Other Items", "OTH", "Dismissal", "Dismissed", "FTP", "Everest Clinical Care", "Templates"),
+    ("MEDICAID_HPH_OTH_BatchJobChecklist_Withdrawn_FTP_JJ_v1.md", "Other Items", "OTH", "Withdrawal", "Withdrawn", "FTP", "Johnson & Johnson", "Templates"),
+]
+
+SAMPLE_V2_TEXT = """Document: MVP ADL Pre-Service Denial Mem
+Version: v2
+Date: 2026-03-12
+Member Address:
+123 Main St
+New York, NY 10001
+Denial Reason:
+Not covered. Further analysis shows the treatment fails to meet medical necessity criteria under Article IV Section B.
+Effective Date: Mar 15, 2026
+Coverage Terms:
+Coverage applies strictly to standard clinical treatments determined as medically necessary by our Chief Medical Review Supervisor.
+Appeals Period:
+You have 120 calendar days from the date of this letter to appeal, extended per recent state health legislation guidelines."""
+
+SAMPLE_V3_TEXT = """Document: MVP ADL Pre-Service Denial Mem
+Version: v3
+Date: 2026-05-20
+Member Address:
+456 Oak Ave
+Brooklyn, NY 11201
+Denial Reason:
+Experimental procedure. The clinical board classified this session as Tier-3 Experimental which requires prior specialized board approval.
+Effective Date: Feb 1, 2025
+Coverage Terms:
+Coverage does not extend to clinical trial treatments or cosmetic/experimental therapies unless pre-authorized via specific riders.
+Appeals Period:
+You have 180 calendar days from the date of this letter to ask for a first-level review."""
+
+
+def seed_database(db: Session):
+    if db.query(TriggerMatrixRule).count() == 0:
+        for r in TRIGGER_RULES:
+            db.add(
+                TriggerMatrixRule(
+                    rule_name=r[0],
+                    scenario_group=r[1],
+                    status_condition=r[2],
+                    pa_priority=r[3],
+                    trigger_type=r[4],
+                    translation_note=r[5],
+                    role_requirement=r[6],
+                    delivery_channels=r[7],
+                    outputs=r[8],
+                    notes=r[9],
+                )
+            )
+
+    if db.query(TemplateDocument).count() == 0:
+        for fname, task_cat, tcode, scen, status_tag, channel, client, folder in SAMPLE_TEMPLATES:
+            lob = "MEDICAID" if fname.startswith("MEDICAID") else "COMMERCIAL"
+            ver = fname.split("_v")[-1].split(".")[0]
+            doc = TemplateDocument(
+                file_name=fname,
+                lob=lob,
+                product="HPH",
+                task_category=task_cat,
+                task_code=tcode,
+                scenario_group=scen,
+                status_tag=status_tag,
+                delivery_channel=channel,
+                client=client,
+                folder_group=folder,
+                current_version=f"v{ver}",
+            )
+            db.add(doc)
+        db.commit()
+
+    if db.query(VersionComparison).count() == 0:
+        target_doc = (
+            db.query(TemplateDocument)
+            .filter(TemplateDocument.file_name.contains("MVP_ADL"))
+            .first()
+        )
+        if target_doc:
+            db.add(
+                DocumentVersion(
+                    document_id=target_doc.id,
+                    version="v2",
+                    effective_date="2026-03-12",
+                    raw_content=SAMPLE_V2_TEXT,
+                )
+            )
+            db.add(
+                DocumentVersion(
+                    document_id=target_doc.id,
+                    version="v3",
+                    effective_date="2026-05-20",
+                    raw_content=SAMPLE_V3_TEXT,
+                )
+            )
+            diff_result = compute_document_diff(SAMPLE_V2_TEXT, SAMPLE_V3_TEXT)
+            db.add(
+                VersionComparison(
+                    document_id=target_doc.id,
+                    document_name=target_doc.file_name,
+                    client=target_doc.client,
+                    folder_group=target_doc.folder_group,
+                    old_version="v2",
+                    new_version="v3",
+                    delta_percent=diff_result["delta_percent"],
+                    audit_status="Reviewed",
+                    compared_date=str(date.today()),
+                    diff_json=json.dumps(diff_result),
+                )
+            )
+            db.add(
+                AuditLog(
+                    action="SEED_INITIALIZED",
+                    target="System",
+                    details="Seeded 18 Exception Trigger rules, 100 sample templates, and baseline v2→v3 diff.",
+                )
+            )
+    db.commit()
+
+```
+
+---
+
+### 7. `backend/main.py`
+
+Includes the **cascading `/api/matrix` endpoint**, real **multipart upload & diffing (`/api/compare/upload`)**, **audit log CSV export**, and **status toggle**.
+
+```python
+import csv
+import io
+import json
+from datetime import date
+from typing import List, Optional
+from fastapi import FastAPI, Depends, UploadFile, File, Form, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
+from sqlalchemy.orm import Session
+
+from database import Base, engine, get_db, SessionLocal
+import models
+import schemas
+from seed import seed_database
+from diff_engine import compute_document_diff
+
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI(title="DOCU-FLOW Compliance Hub API", version="2.0.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.on_event("startup")
+def on_startup():
+    db = SessionLocal()
+    try:
+        seed_database(db)
+    finally:
+        db.close()
+
+
+def log_audit(db: Session, action: str, target: str, details: str = ""):
+    db.add(models.AuditLog(action=action, target=target, details=details))
+    db.commit()
+
+
+# ---------------------------------------------------------
+# 1. Dynamic Cascading Exception Trigger Matrix
+# ---------------------------------------------------------
+@app.get("/api/matrix", response_model=schemas.MatrixResponse)
+def get_exception_matrix(
+    scenario: Optional[str] = Query(None),
+    client: Optional[str] = Query(None),
+    task_category: Optional[str] = Query(None),
+    channel: Optional[str] = Query(None),
+    pa_priority: Optional[str] = Query(None),
+    lob: Optional[str] = Query(None),
+    db: Session = Depends(get_db),
+):
+    rules_q = db.query(models.TriggerMatrixRule)
+    docs_q = db.query(models.TemplateDocument)
+
+    if scenario and scenario != "All":
+        rules_q = rules_q.filter(models.TriggerMatrixRule.scenario_group == scenario)
+        docs_q = docs_q.filter(models.TemplateDocument.scenario_group == scenario)
+    if channel and channel != "All":
+        rules_q = rules_q.filter(models.TriggerMatrixRule.delivery_channels.contains(channel))
+        docs_q = docs_q.filter(models.TemplateDocument.delivery_channel == channel)
+    if pa_priority and pa_priority != "All":
+        rules_q = rules_q.filter(models.TriggerMatrixRule.pa_priority == pa_priority)
+    if client and client != "All":
+        docs_q = docs_q.filter(models.TemplateDocument.client == client)
+    if task_category and task_category != "All":
+        docs_q = docs_q.filter(models.TemplateDocument.task_category == task_category)
+    if lob and lob != "All":
+        docs_q = docs_q.filter(models.TemplateDocument.lob == lob.upper())
+
+    matching_rules = rules_q.all()
+    matching_docs = docs_q.all()
+
+    # Dynamic dropdown values strictly reflect matching records
+    available_filters = {
+        "scenarios": sorted(list({r.scenario_group for r in matching_rules})),
+        "clients": sorted(list({d.client for d in matching_docs})),
+        "task_categories": sorted(list({d.task_category for d in matching_docs})),
+        "channels": sorted(list({d.delivery_channel for d in matching_docs})),
+        "lobs": sorted(list({d.lob for d in matching_docs})),
+        "template_names": [d.file_name for d in matching_docs],
+    }
+
+    return {
+        "rules": matching_rules,
+        "matching_templates": matching_docs,
+        "available_filters": available_filters,
+    }
+
+
+# ---------------------------------------------------------
+# 2. Repository Directory & Global Search
+# ---------------------------------------------------------
+@app.get("/api/repository", response_model=List[schemas.TemplateDocOut])
+def list_repository(
+    search: Optional[str] = Query(None),
+    scenario: Optional[str] = Query(None),
+    client: Optional[str] = Query(None),
+    db: Session = Depends(get_db),
+):
+    q = db.query(models.TemplateDocument)
+    if search:
+        like_term = f"%{search}%"
+        q = q.filter(
+            (models.TemplateDocument.file_name.ilike(like_term))
+            | (models.TemplateDocument.task_category.ilike(like_term))
+            | (models.TemplateDocument.scenario_group.ilike(like_term))
+            | (models.TemplateDocument.client.ilike(like_term))
+        )
+    if scenario and scenario != "All":
+        q = q.filter(models.TemplateDocument.scenario_group == scenario)
+    if client and client != "All":
+        q = q.filter(models.TemplateDocument.client == client)
+    return q.order_by(models.TemplateDocument.id.desc()).all()
+
+
+# ---------------------------------------------------------
+# 3. Wording Analysis & Compare Endpoints
+# ---------------------------------------------------------
+@app.get("/api/compare", response_model=List[schemas.ComparisonSummaryOut])
+def list_comparisons(
+    client: Optional[str] = Query(None),
+    folder_group: Optional[str] = Query(None),
+    delta_range: Optional[str] = Query(None),  # high, medium, low
+    audit_status: Optional[str] = Query(None),
+    db: Session = Depends(get_db),
+):
+    q = db.query(models.VersionComparison)
+    if client and client != "All":
+        q = q.filter(models.VersionComparison.client == client)
+    if folder_group and folder_group != "All":
+        q = q.filter(models.VersionComparison.folder_group == folder_group)
+    if audit_status and audit_status != "All":
+        q = q.filter(models.VersionComparison.audit_status == audit_status)
+    if delta_range == "high":
+        q = q.filter(models.VersionComparison.delta_percent >= 30)
+    elif delta_range == "medium":
+        q = q.filter(
+            models.VersionComparison.delta_percent >= 10,
+            models.VersionComparison.delta_percent < 30,
+        )
+    elif delta_range == "low":
+        q = q.filter(models.VersionComparison.delta_percent < 10)
+    return q.order_by(models.VersionComparison.id.desc()).all()
+
+
+@app.get("/api/compare/{comparison_id}", response_model=schemas.ComparisonDetailOut)
+def get_comparison_detail(comparison_id: int, db: Session = Depends(get_db)):
+    comp = db.query(models.VersionComparison).filter_by(id=comparison_id).first()
+    if not comp:
+        raise HTTPException(status_code=404, detail="Comparison not found")
+    return {
+        "id": comp.id,
+        "document_id": comp.document_id,
+        "document_name": comp.document_name,
+        "client": comp.client,
+        "folder_group": comp.folder_group,
+        "old_version": comp.old_version,
+        "new_version": comp.new_version,
+        "delta_percent": comp.delta_percent,
+        "audit_status": comp.audit_status,
+        "compared_date": comp.compared_date,
+        "diff_data": json.loads(comp.diff_json),
+    }
+
+
+@app.patch("/api/compare/{comparison_id}/status", response_model=schemas.ComparisonSummaryOut)
+def update_comparison_status(
+    comparison_id: int,
+    payload: schemas.AuditStatusUpdate,
+    db: Session = Depends(get_db),
+):
+    comp = db.query(models.VersionComparison).filter_by(id=comparison_id).first()
+    if not comp:
+        raise HTTPException(status_code=404, detail="Comparison not found")
+    comp.audit_status = payload.audit_status
+    db.commit()
+    db.refresh(comp)
+    log_audit(
+        db,
+        "STATUS_UPDATED",
+        comp.document_name,
+        f"Marked comparison #{comp.id} as {payload.audit_status}",
+    )
+    return comp
+
+
+@app.post("/api/compare/upload", response_model=schemas.ComparisonDetailOut)
+async def upload_changed_document(
+    document_id: int = Form(...),
+    new_version: str = Form(...),
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
+):
+    doc = db.query(models.TemplateDocument).filter_by(id=document_id).first()
+    if not doc:
+        raise HTTPException(status_code=404, detail="Base template document not found")
+
+    raw_bytes = await file.read()
+    new_text = raw_bytes.decode("utf-8", errors="replace")
+
+    prev_ver = (
+        db.query(models.DocumentVersion)
+        .filter_by(document_id=doc.id)
+        .order_by(models.DocumentVersion.id.desc())
+        .first()
+    )
+    old_text = prev_ver.raw_content if prev_ver else ""
+    old_ver_label = prev_ver.version if prev_ver else "v0"
+
+    db.add(
+        models.DocumentVersion(
+            document_id=doc.id,
+            version=new_version,
+            effective_date=str(date.today()),
+            raw_content=new_text,
+        )
+    )
+    doc.current_version = new_version
+
+    diff_result = compute_document_diff(old_text, new_text)
+    comp = models.VersionComparison(
+        document_id=doc.id,
+        document_name=doc.file_name,
+        client=doc.client,
+        folder_group=doc.folder_group,
+        old_version=old_ver_label,
+        new_version=new_version,
+        delta_percent=diff_result["delta_percent"],
+        audit_status="Pending Review",
+        compared_date=str(date.today()),
+        diff_json=json.dumps(diff_result),
+    )
+    db.add(comp)
+    db.commit()
+    db.refresh(comp)
+
+    log_audit(
+        db,
+        "DOCUMENT_UPLOADED_AND_COMPARED",
+        doc.file_name,
+        f"Compared {old_ver_label} -> {new_version} ({diff_result['delta_percent']}% delta)",
+    )
+
+    return {
+        "id": comp.id,
+        "document_id": comp.document_id,
+        "document_name": comp.document_name,
+        "client": comp.client,
+        "folder_group": comp.folder_group,
+        "old_version": comp.old_version,
+        "new_version": comp.new_version,
+        "delta_percent": comp.delta_percent,
+        "audit_status": comp.audit_status,
+        "compared_date": comp.compared_date,
+        "diff_data": diff_result,
+    }
+
+
+# ---------------------------------------------------------
+# 4. Audit Logs & CSV Export
+# ---------------------------------------------------------
+@app.get("/api/audit-logs", response_model=List[schemas.AuditLogOut])
+def get_audit_logs(db: Session = Depends(get_db)):
+    return db.query(models.AuditLog).order_by(models.AuditLog.id.desc()).limit(200).all()
+
+
+@app.get("/api/audit-logs/export")
+def export_audit_logs_csv(db: Session = Depends(get_db)):
+    logs = db.query(models.AuditLog).order_by(models.AuditLog.id.desc()).all()
+    stream = io.StringIO()
+    writer = csv.writer(stream)
+    writer.writerow(["ID", "Timestamp", "Actor", "Role", "Action", "Target", "Details"])
+    for log in logs:
+        writer.writerow(
+            [log.id, log.timestamp.isoformat(), log.actor, log.role, log.action, log.target, log.details]
+        )
+    stream.seek(0)
+    return StreamingResponse(
+        iter([stream.getvalue()]),
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=docuflow_audit_logs.csv"},
+    )
+
+```
+
+---
+
+### How to Run the Backend
+
+```bash
+cd backend
+python -m venv venv
+# Windows:
+venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+
+```
+
+Once running, open **`http://localhost:8000/docs`** to test the cascading `/api/matrix` filters, inspect the 100 seeded templates, and upload a `.txt` / `.md` template to `/api/compare/upload` to see the live diff output.
+
+
+Here is the complete, decoupled **`frontend/`** React (Vite + Tailwind CSS) application wired to your FastAPI backend. It replaces the old multi-theme picker with a single **Light Mode / Dark Mode (Purple)** toggle using your full **#FCFAFF–#2C1C5F** palette:
+
+* **Light Scale (`25–400`):** `#FCFAFF` (25), `#F9F5FF` (50), `#F4EBFF` (100), `#E9D7FE` (200), `#D6BBFB` (300), `#B692F6` (400)
+
+
+* **Dark / Primary Scale (`500–950`):** `#9E77ED` (500), `#7F56D9` (600), `#6941C6` (700), `#53389E` (800), `#42307D` (900), `#2C1C5F` (950)
+
+
+
+---
+
+### Folder Structure
+
+```text
+frontend/
+├── package.json
+├── tailwind.config.js
+├── index.html
+└── src/
+    ├── index.css
+    ├── main.jsx
+    ├── api/
+    │   └── client.js
+    ├── components/
+    │   ├── ThemeToggle.jsx
+    │   ├── ExceptionTriggerMatrix.jsx
+    │   ├── WordingAnalysisCompare.jsx
+    │   └── RepositoryDirectory.jsx
+    └── App.jsx
+
+```
+
+---
+
+### 1. `frontend/package.json`
+
+```json
+{
+  "name": "docuflow-compliance-hub",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.5"
+  }
+}
+
+```
+
+---
+
+### 2. `frontend/tailwind.config.js`
+
+Includes your exact **25–950** purple palette so every utility class matches your design tokens.
+
+```js
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          25: '#FCFAFF',
+          50: '#F9F5FF',
+          100: '#F4EBFF',
+          200: '#E9D7FE',
+          300: '#D6BBFB',
+          400: '#B692F6',
+          500: '#9E77ED',
+          600: '#7F56D9',
+          700: '#6941C6',
+          800: '#53389E',
+          900: '#42307D',
+          950: '#2C1C5F',
+        },
+      },
+    },
+  },
+  plugins: [],
+};
+
+```
+
+---
+
+### 3. `frontend/src/index.css`
+
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+```
+
+---
+
+### 4. `frontend/src/api/client.js`
+
+```js
+const API_BASE = 'http://localhost:8000/api';
+
+async function request(path, options = {}) {
+  const res = await fetch(`${API_BASE}${path}`, options);
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(errText || `HTTP ${res.status}`);
+  }
+  return res.json();
+}
+
+export const api = {
+  getMatrix: (params = {}) => {
+    const qs = new URLSearchParams(
+      Object.entries(params).filter(([, v]) => v && v !== 'All')
+    ).toString();
+    return request(`/matrix${qs ? `?${qs}` : ''}`);
+  },
+  getRepository: (params = {}) => {
+    const qs = new URLSearchParams(
+      Object.entries(params).filter(([, v]) => v && v !== 'All')
+    ).toString();
+    return request(`/repository${qs ? `?${qs}` : ''}`);
+  },
+  listComparisons: (params = {}) => {
+    const qs = new URLSearchParams(
+      Object.entries(params).filter(([, v]) => v && v !== 'All')
+    ).toString();
+    return request(`/compare${qs ? `?${qs}` : ''}`);
+  },
+  getComparisonDetail: (id) => request(`/compare/${id}`),
+  updateComparisonStatus: (id, audit_status) =>
+    request(`/compare/${id}/status`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ audit_status }),
+    }),
+  uploadChangedDocument: (formData) =>
+    request('/compare/upload', {
+      method: 'POST',
+      body: formData,
+    }),
+  getAuditLogs: () => request('/audit-logs'),
+  exportAuditLogsUrl: `${API_BASE}/audit-logs/export`,
+};
+
+```
+
+---
+
+### 5. `frontend/src/components/ThemeToggle.jsx`
+
+Replaces the old multi-theme bar (`SLATE | EMERALD | OCEAN | MIDNIGHT | AMBER`) with a single **Light / Dark (Purple)** toggle.
+
+```jsx
+import React from 'react';
+import { Sun, Moon } from 'lucide-react';
+
+export default function ThemeToggle({ darkMode, onToggle }) {
+  return (
+    <button
+      onClick={onToggle}
+      className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold transition-all border border-brand-300 dark:border-brand-700 bg-brand-100 text-brand-900 dark:bg-brand-800 dark:text-brand-50 hover:bg-brand-200 dark:hover:bg-brand-700"
+      title="Toggle Light / Dark Purple Theme"
+    >
+      {darkMode ? (
+        <>
+          <Sun className="w-3.5 h-3.5 text-brand-300" />
+          <span>Light Mode</span>
+        </>
+      ) : (
+        <>
+          <Moon className="w-3.5 h-3.5 text-brand-700" />
+          <span>Dark (Purple)</span>
+        </>
+      )}
+    </button>
+  );
+}
+
+```
+
+---
+
+### 6. `frontend/src/components/ExceptionTriggerMatrix.jsx`
+
+Live, **cascading multi-filter** view where selecting e.g. `Denial` dynamically restricts **both** the trigger rules table **and** the naming convention / template dropdown to Denial-only items.
+
+```jsx
+import React, { useEffect, useState } from 'react';
+import { api } from '../api/client';
+import { Filter, RefreshCw, FileText } from 'lucide-react';
+
+export default function ExceptionTriggerMatrix() {
+  const [filters, setFilters] = useState({
+    scenario: 'All',
+    client: 'All',
+    task_category: 'All',
+    channel: 'All',
+    pa_priority: 'All',
+    lob: 'All',
+  });
+  const [selectedTemplate, setSelectedTemplate] = useState('All');
+  const [data, setData] = useState({
+    rules: [],
+    matching_templates: [],
+    available_filters: {
+      scenarios: [],
+      clients: [],
+      task_categories: [],
+      channels: [],
+      lobs: [],
+      template_names: [],
+    },
+  });
+  const [loading, setLoading] = useState(false);
+
+  const fetchMatrix = async (activeFilters) => {
+    setLoading(true);
+    try {
+      const res = await api.getMatrix(activeFilters);
+      setData(res);
+      setSelectedTemplate('All');
+    } catch (e) {
+      console.error('Failed to load matrix:', e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchMatrix(filters);
+  }, [filters]);
+
+  const updateFilter = (key, value) => {
+    setFilters((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const resetFilters = () => {
+    setFilters({
+      scenario: 'All',
+      client: 'All',
+      task_category: 'All',
+      channel: 'All',
+      pa_priority: 'All',
+      lob: 'All',
+    });
+  };
+
+  const visibleTemplates =
+    selectedTemplate === 'All'
+      ? data.matching_templates
+      : data.matching_templates.filter((t) => t.file_name === selectedTemplate);
+
+  const selectClass =
+    'w-full rounded-lg border border-brand-200 dark:border-brand-700 bg-brand-25 dark:bg-brand-950 text-brand-950 dark:text-brand-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500';
+
+  return (
+    <div className="space-y-6">
+      <div className="p-5 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-900">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div className="flex items-center gap-2">
+            <Filter className="w-5 h-5 text-brand-600 dark:text-brand-400" />
+            <h2 className="text-lg font-bold text-brand-950 dark:text-brand-25">
+              Exception Trigger Matrix (Dynamic Cascading Filters)
+            </h2>
+          </div>
+          <button
+            onClick={resetFilters}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white transition"
+          >
+            <RefreshCw className="w-3.5 h-3.5" /> Reset Filters
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-brand-800 dark:text-brand-300 mb-1">
+              Scenario / Outcome
+            </label>
+            <select
+              className={selectClass}
+              value={filters.scenario}
+              onChange={(e) => updateFilter('scenario', e.target.value)}
+            >
+              <option value="All">All Scenarios</option>
+              {[
+                'Denial',
+                'Approval',
+                'Split Decision',
+                'IRE Review',
+                'VT Acknowledgement',
+                'Pending / Additional Info',
+                'Dismissal',
+                'Withdrawal',
+              ].map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-brand-800 dark:text-brand-300 mb-1">
+              Client
+            </label>
+            <select
+              className={selectClass}
+              value={filters.client}
+              onChange={(e) => updateFilter('client', e.target.value)}
+            >
+              <option value="All">All Clients</option>
+              {data.available_filters.clients.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-brand-800 dark:text-brand-300 mb-1">
+              Delivery Channel
+            </label>
+            <select
+              className={selectClass}
+              value={filters.channel}
+              onChange={(e) => updateFilter('channel', e.target.value)}
+            >
+              <option value="All">All Channels</option>
+              <option value="FTP">FTP</option>
+              <option value="FAX">FAX</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-brand-800 dark:text-brand-300 mb-1">
+              LOB / Translation
+            </label>
+            <select
+              className={selectClass}
+              value={filters.lob}
+              onChange={(e) => updateFilter('lob', e.target.value)}
+            >
+              <option value="All">All LOBs</option>
+              <option value="MEDICAID">MEDICAID</option>
+              <option value="COMMERCIAL">COMMERCIAL</option>
+            </select>
+          </div>
+
+          <div className="sm:col-span-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-brand-800 dark:text-brand-300 mb-1">
+              Task Category
+            </label>
+            <select
+              className={selectClass}
+              value={filters.task_category}
+              onChange={(e) => updateFilter('task_category', e.target.value)}
+            >
+              <option value="All">All Task Categories</option>
+              {data.available_filters.task_categories.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="sm:col-span-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-brand-800 dark:text-brand-300 mb-1">
+              Matching Template Naming Convention ({data.matching_templates.length})
+            </label>
+            <select
+              className={selectClass}
+              value={selectedTemplate}
+              onChange={(e) => setSelectedTemplate(e.target.value)}
+            >
+              <option value="All">
+                All Matching Templates ({data.matching_templates.length})
+              </option>
+              {data.available_filters.template_names.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      {/* Trigger Rules Table */}
+      <div className="rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-25 dark:bg-brand-900 overflow-hidden">
+        <div className="px-5 py-3 border-b border-brand-200 dark:border-brand-800 flex items-center justify-between">
+          <h3 className="font-semibold text-sm text-brand-950 dark:text-brand-25">
+            Active Trigger Rules ({data.rules.length})
+          </h3>
+          {loading && (
+            <span className="text-xs text-brand-600 dark:text-brand-300">Updating...</span>
+          )}
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-brand-100 dark:bg-brand-950 text-brand-900 dark:text-brand-200 uppercase">
+              <tr>
+                <th className="px-4 py-3">Rule Name</th>
+                <th className="px-4 py-3">Scenario</th>
+                <th className="px-4 py-3">Status Condition</th>
+                <th className="px-4 py-3">Priority</th>
+                <th className="px-4 py-3">Trigger Type</th>
+                <th className="px-4 py-3">Outputs</th>
+                <th className="px-4 py-3">Notes / Translation</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-brand-100 dark:divide-brand-800">
+              {data.rules.map((rule) => (
+                <tr
+                  key={rule.id}
+                  className="hover:bg-brand-50 dark:hover:bg-brand-800/60 transition"
+                >
+                  <td className="px-4 py-3 font-semibold text-brand-950 dark:text-brand-50">
+                    {rule.rule_name}
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className="px-2 py-0.5 rounded-full bg-brand-200 dark:bg-brand-800 text-brand-900 dark:text-brand-100 font-medium">
+                      {rule.scenario_group}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3">{rule.status_condition}</td>
+                  <td className="px-4 py-3">{rule.pa_priority}</td>
+                  <td className="px-4 py-3">{rule.trigger_type}</td>
+                  <td className="px-4 py-3 font-mono text-[11px] text-brand-700 dark:text-brand-300">
+                    {rule.outputs}
+                  </td>
+                  <td className="px-4 py-3 text-brand-800 dark:text-brand-200">
+                    {rule.notes || rule.translation_note}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Matching Templates Table */}
+      <div className="rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-25 dark:bg-brand-900 overflow-hidden">
+        <div className="px-5 py-3 border-b border-brand-200 dark:border-brand-800 flex items-center gap-2">
+          <FileText className="w-4 h-4 text-brand-600 dark:text-brand-400" />
+          <h3 className="font-semibold text-sm text-brand-950 dark:text-brand-25">
+            Filtered Naming Convention Templates ({visibleTemplates.length})
+          </h3>
+        </div>
+        <div className="overflow-x-auto max-h-96">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-brand-100 dark:bg-brand-950 text-brand-900 dark:text-brand-200 uppercase sticky top-0">
+              <tr>
+                <th className="px-4 py-3">File Name / Convention</th>
+                <th className="px-4 py-3">Task Category</th>
+                <th className="px-4 py-3">Scenario</th>
+                <th className="px-4 py-3">Channel</th>
+                <th className="px-4 py-3">Client</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-brand-100 dark:divide-brand-800">
+              {visibleTemplates.map((tpl) => (
+                <tr key={tpl.id} className="hover:bg-brand-50 dark:hover:bg-brand-800/60">
+                  <td className="px-4 py-2.5 font-mono text-[11px] font-medium text-brand-700 dark:text-brand-200">
+                    {tpl.file_name}
+                  </td>
+                  <td className="px-4 py-2.5">{tpl.task_category}</td>
+                  <td className="px-4 py-2.5">{tpl.scenario_group}</td>
+                  <td className="px-4 py-2.5">{tpl.delivery_channel}</td>
+                  <td className="px-4 py-2.5">{tpl.client}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+```
+
+---
+
+### 7. `frontend/src/components/WordingAnalysisCompare.jsx`
+
+Fully functional **Version Analytics & Diff Viewer** with **real file upload**, **side-by-side line diff**, **tabular clause summary**, and **CSV audit log export**.
+
+```jsx
+import React, { useEffect, useState } from 'react';
+import { api } from '../api/client';
+import { Upload, Download, CheckCircle2, Clock } from 'lucide-react';
+
+export default function WordingAnalysisCompare() {
+  const [comparisons, setComparisons] = useState([]);
+  const [activeDetail, setActiveDetail] = useState(null);
+  const [filters, setFilters] = useState({
+    client: 'All',
+    folder_group: 'All',
+    delta_range: 'All',
+    audit_status: 'All',
+  });
+  const [uploadDocId, setUploadDocId] = useState('');
+  const [uploadVersion, setUploadVersion] = useState('v4');
+  const [uploadFile, setUploadFile] = useState(null);
+  const [docs, setDocs] = useState([]);
+
+  const loadComparisons = async () => {
+    const list = await api.listComparisons(filters);
+    setComparisons(list);
+    if (list.length > 0) {
+      const detail = await api.getComparisonDetail(list[0].id);
+      setActiveDetail(detail);
+    } else {
+      setActiveDetail(null);
+    }
+  };
+
+  useEffect(() => {
+    loadComparisons();
+  }, [filters]);
+
+  useEffect(() => {
+    api.getRepository().then((res) => {
+      setDocs(res);
+      if (res.length > 0) setUploadDocId(String(res[0].id));
+    });
+  }, []);
+
+  const handleSelectComparison = async (id) => {
+    const detail = await api.getComparisonDetail(id);
+    setActiveDetail(detail);
+  };
+
+  const handleToggleStatus = async (comp) => {
+    const nextStatus = comp.audit_status === 'Reviewed' ? 'Pending Review' : 'Reviewed';
+    await api.updateComparisonStatus(comp.id, nextStatus);
+    await loadComparisons();
+  };
+
+  const handleUpload = async (e) => {
+    e.preventDefault();
+    if (!uploadFile || !uploadDocId) return;
+    const fd = new FormData();
+    fd.append('document_id', uploadDocId);
+    fd.append('new_version', uploadVersion);
+    fd.append('file', uploadFile);
+    const detail = await api.uploadChangedDocument(fd);
+    setActiveDetail(detail);
+    setUploadFile(null);
+    await loadComparisons();
+  };
+
+  const deltaColor = (pct) => {
+    if (pct >= 30) return 'bg-red-500';
+    if (pct >= 10) return 'bg-amber-500';
+    return 'bg-blue-500';
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Header & Upload Panel */}
+      <div className="p-5 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-900 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-bold text-brand-950 dark:text-brand-25">
+              Document Version Analytics & Diff Viewer
+            </h2>
+            <p className="text-xs text-brand-700 dark:text-brand-300">
+              Upload a revised template (.txt / .md) to compute live % Delta, line-by-line diffs, and clause summaries.
+            </p>
+          </div>
+          <a
+            href={api.exportAuditLogsUrl}
+            className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white transition"
+          >
+            <Download className="w-4 h-4" /> Export Audit Logs (CSV)
+          </a>
+        </div>
+
+        <form onSubmit={handleUpload} className="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+          <div className="md:col-span-2">
+            <label className="block text-xs font-semibold mb-1">Base Template</label>
+            <select
+              value={uploadDocId}
+              onChange={(e) => setUploadDocId(e.target.value)}
+              className="w-full rounded-lg border border-brand-200 dark:border-brand-700 bg-brand-25 dark:bg-brand-950 px-3 py-2 text-xs"
+            >
+              {docs.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.file_name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="block text-xs font-semibold mb-1">New Version Tag</label>
+            <input
+              type="text"
+              value={uploadVersion}
+              onChange={(e) => setUploadVersion(e.target.value)}
+              className="w-full rounded-lg border border-brand-200 dark:border-brand-700 bg-brand-25 dark:bg-brand-950 px-3 py-2 text-xs"
+              placeholder="e.g. v4"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold mb-1">Changed File</label>
+            <input
+              type="file"
+              accept=".txt,.md,.csv,.json"
+              onChange={(e) => setUploadFile(e.target.files?.[0] || null)}
+              className="w-full text-xs"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={!uploadFile}
+            className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white"
+          >
+            <Upload className="w-4 h-4" /> Upload & Compare
+          </button>
+        </form>
+      </div>
+
+      {/* Bar Chart & Logged Shifts */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="p-5 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-25 dark:bg-brand-900">
+          <h3 className="text-sm font-bold mb-4">Modification Percentages Over Time</h3>
+          <div className="flex items-end gap-4 h-44 border-b border-brand-200 dark:border-brand-700 pb-2">
+            {comparisons.map((c) => (
+              <button
+                key={c.id}
+                onClick={() => handleSelectComparison(c.id)}
+                className="flex-1 flex flex-col items-center gap-1 group"
+              >
+                <span className="text-[10px] font-bold">{c.delta_percent}%</span>
+                <div
+                  className={`w-full max-w-[48px] rounded-t-md ${deltaColor(c.delta_percent)} transition-all group-hover:opacity-80`}
+                  style={{ height: `${Math.max(8, Math.min(100, c.delta_percent))}%` }}
+                />
+                <span className="text-[10px] text-brand-700 dark:text-brand-300 truncate max-w-[70px]">
+                  {c.compared_date}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="p-5 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-25 dark:bg-brand-900">
+          <h3 className="text-sm font-bold mb-3">
+            Auditable Version Shifts ({comparisons.length})
+          </h3>
+          <div className="space-y-2 max-h-48 overflow-y-auto">
+            {comparisons.map((c) => (
+              <div
+                key={c.id}
+                onClick={() => handleSelectComparison(c.id)}
+                className={`p-3 rounded-lg border cursor-pointer flex items-center justify-between gap-2 ${
+                  activeDetail?.id === c.id
+                    ? 'border-brand-500 bg-brand-100 dark:bg-brand-800'
+                    : 'border-brand-200 dark:border-brand-800 hover:bg-brand-50 dark:hover:bg-brand-800/50'
+                }`}
+              >
+                <div className="min-w-0">
+                  <p className="text-xs font-mono font-semibold truncate">{c.document_name}</p>
+                  <p className="text-[11px] text-brand-700 dark:text-brand-300">
+                    {c.client} • {c.old_version} → {c.new_version} • {c.delta_percent}% Delta
+                  </p>
+                </div>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleToggleStatus(c);
+                  }}
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-brand-200 dark:bg-brand-700 text-brand-900 dark:text-brand-50"
+                >
+                  {c.audit_status === 'Reviewed' ? (
+                    <CheckCircle2 className="w-3 h-3" />
+                  ) : (
+                    <Clock className="w-3 h-3" />
+                  )}
+                  {c.audit_status}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Diff Viewer & Clause Summary */}
+      {activeDetail && (
+        <>
+          <div className="rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-25 dark:bg-brand-900 overflow-hidden">
+            <div className="px-5 py-3 border-b border-brand-200 dark:border-brand-800 flex items-center justify-between">
+              <h3 className="text-sm font-bold">
+                Version Comparison Visualizer ({activeDetail.old_version} → {activeDetail.new_version})
+              </h3>
+              <span className="text-xs font-semibold text-brand-600 dark:text-brand-300">
+                {activeDetail.delta_percent}% Delta
+              </span>
+            </div>
+            <div className="p-4 font-mono text-xs overflow-x-auto space-y-0.5 max-h-96">
+              {activeDetail.diff_data.line_diffs.map((line, i) => {
+                const bg =
+                  line.type === 'added'
+                    ? 'bg-emerald-500/15 text-emerald-900 dark:text-emerald-200'
+                    : line.type === 'deleted'
+                    ? 'bg-red-500/15 text-red-900 dark:text-red-200'
+                    : '';
+                return (
+                  <div key={i} className={`flex gap-3 px-2 py-0.5 rounded ${bg}`}>
+                    <span className="w-8 opacity-50 select-none text-right">
+                      {line.old_line ?? ''}
+                    </span>
+                    <span className="w-8 opacity-50 select-none text-right">
+                      {line.new_line ?? ''}
+                    </span>
+                    <span className="w-4 select-none">
+                      {line.type === 'added' ? '+' : line.type === 'deleted' ? '-' : ' '}
+                    </span>
+                    <span className="whitespace-pre-wrap">{line.text}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-25 dark:bg-brand-900 overflow-hidden">
+            <div className="px-5 py-3 border-b border-brand-200 dark:border-brand-800">
+              <h3 className="text-sm font-bold">Tabular Clause Change Audit Summary</h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-brand-100 dark:bg-brand-950 uppercase">
+                  <tr>
+                    <th className="px-4 py-3">Section Name</th>
+                    <th className="px-4 py-3">Historical ({activeDetail.old_version})</th>
+                    <th className="px-4 py-3">Revised ({activeDetail.new_version})</th>
+                    <th className="px-4 py-3">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-brand-100 dark:divide-brand-800">
+                  {activeDetail.diff_data.clause_summary.map((row, idx) => (
+                    <tr key={idx}>
+                      <td className="px-4 py-3 font-semibold">{row.section_name}</td>
+                      <td className="px-4 py-3 whitespace-pre-wrap">{row.historical_wording}</td>
+                      <td className="px-4 py-3 whitespace-pre-wrap">{row.revised_wording}</td>
+                      <td className="px-4 py-3">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-200 dark:bg-brand-800 text-brand-900 dark:text-brand-100">
+                          {row.action}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+```
+
+---
+
+### 8. `frontend/src/components/RepositoryDirectory.jsx`
+
+```jsx
+import React, { useEffect, useState } from 'react';
+import { api } from '../api/client';
+import { Search } from 'lucide-react';
+
+export default function RepositoryDirectory() {
+  const [search, setSearch] = useState('');
+  const [items, setItems] = useState([]);
+
+  useEffect(() => {
+    api.getRepository({ search }).then(setItems);
+  }, [search]);
+
+  return (
+    <div className="rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-25 dark:bg-brand-900 overflow-hidden">
+      <div className="p-4 border-b border-brand-200 dark:border-brand-800 flex items-center gap-2">
+        <Search className="w-4 h-4 text-brand-600 dark:text-brand-400" />
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search all 100+ templates by name, scenario, task, or client..."
+          className="w-full bg-transparent text-sm focus:outline-none"
+        />
+      </div>
+      <div className="overflow-x-auto max-h-[540px]">
+        <table className="w-full text-left text-xs">
+          <thead className="bg-brand-100 dark:bg-brand-950 uppercase sticky top-0">
+            <tr>
+              <th className="px-4 py-3">Template Name</th>
+              <th className="px-4 py-3">Task Category</th>
+              <th className="px-4 py-3">Scenario</th>
+              <th className="px-4 py-3">Channel</th>
+              <th className="px-4 py-3">Client</th>
+              <th className="px-4 py-3">Version</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-brand-100 dark:divide-brand-800">
+            {items.map((item) => (
+              <tr key={item.id} className="hover:bg-brand-50 dark:hover:bg-brand-800/50">
+                <td className="px-4 py-2.5 font-mono text-[11px] font-medium">{item.file_name}</td>
+                <td className="px-4 py-2.5">{item.task_category}</td>
+                <td className="px-4 py-2.5">{item.scenario_group}</td>
+                <td className="px-4 py-2.5">{item.delivery_channel}</td>
+                <td className="px-4 py-2.5">{item.client}</td>
+                <td className="px-4 py-2.5 font-semibold">{item.current_version}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+```
+
+---
+
+### 9. `frontend/src/App.jsx`
+
+```jsx
+import React, { useEffect, useState } from 'react';
+import ThemeToggle from './components/ThemeToggle';
+import ExceptionTriggerMatrix from './components/ExceptionTriggerMatrix';
+import WordingAnalysisCompare from './components/WordingAnalysisCompare';
+import RepositoryDirectory from './components/RepositoryDirectory';
+
+export default function App() {
+  const [darkMode, setDarkMode] = useState(true);
+  const [activeTab, setActiveTab] = useState('matrix');
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (darkMode) root.classList.add('dark');
+    else root.classList.remove('dark');
+  }, [darkMode]);
+
+  const tabs = [
+    { id: 'matrix', label: 'Exception Trigger Matrix' },
+    { id: 'compare', label: 'Wording Analysis & Compare' },
+    { id: 'repository', label: 'Repository Directory' },
+  ];
+
+  return (
+    <div className="min-h-screen bg-brand-25 text-brand-950 dark:bg-brand-950 dark:text-brand-50 transition-colors">
+      <header className="border-b border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-950 sticky top-0 z-20">
+        <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-brand-600 text-white font-bold flex items-center justify-center">
+              DF
+            </div>
+            <div>
+              <h1 className="text-sm font-bold tracking-wide">DOCU-FLOW COMPLIANCE HUB</h1>
+              <p className="text-[11px] text-brand-700 dark:text-brand-300">
+                Secure Audit System • Live FastAPI + React
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="text-xs px-2.5 py-1 rounded-full bg-brand-100 dark:bg-brand-800 text-brand-900 dark:text-brand-100 font-medium">
+              Clara Admin • ADMIN
+            </span>
+            <ThemeToggle darkMode={darkMode} onToggle={() => setDarkMode((d) => !d)} />
+          </div>
+        </div>
+
+        <nav className="max-w-7xl mx-auto px-4 flex gap-2 pb-3 overflow-x-auto">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-4 py-2 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
+                activeTab === tab.id
+                  ? 'bg-brand-600 text-white shadow'
+                  : 'bg-brand-100 text-brand-900 dark:bg-brand-900 dark:text-brand-200 hover:bg-brand-200 dark:hover:bg-brand-800'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </nav>
+      </header>
+
+      <main className="max-w-7xl mx-auto px-4 py-6">
+        {activeTab === 'matrix' && <ExceptionTriggerMatrix />}
+        {activeTab === 'compare' && <WordingAnalysisCompare />}
+        {activeTab === 'repository' && <RepositoryDirectory />}
+      </main>
+    </div>
+  );
+}
+
+```
+
+---
+
+### How to Run the React Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+
+```
+
+Open **`http://localhost:5173`** while your FastAPI backend is running on `
+
+Ready for me to generate the **React frontend** with the exact `#9E77ED`–`#2C1C5F` **Light / Dark (Purple)** toggle and dynamic Exception Trigger Matrix next?
+
+Here is the complete, decoupled **`frontend/`** React (Vite + Tailwind CSS) application wired to your FastAPI backend. It replaces the old multi-theme picker with a single **Light Mode / Dark Mode (Purple)** toggle using your full **#FCFAFF–#2C1C5F** palette:
+
+* **Light Scale (`25–400`):** `#FCFAFF` (25), `#F9F5FF` (50), `#F4EBFF` (100), `#E9D7FE` (200), `#D6BBFB` (300), `#B692F6` (400)
+
+
+* **Dark / Primary Scale (`500–950`):** `#9E77ED` (500), `#7F56D9` (600), `#6941C6` (700), `#53389E` (800), `#42307D` (900), `#2C1C5F` (950)
+
+
+
+---
+
+### Folder Structure
+
+```text
+frontend/
+├── package.json
+├── tailwind.config.js
+├── index.html
+└── src/
+    ├── index.css
+    ├── main.jsx
+    ├── api/
+    │   └── client.js
+    ├── components/
+    │   ├── ThemeToggle.jsx
+    │   ├── ExceptionTriggerMatrix.jsx
+    │   ├── WordingAnalysisCompare.jsx
+    │   └── RepositoryDirectory.jsx
+    └── App.jsx
+
+```
+
+---
+
+### 1. `frontend/package.json`
+
+```json
+{
+  "name": "docuflow-compliance-hub",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.5"
+  }
+}
+
+```
+
+---
+
+### 2. `frontend/tailwind.config.js`
+
+Includes your exact **25–950** purple palette so every utility class matches your design tokens.
+
+```js
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          25: '#FCFAFF',
+          50: '#F9F5FF',
+          100: '#F4EBFF',
+          200: '#E9D7FE',
+          300: '#D6BBFB',
+          400: '#B692F6',
+          500: '#9E77ED',
+          600: '#7F56D9',
+          700: '#6941C6',
+          800: '#53389E',
+          900: '#42307D',
+          950: '#2C1C5F',
+        },
+      },
+    },
+  },
+  plugins: [],
+};
+
+```
+
+---
+
+### 3. `frontend/src/index.css`
+
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+```
+
+---
+
+### 4. `frontend/src/api/client.js`
+
+```js
+const API_BASE = 'http://localhost:8000/api';
+
+async function request(path, options = {}) {
+  const res = await fetch(`${API_BASE}${path}`, options);
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(errText || `HTTP ${res.status}`);
+  }
+  return res.json();
+}
+
+export const api = {
+  getMatrix: (params = {}) => {
+    const qs = new URLSearchParams(
+      Object.entries(params).filter(([, v]) => v && v !== 'All')
+    ).toString();
+    return request(`/matrix${qs ? `?${qs}` : ''}`);
+  },
+  getRepository: (params = {}) => {
+    const qs = new URLSearchParams(
+      Object.entries(params).filter(([, v]) => v && v !== 'All')
+    ).toString();
+    return request(`/repository${qs ? `?${qs}` : ''}`);
+  },
+  listComparisons: (params = {}) => {
+    const qs = new URLSearchParams(
+      Object.entries(params).filter(([, v]) => v && v !== 'All')
+    ).toString();
+    return request(`/compare${qs ? `?${qs}` : ''}`);
+  },
+  getComparisonDetail: (id) => request(`/compare/${id}`),
+  updateComparisonStatus: (id, audit_status) =>
+    request(`/compare/${id}/status`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ audit_status }),
+    }),
+  uploadChangedDocument: (formData) =>
+    request('/compare/upload', {
+      method: 'POST',
+      body: formData,
+    }),
+  getAuditLogs: () => request('/audit-logs'),
+  exportAuditLogsUrl: `${API_BASE}/audit-logs/export`,
+};
+
+```
+
+---
+
+### 5. `frontend/src/components/ThemeToggle.jsx`
+
+Replaces the old multi-theme bar (`SLATE | EMERALD | OCEAN | MIDNIGHT | AMBER`) with a single **Light / Dark (Purple)** toggle.
+
+```jsx
+import React from 'react';
+import { Sun, Moon } from 'lucide-react';
+
+export default function ThemeToggle({ darkMode, onToggle }) {
+  return (
+    <button
+      onClick={onToggle}
+      className="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold transition-all border border-brand-300 dark:border-brand-700 bg-brand-100 text-brand-900 dark:bg-brand-800 dark:text-brand-50 hover:bg-brand-200 dark:hover:bg-brand-700"
+      title="Toggle Light / Dark Purple Theme"
+    >
+      {darkMode ? (
+        <>
+          <Sun className="w-3.5 h-3.5 text-brand-300" />
+          <span>Light Mode</span>
+        </>
+      ) : (
+        <>
+          <Moon className="w-3.5 h-3.5 text-brand-700" />
+          <span>Dark (Purple)</span>
+        </>
+      )}
+    </button>
+  );
+}
+
+```
+
+---
+
+### 6. `frontend/src/components/ExceptionTriggerMatrix.jsx`
+
+Live, **cascading multi-filter** view where selecting e.g. `Denial` dynamically restricts **both** the trigger rules table **and** the naming convention / template dropdown to Denial-only items.
+
+```jsx
+import React, { useEffect, useState } from 'react';
+import { api } from '../api/client';
+import { Filter, RefreshCw, FileText } from 'lucide-react';
+
+export default function ExceptionTriggerMatrix() {
+  const [filters, setFilters] = useState({
+    scenario: 'All',
+    client: 'All',
+    task_category: 'All',
+    channel: 'All',
+    pa_priority: 'All',
+    lob: 'All',
+  });
+  const [selectedTemplate, setSelectedTemplate] = useState('All');
+  const [data, setData] = useState({
+    rules: [],
+    matching_templates: [],
+    available_filters: {
+      scenarios: [],
+      clients: [],
+      task_categories: [],
+      channels: [],
+      lobs: [],
+      template_names: [],
+    },
+  });
+  const [loading, setLoading] = useState(false);
+
+  const fetchMatrix = async (activeFilters) => {
+    setLoading(true);
+    try {
+      const res = await api.getMatrix(activeFilters);
+      setData(res);
+      setSelectedTemplate('All');
+    } catch (e) {
+      console.error('Failed to load matrix:', e);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchMatrix(filters);
+  }, [filters]);
+
+  const updateFilter = (key, value) => {
+    setFilters((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const resetFilters = () => {
+    setFilters({
+      scenario: 'All',
+      client: 'All',
+      task_category: 'All',
+      channel: 'All',
+      pa_priority: 'All',
+      lob: 'All',
+    });
+  };
+
+  const visibleTemplates =
+    selectedTemplate === 'All'
+      ? data.matching_templates
+      : data.matching_templates.filter((t) => t.file_name === selectedTemplate);
+
+  const selectClass =
+    'w-full rounded-lg border border-brand-200 dark:border-brand-700 bg-brand-25 dark:bg-brand-950 text-brand-950 dark:text-brand-50 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500';
+
+  return (
+    <div className="space-y-6">
+      <div className="p-5 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-900">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div className="flex items-center gap-2">
+            <Filter className="w-5 h-5 text-brand-600 dark:text-brand-400" />
+            <h2 className="text-lg font-bold text-brand-950 dark:text-brand-25">
+              Exception Trigger Matrix (Dynamic Cascading Filters)
+            </h2>
+          </div>
+          <button
+            onClick={resetFilters}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white transition"
+          >
+            <RefreshCw className="w-3.5 h-3.5" /> Reset Filters
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-brand-800 dark:text-brand-300 mb-1">
+              Scenario / Outcome
+            </label>
+            <select
+              className={selectClass}
+              value={filters.scenario}
+              onChange={(e) => updateFilter('scenario', e.target.value)}
+            >
+              <option value="All">All Scenarios</option>
+              {[
+                'Denial',
+                'Approval',
+                'Split Decision',
+                'IRE Review',
+                'VT Acknowledgement',
+                'Pending / Additional Info',
+                'Dismissal',
+                'Withdrawal',
+              ].map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-brand-800 dark:text-brand-300 mb-1">
+              Client
+            </label>
+            <select
+              className={selectClass}
+              value={filters.client}
+              onChange={(e) => updateFilter('client', e.target.value)}
+            >
+              <option value="All">All Clients</option>
+              {data.available_filters.clients.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-brand-800 dark:text-brand-300 mb-1">
+              Delivery Channel
+            </label>
+            <select
+              className={selectClass}
+              value={filters.channel}
+              onChange={(e) => updateFilter('channel', e.target.value)}
+            >
+              <option value="All">All Channels</option>
+              <option value="FTP">FTP</option>
+              <option value="FAX">FAX</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-brand-800 dark:text-brand-300 mb-1">
+              LOB / Translation
+            </label>
+            <select
+              className={selectClass}
+              value={filters.lob}
+              onChange={(e) => updateFilter('lob', e.target.value)}
+            >
+              <option value="All">All LOBs</option>
+              <option value="MEDICAID">MEDICAID</option>
+              <option value="COMMERCIAL">COMMERCIAL</option>
+            </select>
+          </div>
+
+          <div className="sm:col-span-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-brand-800 dark:text-brand-300 mb-1">
+              Task Category
+            </label>
+            <select
+              className={selectClass}
+              value={filters.task_category}
+              onChange={(e) => updateFilter('task_category', e.target.value)}
+            >
+              <option value="All">All Task Categories</option>
+              {data.available_filters.task_categories.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="sm:col-span-2">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-brand-800 dark:text-brand-300 mb-1">
+              Matching Template Naming Convention ({data.matching_templates.length})
+            </label>
+            <select
+              className={selectClass}
+              value={selectedTemplate}
+              onChange={(e) => setSelectedTemplate(e.target.value)}
+            >
+              <option value="All">
+                All Matching Templates ({data.matching_templates.length})
+              </option>
+              {data.available_filters.template_names.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      {/* Trigger Rules Table */}
+      <div className="rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-25 dark:bg-brand-900 overflow-hidden">
+        <div className="px-5 py-3 border-b border-brand-200 dark:border-brand-800 flex items-center justify-between">
+          <h3 className="font-semibold text-sm text-brand-950 dark:text-brand-25">
+            Active Trigger Rules ({data.rules.length})
+          </h3>
+          {loading && (
+            <span className="text-xs text-brand-600 dark:text-brand-300">Updating...</span>
+          )}
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-brand-100 dark:bg-brand-950 text-brand-900 dark:text-brand-200 uppercase">
+              <tr>
+                <th className="px-4 py-3">Rule Name</th>
+                <th className="px-4 py-3">Scenario</th>
+                <th className="px-4 py-3">Status Condition</th>
+                <th className="px-4 py-3">Priority</th>
+                <th className="px-4 py-3">Trigger Type</th>
+                <th className="px-4 py-3">Outputs</th>
+                <th className="px-4 py-3">Notes / Translation</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-brand-100 dark:divide-brand-800">
+              {data.rules.map((rule) => (
+                <tr
+                  key={rule.id}
+                  className="hover:bg-brand-50 dark:hover:bg-brand-800/60 transition"
+                >
+                  <td className="px-4 py-3 font-semibold text-brand-950 dark:text-brand-50">
+                    {rule.rule_name}
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className="px-2 py-0.5 rounded-full bg-brand-200 dark:bg-brand-800 text-brand-900 dark:text-brand-100 font-medium">
+                      {rule.scenario_group}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3">{rule.status_condition}</td>
+                  <td className="px-4 py-3">{rule.pa_priority}</td>
+                  <td className="px-4 py-3">{rule.trigger_type}</td>
+                  <td className="px-4 py-3 font-mono text-[11px] text-brand-700 dark:text-brand-300">
+                    {rule.outputs}
+                  </td>
+                  <td className="px-4 py-3 text-brand-800 dark:text-brand-200">
+                    {rule.notes || rule.translation_note}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Matching Templates Table */}
+      <div className="rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-25 dark:bg-brand-900 overflow-hidden">
+        <div className="px-5 py-3 border-b border-brand-200 dark:border-brand-800 flex items-center gap-2">
+          <FileText className="w-4 h-4 text-brand-600 dark:text-brand-400" />
+          <h3 className="font-semibold text-sm text-brand-950 dark:text-brand-25">
+            Filtered Naming Convention Templates ({visibleTemplates.length})
+          </h3>
+        </div>
+        <div className="overflow-x-auto max-h-96">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-brand-100 dark:bg-brand-950 text-brand-900 dark:text-brand-200 uppercase sticky top-0">
+              <tr>
+                <th className="px-4 py-3">File Name / Convention</th>
+                <th className="px-4 py-3">Task Category</th>
+                <th className="px-4 py-3">Scenario</th>
+                <th className="px-4 py-3">Channel</th>
+                <th className="px-4 py-3">Client</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-brand-100 dark:divide-brand-800">
+              {visibleTemplates.map((tpl) => (
+                <tr key={tpl.id} className="hover:bg-brand-50 dark:hover:bg-brand-800/60">
+                  <td className="px-4 py-2.5 font-mono text-[11px] font-medium text-brand-700 dark:text-brand-200">
+                    {tpl.file_name}
+                  </td>
+                  <td className="px-4 py-2.5">{tpl.task_category}</td>
+                  <td className="px-4 py-2.5">{tpl.scenario_group}</td>
+                  <td className="px-4 py-2.5">{tpl.delivery_channel}</td>
+                  <td className="px-4 py-2.5">{tpl.client}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+```
+
+---
+
+### 7. `frontend/src/components/WordingAnalysisCompare.jsx`
+
+Fully functional **Version Analytics & Diff Viewer** with **real file upload**, **side-by-side line diff**, **tabular clause summary**, and **CSV audit log export**.
+
+```jsx
+import React, { useEffect, useState } from 'react';
+import { api } from '../api/client';
+import { Upload, Download, CheckCircle2, Clock } from 'lucide-react';
+
+export default function WordingAnalysisCompare() {
+  const [comparisons, setComparisons] = useState([]);
+  const [activeDetail, setActiveDetail] = useState(null);
+  const [filters, setFilters] = useState({
+    client: 'All',
+    folder_group: 'All',
+    delta_range: 'All',
+    audit_status: 'All',
+  });
+  const [uploadDocId, setUploadDocId] = useState('');
+  const [uploadVersion, setUploadVersion] = useState('v4');
+  const [uploadFile, setUploadFile] = useState(null);
+  const [docs, setDocs] = useState([]);
+
+  const loadComparisons = async () => {
+    const list = await api.listComparisons(filters);
+    setComparisons(list);
+    if (list.length > 0) {
+      const detail = await api.getComparisonDetail(list[0].id);
+      setActiveDetail(detail);
+    } else {
+      setActiveDetail(null);
+    }
+  };
+
+  useEffect(() => {
+    loadComparisons();
+  }, [filters]);
+
+  useEffect(() => {
+    api.getRepository().then((res) => {
+      setDocs(res);
+      if (res.length > 0) setUploadDocId(String(res[0].id));
+    });
+  }, []);
+
+  const handleSelectComparison = async (id) => {
+    const detail = await api.getComparisonDetail(id);
+    setActiveDetail(detail);
+  };
+
+  const handleToggleStatus = async (comp) => {
+    const nextStatus = comp.audit_status === 'Reviewed' ? 'Pending Review' : 'Reviewed';
+    await api.updateComparisonStatus(comp.id, nextStatus);
+    await loadComparisons();
+  };
+
+  const handleUpload = async (e) => {
+    e.preventDefault();
+    if (!uploadFile || !uploadDocId) return;
+    const fd = new FormData();
+    fd.append('document_id', uploadDocId);
+    fd.append('new_version', uploadVersion);
+    fd.append('file', uploadFile);
+    const detail = await api.uploadChangedDocument(fd);
+    setActiveDetail(detail);
+    setUploadFile(null);
+    await loadComparisons();
+  };
+
+  const deltaColor = (pct) => {
+    if (pct >= 30) return 'bg-red-500';
+    if (pct >= 10) return 'bg-amber-500';
+    return 'bg-blue-500';
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Header & Upload Panel */}
+      <div className="p-5 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-900 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-bold text-brand-950 dark:text-brand-25">
+              Document Version Analytics & Diff Viewer
+            </h2>
+            <p className="text-xs text-brand-700 dark:text-brand-300">
+              Upload a revised template (.txt / .md) to compute live % Delta, line-by-line diffs, and clause summaries.
+            </p>
+          </div>
+          <a
+            href={api.exportAuditLogsUrl}
+            className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white transition"
+          >
+            <Download className="w-4 h-4" /> Export Audit Logs (CSV)
+          </a>
+        </div>
+
+        <form onSubmit={handleUpload} className="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+          <div className="md:col-span-2">
+            <label className="block text-xs font-semibold mb-1">Base Template</label>
+            <select
+              value={uploadDocId}
+              onChange={(e) => setUploadDocId(e.target.value)}
+              className="w-full rounded-lg border border-brand-200 dark:border-brand-700 bg-brand-25 dark:bg-brand-950 px-3 py-2 text-xs"
+            >
+              {docs.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.file_name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="block text-xs font-semibold mb-1">New Version Tag</label>
+            <input
+              type="text"
+              value={uploadVersion}
+              onChange={(e) => setUploadVersion(e.target.value)}
+              className="w-full rounded-lg border border-brand-200 dark:border-brand-700 bg-brand-25 dark:bg-brand-950 px-3 py-2 text-xs"
+              placeholder="e.g. v4"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold mb-1">Changed File</label>
+            <input
+              type="file"
+              accept=".txt,.md,.csv,.json"
+              onChange={(e) => setUploadFile(e.target.files?.[0] || null)}
+              className="w-full text-xs"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={!uploadFile}
+            className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-700 disabled:opacity-50 text-white"
+          >
+            <Upload className="w-4 h-4" /> Upload & Compare
+          </button>
+        </form>
+      </div>
+
+      {/* Bar Chart & Logged Shifts */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="p-5 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-25 dark:bg-brand-900">
+          <h3 className="text-sm font-bold mb-4">Modification Percentages Over Time</h3>
+          <div className="flex items-end gap-4 h-44 border-b border-brand-200 dark:border-brand-700 pb-2">
+            {comparisons.map((c) => (
+              <button
+                key={c.id}
+                onClick={() => handleSelectComparison(c.id)}
+                className="flex-1 flex flex-col items-center gap-1 group"
+              >
+                <span className="text-[10px] font-bold">{c.delta_percent}%</span>
+                <div
+                  className={`w-full max-w-[48px] rounded-t-md ${deltaColor(c.delta_percent)} transition-all group-hover:opacity-80`}
+                  style={{ height: `${Math.max(8, Math.min(100, c.delta_percent))}%` }}
+                />
+                <span className="text-[10px] text-brand-700 dark:text-brand-300 truncate max-w-[70px]">
+                  {c.compared_date}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="p-5 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-25 dark:bg-brand-900">
+          <h3 className="text-sm font-bold mb-3">
+            Auditable Version Shifts ({comparisons.length})
+          </h3>
+          <div className="space-y-2 max-h-48 overflow-y-auto">
+            {comparisons.map((c) => (
+              <div
+                key={c.id}
+                onClick={() => handleSelectComparison(c.id)}
+                className={`p-3 rounded-lg border cursor-pointer flex items-center justify-between gap-2 ${
+                  activeDetail?.id === c.id
+                    ? 'border-brand-500 bg-brand-100 dark:bg-brand-800'
+                    : 'border-brand-200 dark:border-brand-800 hover:bg-brand-50 dark:hover:bg-brand-800/50'
+                }`}
+              >
+                <div className="min-w-0">
+                  <p className="text-xs font-mono font-semibold truncate">{c.document_name}</p>
+                  <p className="text-[11px] text-brand-700 dark:text-brand-300">
+                    {c.client} • {c.old_version} → {c.new_version} • {c.delta_percent}% Delta
+                  </p>
+                </div>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleToggleStatus(c);
+                  }}
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-brand-200 dark:bg-brand-700 text-brand-900 dark:text-brand-50"
+                >
+                  {c.audit_status === 'Reviewed' ? (
+                    <CheckCircle2 className="w-3 h-3" />
+                  ) : (
+                    <Clock className="w-3 h-3" />
+                  )}
+                  {c.audit_status}
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Diff Viewer & Clause Summary */}
+      {activeDetail && (
+        <>
+          <div className="rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-25 dark:bg-brand-900 overflow-hidden">
+            <div className="px-5 py-3 border-b border-brand-200 dark:border-brand-800 flex items-center justify-between">
+              <h3 className="text-sm font-bold">
+                Version Comparison Visualizer ({activeDetail.old_version} → {activeDetail.new_version})
+              </h3>
+              <span className="text-xs font-semibold text-brand-600 dark:text-brand-300">
+                {activeDetail.delta_percent}% Delta
+              </span>
+            </div>
+            <div className="p-4 font-mono text-xs overflow-x-auto space-y-0.5 max-h-96">
+              {activeDetail.diff_data.line_diffs.map((line, i) => {
+                const bg =
+                  line.type === 'added'
+                    ? 'bg-emerald-500/15 text-emerald-900 dark:text-emerald-200'
+                    : line.type === 'deleted'
+                    ? 'bg-red-500/15 text-red-900 dark:text-red-200'
+                    : '';
+                return (
+                  <div key={i} className={`flex gap-3 px-2 py-0.5 rounded ${bg}`}>
+                    <span className="w-8 opacity-50 select-none text-right">
+                      {line.old_line ?? ''}
+                    </span>
+                    <span className="w-8 opacity-50 select-none text-right">
+                      {line.new_line ?? ''}
+                    </span>
+                    <span className="w-4 select-none">
+                      {line.type === 'added' ? '+' : line.type === 'deleted' ? '-' : ' '}
+                    </span>
+                    <span className="whitespace-pre-wrap">{line.text}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-25 dark:bg-brand-900 overflow-hidden">
+            <div className="px-5 py-3 border-b border-brand-200 dark:border-brand-800">
+              <h3 className="text-sm font-bold">Tabular Clause Change Audit Summary</h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-brand-100 dark:bg-brand-950 uppercase">
+                  <tr>
+                    <th className="px-4 py-3">Section Name</th>
+                    <th className="px-4 py-3">Historical ({activeDetail.old_version})</th>
+                    <th className="px-4 py-3">Revised ({activeDetail.new_version})</th>
+                    <th className="px-4 py-3">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-brand-100 dark:divide-brand-800">
+                  {activeDetail.diff_data.clause_summary.map((row, idx) => (
+                    <tr key={idx}>
+                      <td className="px-4 py-3 font-semibold">{row.section_name}</td>
+                      <td className="px-4 py-3 whitespace-pre-wrap">{row.historical_wording}</td>
+                      <td className="px-4 py-3 whitespace-pre-wrap">{row.revised_wording}</td>
+                      <td className="px-4 py-3">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-200 dark:bg-brand-800 text-brand-900 dark:text-brand-100">
+                          {row.action}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+```
+
+---
+
+### 8. `frontend/src/components/RepositoryDirectory.jsx`
+
+```jsx
+import React, { useEffect, useState } from 'react';
+import { api } from '../api/client';
+import { Search } from 'lucide-react';
+
+export default function RepositoryDirectory() {
+  const [search, setSearch] = useState('');
+  const [items, setItems] = useState([]);
+
+  useEffect(() => {
+    api.getRepository({ search }).then(setItems);
+  }, [search]);
+
+  return (
+    <div className="rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-25 dark:bg-brand-900 overflow-hidden">
+      <div className="p-4 border-b border-brand-200 dark:border-brand-800 flex items-center gap-2">
+        <Search className="w-4 h-4 text-brand-600 dark:text-brand-400" />
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search all 100+ templates by name, scenario, task, or client..."
+          className="w-full bg-transparent text-sm focus:outline-none"
+        />
+      </div>
+      <div className="overflow-x-auto max-h-[540px]">
+        <table className="w-full text-left text-xs">
+          <thead className="bg-brand-100 dark:bg-brand-950 uppercase sticky top-0">
+            <tr>
+              <th className="px-4 py-3">Template Name</th>
+              <th className="px-4 py-3">Task Category</th>
+              <th className="px-4 py-3">Scenario</th>
+              <th className="px-4 py-3">Channel</th>
+              <th className="px-4 py-3">Client</th>
+              <th className="px-4 py-3">Version</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-brand-100 dark:divide-brand-800">
+            {items.map((item) => (
+              <tr key={item.id} className="hover:bg-brand-50 dark:hover:bg-brand-800/50">
+                <td className="px-4 py-2.5 font-mono text-[11px] font-medium">{item.file_name}</td>
+                <td className="px-4 py-2.5">{item.task_category}</td>
+                <td className="px-4 py-2.5">{item.scenario_group}</td>
+                <td className="px-4 py-2.5">{item.delivery_channel}</td>
+                <td className="px-4 py-2.5">{item.client}</td>
+                <td className="px-4 py-2.5 font-semibold">{item.current_version}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+```
+
+---
+
+### 9. `frontend/src/App.jsx`
+
+```jsx
+import React, { useEffect, useState } from 'react';
+import ThemeToggle from './components/ThemeToggle';
+import ExceptionTriggerMatrix from './components/ExceptionTriggerMatrix';
+import WordingAnalysisCompare from './components/WordingAnalysisCompare';
+import RepositoryDirectory from './components/RepositoryDirectory';
+
+export default function App() {
+  const [darkMode, setDarkMode] = useState(true);
+  const [activeTab, setActiveTab] = useState('matrix');
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (darkMode) root.classList.add('dark');
+    else root.classList.remove('dark');
+  }, [darkMode]);
+
+  const tabs = [
+    { id: 'matrix', label: 'Exception Trigger Matrix' },
+    { id: 'compare', label: 'Wording Analysis & Compare' },
+    { id: 'repository', label: 'Repository Directory' },
+  ];
+
+  return (
+    <div className="min-h-screen bg-brand-25 text-brand-950 dark:bg-brand-950 dark:text-brand-50 transition-colors">
+      <header className="border-b border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-950 sticky top-0 z-20">
+        <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-brand-600 text-white font-bold flex items-center justify-center">
+              DF
+            </div>
+            <div>
+              <h1 className="text-sm font-bold tracking-wide">DOCU-FLOW COMPLIANCE HUB</h1>
+              <p className="text-[11px] text-brand-700 dark:text-brand-300">
+                Secure Audit System • Live FastAPI + React
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="text-xs px-2.5 py-1 rounded-full bg-brand-100 dark:bg-brand-800 text-brand-900 dark:text-brand-100 font-medium">
+              Clara Admin • ADMIN
+            </span>
+            <ThemeToggle darkMode={darkMode} onToggle={() => setDarkMode((d) => !d)} />
+          </div>
+        </div>
+
+        <nav className="max-w-7xl mx-auto px-4 flex gap-2 pb-3 overflow-x-auto">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-4 py-2 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
+                activeTab === tab.id
+                  ? 'bg-brand-600 text-white shadow'
+                  : 'bg-brand-100 text-brand-900 dark:bg-brand-900 dark:text-brand-200 hover:bg-brand-200 dark:hover:bg-brand-800'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </nav>
+      </header>
+
+      <main className="max-w-7xl mx-auto px-4 py-6">
+        {activeTab === 'matrix' && <ExceptionTriggerMatrix />}
+        {activeTab === 'compare' && <WordingAnalysisCompare />}
+        {activeTab === 'repository' && <RepositoryDirectory />}
+      </main>
+    </div>
+  );
+}
+
+```
+
+---
+
+### How to Run the React Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+
+```
+
+Open **`http://localhost:5173`** while your FastAPI backend is running on `
+
+Here is a visual wireframe preview showing how the **DOCU-FLOW COMPLIANCE HUB** will look in **Dark (Purple)** mode (`#2C1C5F` canvas, `#42307D` cards, `#7F56D9` primary CTAs) and **Light Mode** (`#FCFAFF` canvas, `#F9F5FF` cards, `#6941C6` buttons), with the old multi-theme bar removed.
+
+---
+
+### 1. Header & Navigation Bar (Same Across Both Themes)
+
+```text
++---------------------------------------------------------------------------------------------------+
+| [DF] DOCU-FLOW COMPLIANCE HUB                        Clara Admin • ADMIN    [ Light / Dark (Purple) ] |
+|      Secure Audit System • Live FastAPI + React                                                   |
++---------------------------------------------------------------------------------------------------+
+|  [Exception Trigger Matrix*]   [Wording Analysis & Compare]   [Repository Directory]              |
++---------------------------------------------------------------------------------------------------+
+
+```
+
+* *The old `DESIGN | SLATE | EMERALD | OCEAN | MIDNIGHT | AMBER` picker is completely gone—replaced by the single **Light / Dark (Purple)** toggle on the top right.*
+
+---
+
+### 2. Tab 1: Exception Trigger Matrix (After Selecting `Denial`)
+
+Notice how selecting **`Denial`** in *Scenario / Outcome* dynamically narrows both the **Active Trigger Rules** table and the **Matching Template Naming Convention** dropdown to **Denial-only** items:
+
+```text
++---------------------------------------------------------------------------------------------------+
+| Exception Trigger Matrix (Dynamic Cascading Filters)                         [ ↻ Reset Filters ]  |
++------------------------+------------------------+------------------------+------------------------+
+| SCENARIO / OUTCOME     | CLIENT                 | DELIVERY CHANNEL       | LOB / TRANSLATION      |
+| [ Denial           v ] | [ All Clients      v ] | [ All Channels     v ] | [ All LOBs         v ] |
++------------------------+------------------------+------------------------+------------------------+
+| TASK CATEGORY                                   | MATCHING TEMPLATE NAMING CONVENTION (25)        |
+| [ All Task Categories                       v ] | [ All Matching Templates (Denial Only)      v ] |
++-------------------------------------------------+-------------------------------------------------+
+
+Active Trigger Rules (5)
++-----------------------------------+-----------+------------------+----------+---------------------+
+| RULE NAME                         | SCENARIO  | STATUS CONDITION | PRIORITY | OUTPUTS             |
++-----------------------------------+-----------+------------------+----------+---------------------+
+| DENIAL LETTERS                    | Denial    | Denied           | Any      | DENIAL FTP, FAX     |
+| Peer to Peer DENIAL LETTERS       | Denial    | Denied           | Any      | DENIAL FTP, FAX     |
+| OON DENIAL LETTERS                | Denial    | Denied           | Any      | DENIAL FTP, FAX     |
+| ADMIN DENIAL LETTERS              | Denial    | Admin Denied     | Any      | DENIAL FTP, FAX     |
+| REOPEN / RECONSIDERATION DENIAL   | Denial    | Denied           | Any      | DENIAL FTP, FAX     |
++-----------------------------------+-----------+------------------+----------+---------------------+
+
+Filtered Naming Convention Templates (Denial Only)
++--------------------------------------------------------------------+---------------------------+
+| FILE NAME / CONVENTION                                             | TASK CATEGORY             |
++--------------------------------------------------------------------+---------------------------+
+| MEDICAID_HPH_FFCT_DenialCoverSheet_Denied_FAX_JJ_v1.pdf            | FAX Forms Content Tests   |
+| COMMERCIAL_HPH_LBE_DenialLetter_MVP_ADL_Denied_FTP_JJ_v3.docx      | Letter Builds/Edit        |
+| MEDICAID_HPH_MPB_MedicalNecessityIVB_Denied_FTP_Pfizer_v1.pdf      | Med Policy Builds         |
++--------------------------------------------------------------------+---------------------------+
+
+```
+
+---
+
+### 3. Tab 2: Wording Analysis & Compare (Live Upload + Diff Viewer)
+
+```text
++---------------------------------------------------------------------------------------------------+
+| Document Version Analytics & Diff Viewer                         [ ↓ Export Audit Logs (CSV) ]    |
+| Upload a revised template (.txt / .md) to compute live % Delta, line-by-line diffs & clause audit. |
++-------------------------------------------------+----------------+------------------+-------------+
+| BASE TEMPLATE                                   | NEW VERSION    | CHANGED FILE     |             |
+| [ COMMERCIAL_HPH_LBE_DenialLetter_MVP_ADL... v] | [ v4         ] | [ Choose File ]  | [Upload &   |
+|                                                 |                |                  |  Compare]   |
++-------------------------------------------------+----------------+------------------+-------------+
+
++-----------------------------------------------+ +-------------------------------------------------+
+| Modification Percentages Over Time            | | Auditable Version Shifts (2 Logged)             |
+|                                               | | +---------------------------------------------+ |
+|   34%                                         | | | COMMERCIAL_..._MVP_ADL_...    [✓ Reviewed]  | |
+|   ████          18%                           | | | Johnson & Johnson • v2 → v3 • 34% Delta     | |
+|   ████          ▒▒▒▒                          | | +---------------------------------------------+ |
+|   ████          ▒▒▒▒                          | | | COMMERCIAL_..._ProviderFax... [◷ Pending]   | |
+|   ----          ----                          | | | Johnson & Johnson • v1 → v2 • 18% Delta     | |
+|  May 20        Apr 10                         | | +---------------------------------------------+ |
++-----------------------------------------------+ +-------------------------------------------------+
+
+Version Comparison Visualizer (v2 → v3)                                                   34% Delta
++---------------------------------------------------------------------------------------------------+
+|  1   1    Document: MVP ADL Pre-Service Denial Mem                                                |
+|  2     -  Version: v2                                                                             |
+|      2 +  Version: v3                                                                             |
+| 10     -  Not covered. Fails to meet medical necessity criteria under Article IV Section B.       |
+|     10 +  Experimental procedure. Classified as Tier-3 Experimental requiring board approval.     |
++---------------------------------------------------------------------------------------------------+
+
+Tabular Clause Change Audit Summary
++-----------------+----------------------------------+----------------------------------+-----------+
+| SECTION NAME    | HISTORICAL (v2)                  | REVISED (v3)                     | ACTION    |
++-----------------+----------------------------------+----------------------------------+-----------+
+| Denial Reason   | Not covered. Article IV Sec B... | Experimental. Tier-3...          | MODIFIED  |
+| Effective Date  | Mar 15, 2026                     | Feb 1, 2025                      | MODIFIED  |
+| Appeals Period  | 120 calendar days...             | 180 calendar days...             | MODIFIED  |
++-----------------+----------------------------------+----------------------------------+-----------+
+
+```
+
+---
+
+### 4. Exact Color Mapping Applied
+
+| UI Element | Dark Mode (Purple) | Light Mode |
+| --- | --- | --- |
+| **Page Canvas** | `#2C1C5F` (Brand 950) | `#FCFAFF` (Brand 25) |
+| **Cards & Tables** | `#42307D` (Brand 900) | `#F9F5FF` (Brand 50) |
+| **Table Headers & Borders** | `#53389E` (Brand 800) | `#F4EBFF` / `#E9D7FE` (Brand 100/200) |
+| **Primary Buttons (CTA)** | `#7F56D9` → hover `#6941C6` | `#7F56D9` → hover `#6941C6` |
+| **Focus Rings & Highlights** | `#9E77ED` (Brand 500) | `#B692F6` (Brand 400) |
+
+Once you run `uvicorn main:app --reload --port 8000` inside `backend/` and `npm run dev` inside `frontend/`, you will see this exact layout live at `

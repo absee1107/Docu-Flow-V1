@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Soft Light Pink / Blush Canvas (matches uploaded swatch) with Purple Buttons & Headers */
+.app-canvas {
+  background: linear-gradient(135deg, #fbf7fa 0%, #f7ecf5 48%, #f1dfed 100%);
+  min-height: 100vh;
+}
+
+.dark .app-canvas {
+  background: #0b0d14;
+}
+
+/* Keep Dark Mode canvas/cards sleek neutral dark — Purple reserved for Headers, Active Tabs & Buttons */
+.dark body {
+  background-color: #0b0d14;
+  color: #f1f5f9;
+}
+
+/* Rich Redline formatting for Draftable-style comparison viewer */
+.doc-redline {
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+}
+.doc-redline ins {
+  background-color: #dcfce7;
+  color: #14532d;
+  text-decoration: none;
+  border-bottom: 2px solid #22c55e;
+  padding: 1px 3px;
+  border-radius: 3px;
+}
+.doc-redline del {
+  background-color: #fee2e2;
+  color: #991b1b;
+  text-decoration: line-through;
+  padding: 1px 3px;
+  border-radius: 3px;
+}
+.dark .doc-redline ins {
+  background-color: rgba(34, 197, 94, 0.22);
+  color: #bbf7d0;
+  border-bottom-color: #4ade80;
+}
+.dark .doc-redline del {
+  background-color: rgba(239, 68, 68, 0.22);
+  color: #fecaca;
+}
+.doc-redline table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0;
+}
+.doc-redline th,
+.doc-redline td {
+  border: 1px solid #cbd5e1;
+  padding: 6px 8px;
+}
+.dark .doc-redline th,
+.dark .doc-redline td {
+  border-color: #334155;
+}
+.pane-left-only ins {
+  display: none !important;
+}
+.pane-right-only del {
+  display: none !important;
+}
+
+/* Override overly-purple dark surfaces so ONLY Headers, Table Headers & Buttons stay Purple */
+.dark main .dark\:bg-brand-900 {
+  background-color: #141824 !important;
+}
+.dark main .dark\:bg-brand-950,
+.dark main .dark\:bg-brand-950\/60,
+.dark main .dark\:bg-brand-950\/70 {
+  background-color: #0d1019 !important;
+}
+.dark main .dark\:border-brand-800,
+.dark main .dark\:border-brand-700 {
+  border-color: #262c3d !important;
+}
+.dark main .dark\:divide-brand-800 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1f2536 !important;
+}
+.dark main thead,
+.dark main thead th {
+  background-color: #332069 !important;
+  color: #f4ebff !important;
+  border-color: #4b318e !important;
+}
+.dark main .hover\:dark\:bg-brand-800\/50:hover,
+.dark main .dark\:hover\:bg-brand-800\/60:hover,
+.dark main .dark\:hover\:bg-brand-800\/50:hover {
+  background-color: #1c2233 !important;
+}
+
+/* Clean print styles for PDF export preserving redline colors */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  ins {
+    background-color: #dcfce7 !important;
+    color: #166534 !important;
+    text-decoration: underline;
+  }
+  del {
+    background-color: #fee2e2 !important;
+    color: #991b1b !important;
+    text-decoration: line-through;
+  }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7f56d9;
+}
