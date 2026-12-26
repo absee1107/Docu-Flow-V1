@@ -9,6 +9,7 @@ class ClientOut(BaseModel):
     name: str
     code: str
     protocol: str
+    active: bool = True
     created_at: datetime
 
 
@@ -16,6 +17,14 @@ class ClientCreate(BaseModel):
     name: str
     code: Optional[str] = None
     protocol: str = "FTP"
+    active: bool = True
+
+
+class ClientUpdate(BaseModel):
+    name: Optional[str] = None
+    code: Optional[str] = None
+    protocol: Optional[str] = None
+    active: Optional[bool] = None
 
 
 class TriggerRuleBase(BaseModel):
@@ -168,10 +177,16 @@ class AuthRoleProfile(BaseModel):
 
 
 class DashboardResponse(BaseModel):
+    selection_mode: str = "all"
+    selected_clients: List[str] = []
+    available_clients: List[ClientOut] = []
     kpis: Dict[str, Any]
     scenario_breakdown: List[Dict[str, Any]]
     task_category_breakdown: List[Dict[str, Any]]
     client_compliance: List[Dict[str, Any]]
+    client_health_index: List[Dict[str, Any]] = []
+    per_client_breakdown: List[Dict[str, Any]] = []
+    charts: Dict[str, Any] = {}
     recent_audit_logs: List[AuditLogOut]
     recent_comparisons: List[ComparisonSummaryOut]
 

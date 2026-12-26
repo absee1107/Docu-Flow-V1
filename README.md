@@ -300,6 +300,15 @@ All document/template versions are stored through `backend/azure_storage.py` wit
 - `GET /api/lifecycle/policies`, `PATCH /api/lifecycle/policies/{id}` *(Admin)*, `POST /api/lifecycle/run` *(Admin)*, `GET /api/lifecycle/storage-usage`
 - `POST /api/lifecycle/purge/request`, `GET /api/lifecycle/purge/pending` *(Admin)*, `POST /api/lifecycle/purge/{id}/approve` *(Admin, two-person rule)*, `POST /api/lifecycle/purge/{id}/reject` *(Admin)*
 
+---
+
+### Client-Scoped Executive Dashboard (Single / Multiple / All Clients)
+
+- `ClientMultiSelect.jsx` supports **All Clients**, **Single client**, and **Multi-client (2+ checkboxes)** selection with removable chips, count badges, and URL query persistence (`?clients=...`).
+- `GET /api/dashboard?clients=Johnson%20%26%20Johnson,Pfizer%20Inc.` returns `selection_mode` (`all` | `single` | `multiple`), `selected_clients`, `available_clients`, **scoped** `kpis` (templates, linked docs, mismatches, compliance rate, high-delta alerts), `client_health_index`, `per_client_breakdown`, and scoped `charts` (`templates_by_lob`, `templates_by_scenario`, `linked_docs_by_channel`, `mismatches_by_type`).
+- `PATCH /api/clients/{id}` *(Admin)* and `POST /api/clients` *(Admin)* manage active client entities (`active` boolean supported).
+- Clicking any card in the **Client Compliance Health Index** toggles that client in the filter; `multiple` mode adds an aggregate row, sortable comparison table, and grouped charts; `single` mode shows a deep Client Detail Panel (LOB donut, Channel chart, Mismatches by Scenario).
+
 On startup, `seed_retention_policies(db)` seeds default retention rules for all 10 task categories (Letters 365/1825/2555, Fax 180/1095/1825, Med Policies 730/2555/3650, Other 90/365/730) and `backfill_document_version_hashes(db)` performs a one-time SHA-256 + vault backfill for any pre-existing `DocumentVersion` rows.
 
 ---

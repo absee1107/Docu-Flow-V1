@@ -47,14 +47,30 @@ export const api = {
   getRoles: () => request('/auth/roles'),
   getMe: (role) => request(`/auth/me${buildQuery({ role })}`),
 
-  // Dashboard
-  getDashboard: (client = 'All') => request(`/dashboard${buildQuery({ client })}`),
+  // Dashboard (supports single, multiple array, or 'All')
+  getDashboard: (clients = 'All') => {
+    const param = Array.isArray(clients)
+      ? clients.length === 0
+        ? undefined
+        : clients.join(',')
+      : clients && clients !== 'All'
+      ? clients
+      : undefined;
+    return request(`/dashboard${buildQuery({ clients: param })}`);
+  },
 
   // Clients
-  getClients: () => request('/clients'),
+  getClients: (includeInactive = false) =>
+    request(`/clients${includeInactive ? '?include_inactive=true' : ''}`),
   createClient: (payload, actor_role = 'Admin') =>
     request(`/clients${buildQuery({ actor_role })}`, {
       method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  updateClient: (id, payload) =>
+    request(`/clients/${id}`, {
+      method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     }),

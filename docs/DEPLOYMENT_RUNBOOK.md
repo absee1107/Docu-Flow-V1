@@ -492,3 +492,10 @@ export AZURE_STORAGE_ACCOUNT_URL="https://docuflowvaultacct.blob.core.windows.ne
 ```bash
 curl -s http://127.0.0.1:8000/api/vault/health
 ```
+
+
+### Client-Scoped Dashboard Demo Steps
+1. Open Executive Dashboard (**All Clients**) — verify aggregate KPIs and full Client Compliance Health Index.
+2. Open the multi-select picker and choose **Johnson & Johnson** — verify KPIs, subtitle, scope pill, and deep Client Detail Panel (LOB donut, channel bar chart, mismatches) scope to J&J.
+3. Add **Pfizer Inc.** — verify **multiple** mode activates with the Aggregate row, sortable Per-Client Comparison Breakdown table, and grouped comparison charts.
+4. Click **All Clients** (or remove chips) to restore the global view.

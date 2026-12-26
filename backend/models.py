@@ -11,6 +11,7 @@ class ClientEntity(Base):
     name = Column(String, unique=True, nullable=False, index=True)
     code = Column(String, nullable=False)
     protocol = Column(String, default="FTP")  # FTP, S3, LOCAL
+    active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=datetime.utcnow)
 
 

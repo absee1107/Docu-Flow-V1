@@ -282,3 +282,11 @@ Growth scale (~500 concurrent users): approximately **3–4×** pilot cost.
 - **Cross-Region Replication (GRS/RA-GRS):** Upgrade the storage account from `LRS` to `GRS`/`RA-GRS` for disaster recovery.
 - **Secrets & Identity:** Store connection strings in Azure Key Vault (or eliminate them completely with Managed Identity + `Storage Blob Data Contributor`).
 - **Metadata DB Backup/Restore:** Schedule automated point-in-time backups of PostgreSQL holding `document_versions` hashes and `pending_purges` audit records, and test quarterly restore drills including `verify-integrity` validation.
+
+
+---
+
+## 12. Client-Level RBAC (Production Roadmap)
+
+- Scope authenticated users to an explicit list of permitted `ClientEntity.id` values (multi-tenant isolation).
+- Enforce client scoping server-side inside `/api/dashboard`, `/api/matrix`, `/api/repository`, `/api/compare`, and `/api/lineage` so analysts only see templates and audit logs for authorized clients.

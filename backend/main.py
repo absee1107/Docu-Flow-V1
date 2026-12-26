@@ -129,6 +129,7 @@ def _ensure_sqlite_columns():
             ("document_versions", "legal_hold", "BOOLEAN DEFAULT 0"),
             ("version_comparisons", "ticket_number", "VARCHAR DEFAULT ''"),
             ("linked_documents", "ticket_number", "VARCHAR DEFAULT ''"),
+            ("clients", "active", "BOOLEAN DEFAULT 1"),
         ):
             existing = {row[1] for row in conn.execute(text(f"PRAGMA table_info({table})")).fetchall()}
             if existing and col not in existing:
@@ -313,14 +314,21 @@ def get_current_user(role: Optional[str] = Query("Admin")):
 # Clients
 # ---------------------------------------------------------
 @app.get("/api/clients", response_model=List[schemas.ClientOut])
-def list_clients(db: Session = Depends(get_db)):
-    return db.query(models.ClientEntity).order_by(models.ClientEntity.name.asc()).all()
+def list_clients(
+    include_inactive: bool = Query(False),
+    db: Session = Depends(get_db),
+):
+    q = db.query(models.ClientEntity)
+    if not include_inactive:
+        q = q.filter(models.ClientEntity.active.isnot(False))
+    return q.order_by(models.ClientEntity.name.asc()).all()
 
 
 @app.post("/api/clients", response_model=schemas.ClientOut)
 def create_client(
     payload: schemas.ClientCreate,
     actor_role: Optional[str] = Query("Admin"),
+    admin: models.UserAccount = Depends(require_admin_user),
     db: Session = Depends(get_db),
 ):
     name = payload.name.strip()
@@ -329,45 +337,97 @@ def create_client(
     if db.query(models.ClientEntity).filter(models.ClientEntity.name.ilike(name)).first():
         raise HTTPException(status_code=409, detail="Client already exists.")
     code = (payload.code or "".join(ch for ch in name if ch.isalnum())[:6]).upper()
-    entity = models.ClientEntity(name=name, code=code, protocol=payload.protocol.upper())
+    entity = models.ClientEntity(
+        name=name,
+        code=code,
+        protocol=(payload.protocol or "FTP").upper(),
+        active=bool(payload.active),
+    )
     db.add(entity)
     db.commit()
     db.refresh(entity)
-    actor, role = _active_actor(actor_role)
-    log_audit(db, "CLIENT_CREATED", name, f"Added client container ({code}) via {entity.protocol}", actor, role)
+    log_audit(db, "CLIENT_CREATED", name, f"Added client ({code}) via {entity.protocol} active={entity.active}", admin.full_name, admin.role)
+    return entity
+
+
+@app.patch("/api/clients/{client_id}", response_model=schemas.ClientOut)
+def update_client(
+    client_id: int,
+    payload: schemas.ClientUpdate,
+    admin: models.UserAccount = Depends(require_admin_user),
+    db: Session = Depends(get_db),
+):
+    entity = db.query(models.ClientEntity).filter_by(id=client_id).first()
+    if not entity:
+        raise HTTPException(status_code=404, detail="Client not found.")
+    if payload.name is not None and payload.name.strip():
+        entity.name = payload.name.strip()
+    if payload.code is not None and payload.code.strip():
+        entity.code = payload.code.strip().upper()
+    if payload.protocol is not None and payload.protocol.strip():
+        entity.protocol = payload.protocol.strip().upper()
+    if payload.active is not None:
+        entity.active = bool(payload.active)
+    db.commit()
+    db.refresh(entity)
+    log_audit(db, "CLIENT_UPDATED", entity.name, f"code={entity.code}, active={entity.active}", admin.full_name, admin.role, "Reviewed")
     return entity
 
 
 # ---------------------------------------------------------
-# Executive Dashboard
+# Executive Dashboard (Single / Multiple / All Clients)
 # ---------------------------------------------------------
 @app.get("/api/dashboard", response_model=schemas.DashboardResponse)
 def get_dashboard(
-    client: Optional[str] = Query("All"),
+    clients: Optional[str] = Query(None, description="Comma-separated client names, or All/omitted"),
+    client: Optional[str] = Query(None, description="Legacy single-client alias"),
+    authorization: Optional[str] = Header(default=None),
     db: Session = Depends(get_db),
 ):
     all_rules = db.query(models.TriggerMatrixRule).all()
+    available_clients = (
+        db.query(models.ClientEntity)
+        .filter(models.ClientEntity.active.isnot(False))
+        .order_by(models.ClientEntity.name.asc())
+        .all()
+    )
+
+    raw_param = clients if (clients is not None and clients.strip()) else client
+    selected_list: List[str] = []
+    if raw_param and raw_param.strip() and raw_param.strip().lower() != "all":
+        selected_list = [c.strip() for c in raw_param.split(",") if c.strip() and c.strip().lower() != "all"]
+
+    if len(selected_list) == 0:
+        selection_mode = "all"
+    elif len(selected_list) == 1:
+        selection_mode = "single"
+    else:
+        selection_mode = "multiple"
+
     docs_q = db.query(models.TemplateDocument)
     comps_q = db.query(models.VersionComparison)
+    linked_q = db.query(models.LinkedDocument)
 
-    if client and client != "All":
-        docs_q = docs_q.filter(models.TemplateDocument.client == client)
-        comps_q = comps_q.filter(models.VersionComparison.client == client)
+    if selection_mode != "all":
+        docs_q = docs_q.filter(models.TemplateDocument.client.in_(selected_list))
+        comps_q = comps_q.filter(models.VersionComparison.client.in_(selected_list))
+        linked_q = linked_q.filter(models.LinkedDocument.client.in_(selected_list))
 
     docs = docs_q.all()
     comps = comps_q.order_by(models.VersionComparison.id.desc()).all()
-    clients = db.query(models.ClientEntity).all()
+    linked_docs = linked_q.all()
     logs = db.query(models.AuditLog).order_by(models.AuditLog.id.desc()).limit(10).all()
 
     pending_reviews = sum(1 for c in comps if c.audit_status == "Pending Review")
     reviewed_count = sum(1 for c in comps if c.audit_status == "Reviewed")
     high_delta_count = sum(1 for c in comps if c.delta_percent >= 30)
+    mismatches_count = sum(1 for d in linked_docs if not d.convention_matches)
     compliance_score = round(
         max(75.0, min(100.0, 100.0 - (pending_reviews / max(1, len(comps) * 2.5)) * 100)),
         1,
-    )
+    ) if comps else 100.0
 
-    scenario_counts = {}
+    scenario_counts: dict = {}
     for d in docs:
         scenario_counts[d.scenario_group] = scenario_counts.get(d.scenario_group, 0) + 1
     scenario_breakdown = [
@@ -383,14 +443,33 @@ def get_dashboard(
         for cat in TASK_CATEGORY_ORDER
     ]
 
+    # Full client health index across all active clients (for context & comparison)
     all_comps = db.query(models.VersionComparison).all()
     all_docs = db.query(models.TemplateDocument).all()
+    all_linked = db.query(models.LinkedDocument).all()
+    client_health_index = []
     client_compliance = []
-    for cl in clients:
+    for cl in available_clients:
         cl_comps = [c for c in all_comps if c.client == cl.name]
         cl_docs = [d for d in all_docs if d.client == cl.name]
+        cl_linked = [d for d in all_linked if d.client == cl.name]
+        cl_mismatches = sum(1 for d in cl_linked if not d.convention_matches)
+        cl_high_delta = sum(1 for c in cl_comps if c.delta_percent >= 30)
         avg_delta = round(sum(c.delta_percent for c in cl_comps) / len(cl_comps), 1) if cl_comps else 0.0
         health = round(max(20.0, min(100.0, 100.0 - avg_delta)), 1) if cl_comps else 98.4
+
+        entry = {
+            "client": cl.name,
+            "code": cl.code,
+            "templates": len(cl_docs),
+            "version_shifts": len(cl_comps),
+            "avg_delta_percent": avg_delta,
+            "stability_percent": health,
+            "linked_documents": len(cl_linked),
+            "mismatches": cl_mismatches,
+            "high_delta_alerts": cl_high_delta,
+        }
+        client_health_index.append(entry)
         client_compliance.append(
             {
                 "client": cl.name,
@@ -401,24 +480,74 @@ def get_dashboard(
             }
         )
 
+    if selection_mode == "all":
+        per_client_breakdown = list(client_health_index)
+    else:
+        selected_set = set(selected_list)
+        per_client_breakdown = [e for e in client_health_index if e["client"] in selected_set]
+
+    # Scoped chart datasets
+    medicaid_count = sum(1 for d in docs if d.lob == "MEDICAID")
+    commercial_count = sum(1 for d in docs if d.lob == "COMMERCIAL")
+    ftp_linked = sum(1 for d in linked_docs if (d.delivery_channel or "").upper() == "FTP")
+    fax_linked = sum(1 for d in linked_docs if (d.delivery_channel or "").upper() == "FAX")
+    mismatch_by_scenario: dict = {}
+    for d in linked_docs:
+        if not d.convention_matches:
+            key = d.scenario_group or "Other"
+            mismatch_by_scenario[key] = mismatch_by_scenario.get(key, 0) + 1
+
+    charts = {
+        "templates_by_lob": {"MEDICAID": medicaid_count, "COMMERCIAL": commercial_count},
+        "templates_by_scenario": scenario_breakdown,
+        "linked_docs_by_channel": {"FTP": ftp_linked, "FAX": fax_linked},
+        "mismatches_by_type": [
+            {"type": k, "count": v}
+            for k, v in sorted(mismatch_by_scenario.items(), key=lambda x: -x[1])
+        ],
+    }
+
+    auth_user = get_optional_user(authorization=authorization, db=db)
+    actor_name = auth_user.full_name if auth_user else "Clara Admin"
+    actor_role = auth_user.role if auth_user else "Admin"
+    log_audit(
+        db,
+        "DASHBOARD_VIEWED",
+        f"mode={selection_mode}",
+        f"clients={', '.join(selected_list) if selected_list else 'All'}",
+        actor_name,
+        actor_role,
+    )
+
     return {
+        "selection_mode": selection_mode,
+        "selected_clients": selected_list if selected_list else [c.name for c in available_clients],
+        "available_clients": available_clients,
         "kpis": {
-            "total_clients": len(clients),
+            "total_clients": len(available_clients),
             "total_templates": len(docs),
             "total_rules": len(all_rules),
             "total_comparisons": len(comps),
             "pending_reviews": pending_reviews,
             "reviewed_count": reviewed_count,
             "high_delta_alerts": high_delta_count,
+            "high_delta_count": high_delta_count,
             "compliance_score": compliance_score,
-            "medicaid_templates": sum(1 for d in docs if d.lob == "MEDICAID"),
-            "commercial_templates": sum(1 for d in docs if d.lob == "COMMERCIAL"),
-            "linked_documents_total": db.query(models.LinkedDocument).count(),
-            "convention_mismatches_total": db.query(models.LinkedDocument).filter_by(convention_matches=False).count(),
+            "compliance_rate_percent": compliance_score,
+            "reviews": {"reviewed": reviewed_count, "pending": pending_reviews},
+            "medicaid_templates": medicaid_count,
+            "commercial_templates": commercial_count,
+            "linked_documents": len(linked_docs),
+            "linked_documents_total": len(linked_docs),
+            "convention_mismatches": mismatches_count,
+            "convention_mismatches_total": mismatches_count,
         },
         "scenario_breakdown": scenario_breakdown,
         "task_category_breakdown": task_category_breakdown,
         "client_compliance": client_compliance,
+        "client_health_index": client_health_index,
+        "per_client_breakdown": per_client_breakdown,
+        "charts": charts,
         "recent_audit_logs": logs,
         "recent_comparisons": [_comparison_to_summary(c) for c in comps[:6]],
     }
